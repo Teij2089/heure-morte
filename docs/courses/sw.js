@@ -1,6 +1,6 @@
 // Service worker : permet d'ouvrir l'application même sans réseau (en magasin).
 // Changez VERSION à chaque mise à jour du site pour forcer le rafraîchissement.
-const VERSION = 'courses-v2';
+const VERSION = 'courses-v3';
 const FILES = [
   './',
   './index.html',

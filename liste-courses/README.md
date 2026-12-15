@@ -25,6 +25,8 @@ familles/{CODE}/articles/{id}   name, qty, price (unitaire, € ou null), store,
 familles/{CODE}/memoire/{clé}   name, price, store, category, qty, count, lastUsed   (dernier prix/magasin connus)
 ```
 
+Les articles envoyés par le carnet **« Nos recettes »** (`../docs/recettes/`) portent en plus `detail`, `amount`, `unit`, `recettes`, `source` : voir [`../carnet-recettes/FORMAT-ECHANGE.md`](../carnet-recettes/FORMAT-ECHANGE.md).
+
 Le code de partage sert de clé d'accès : les règles exigent une connexion anonyme Firebase et le chemin exact, impossible de lister les familles.
 
 ## Développement (facultatif)

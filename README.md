@@ -106,3 +106,12 @@ Les réponses aux énigmes et à l’accusation ne figurent jamais en clair. Ell
 Modifiez `case.json`, puis lancez `npm run release`. Le validateur signale les incohérences : pièce citée inexistante, horaires incompatibles avec les distances, code non déductible des pièces, pièce orpheline, réponse visible en clair, etc.
 
 Affaire, lieux, personnages et sociétés sont entièrement fictifs.
+
+---
+
+## Autres applications de ce dépôt
+
+| Application | Adresse | Guide |
+|---|---|---|
+| 🛒 **Nos courses** : liste de courses partagée | https://teij2089.github.io/heure-morte/courses/ | [`liste-courses/GUIDE-INSTALLATION.md`](liste-courses/GUIDE-INSTALLATION.md) |
+| 📖 **Nos recettes** : carnet de recettes de famille, relié à « Nos courses » | https://teij2089.github.io/heure-morte/recettes/ | [`carnet-recettes/GUIDE-INSTALLATION.md`](carnet-recettes/GUIDE-INSTALLATION.md) |

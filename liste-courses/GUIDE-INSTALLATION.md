@@ -102,7 +102,7 @@ L'application ne demande ni e-mail ni mot de passe. Elle se connecte toute seule
 ### 2.6 Coller les règles de sécurité
 
 1. Menu de gauche : **Firestore Database** → onglet **Règles**.
-2. **Effacez tout** le texte présent, puis collez à la place le contenu du fichier `liste-courses/firestore.rules` :
+2. **Effacez tout** le texte présent, puis collez à la place le contenu du fichier `liste-courses/firestore.rules` (ces règles servent aussi au carnet « Nos recettes ») :
 
    ```
    rules_version = '2';
@@ -111,7 +111,7 @@ L'application ne demande ni e-mail ni mot de passe. Elle se connecte toute seule
        match /familles/{code}/{collectionName}/{docId} {
          allow read, write: if request.auth != null
            && code.size() >= 6
-           && collectionName in ['articles', 'memoire'];
+           && collectionName in ['articles', 'memoire', 'recettes', 'photos'];
        }
      }
    }

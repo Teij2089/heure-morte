@@ -62,7 +62,8 @@ const KEYWORDS = {
     'champignon', 'champignons', 'radis', 'betterave', 'celeri', 'navet', 'potiron',
     'courge', 'butternut', 'fenouil', 'artichaut', 'asperge', 'persil', 'basilic',
     'coriandre', 'ciboulette', 'menthe', 'thym', 'gingembre', 'fruit', 'fruits', 'legume',
-    'legumes', 'endive', 'endives', 'figue', 'grenade', 'litchi'
+    'legumes', 'endive', 'endives', 'figue', 'grenade', 'litchi',
+    'jus de citron', 'zeste', 'estragon', 'romarin', 'laurier', 'cerfeuil', 'aneth'
   ],
   sec: [
     'pates', 'spaghetti', 'tagliatelle', 'penne', 'coquillette', 'riz', 'semoule',
@@ -75,7 +76,9 @@ const KEYWORDS = {
     'raisins secs', 'compote', 'levure', 'epice', 'epices', 'curry', 'paprika', 'cumin',
     'bouillon', 'cube', 'puree', 'soupe', 'olive', 'olives', 'cornichon', 'croquette',
     'patee', 'bonbon', 'bonbons', 'gaufre', 'crepe', 'madeleine', 'chapelure', 'maizena',
-    'lait concentre', 'creme de marrons', 'sucre vanille', 'vanille'
+    'lait concentre', 'creme de marrons', 'sucre vanille', 'vanille',
+    'sucre glace', 'sucre roux', 'cannelle', 'muscade', 'herbes de provence', 'origan', 'levure chimique', 'bicarbonate', 'fond de veau',
+    'fond de volaille', 'pepites de chocolat', 'chocolat noir', 'chocolat patissier'
   ]
 };
 
