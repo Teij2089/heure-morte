@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Notre frigo</title>
+  <meta name="description" content="L'inventaire partagé du frigo, du congélateur et des placards, relié à la liste de courses et au carnet de recettes.">
+  <meta name="theme-color" content="#0e7490">
+  <meta name="color-scheme" content="light dark">
+  <!-- iPhone : application plein écran depuis l'écran d'accueil -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Frigo">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Thème et taille du texte appliqués avant l'affichage (pas de flash).
+    (function () {
+      var t = localStorage.getItem('frigo.theme') || 'auto';
+      if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.text = localStorage.getItem('frigo.texte') || 'normal';
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Accueil : rejoindre la famille -->
+    <section id="screen-join" class="screen" hidden>
+      <div class="join-box">
+        <div class="join-logo" aria-hidden="true">🧊</div>
+        <h1>Notre frigo</h1>
+        <p class="muted">Ce qu'il y a dans le frigo, le congélateur et les placards, sur vos deux téléphones.</p>
+
+        <div id="join-detected" class="card card-accent" hidden></div>
+
+        <form id="form-join" class="card" autocomplete="off">
+          <label for="join-code" class="label">Notre code de partage familial</label>
+          <input id="join-code" class="input input-code" placeholder="ex. FRAISE-7K3P" autocapitalize="characters" spellcheck="false" maxlength="30">
+          <p class="hint">💡 Mettez <b>le même code que dans « Nos courses » et « Nos recettes »</b> : c'est ce qui relie les trois applications.</p>
+          <button class="btn btn-primary btn-big" type="submit">Ouvrir notre frigo</button>
+        </form>
+        <p id="join-error" class="error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- Application -->
+    <section id="screen-main" class="screen" hidden>
+      <header class="topbar">
+        <div class="topbar-row">
+          <h1 class="title"><span id="view-title">Notre frigo</span> <span id="sync-dot" class="sync-dot" title="Synchronisation"></span></h1>
+          <button class="icon-btn" id="btn-settings" type="button" aria-label="Réglages">⚙️</button>
+        </div>
+      </header>
+      <div id="error-banner" class="banner banner-error" role="alert" hidden></div>
+      <main id="view" aria-live="polite"></main>
+      <button id="btn-add" class="fab" type="button" aria-label="Ajouter un produit">＋ <span>Produit</span></button>
+      <nav class="tabbar" id="tabbar" aria-label="Écrans">
+        <a href="#/" data-tab="stock"><span aria-hidden="true">📦</span>Stock</a>
+        <a href="#/vite" data-tab="vite"><span aria-hidden="true">⏰</span>À utiliser vite<b id="tab-badge" class="tab-badge" hidden></b></a>
+        <a href="#/cuisiner" data-tab="cuisiner"><span aria-hidden="true">🍳</span>Cuisiner</a>
+        <a href="#/termines" data-tab="termines"><span aria-hidden="true">✅</span>Terminés</a>
+      </nav>
+    </section>
+  </div>
+
+  <!-- Feuille modale réutilisable -->
+  <div id="sheet-backdrop" class="backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div id="sheet-content"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

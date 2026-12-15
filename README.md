@@ -115,3 +115,4 @@ Affaire, lieux, personnages et sociétés sont entièrement fictifs.
 |---|---|---|
 | 🛒 **Nos courses** : liste de courses partagée | https://teij2089.github.io/heure-morte/courses/ | [`liste-courses/GUIDE-INSTALLATION.md`](liste-courses/GUIDE-INSTALLATION.md) |
 | 📖 **Nos recettes** : carnet de recettes de famille, relié à « Nos courses » | https://teij2089.github.io/heure-morte/recettes/ | [`carnet-recettes/GUIDE-INSTALLATION.md`](carnet-recettes/GUIDE-INSTALLATION.md) |
+| 🧊 **Notre frigo** : inventaire du frigo, du congélateur et des placards, relié aux deux autres | https://teij2089.github.io/heure-morte/frigo/ | [`notre-frigo/GUIDE-INSTALLATION.md`](notre-frigo/GUIDE-INSTALLATION.md) |
