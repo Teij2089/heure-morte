@@ -198,7 +198,7 @@ function rememberFrom(it, countIt) {
   state.backend.remember(memoryKey(it.name), d, countIt);
 }
 
-function addItem({ name, qty, price, store, category }) {
+function addItem({ name, qty, price, store, category, detail }) {
   name = String(name || '').trim();
   if (!name) return;
   const it = {
@@ -208,6 +208,7 @@ function addItem({ name, qty, price, store, category }) {
     price: price ?? null,
     store: cleanStore(store),
     category: category || guessCategory(name),
+    detail: String(detail || '').trim(),
     checked: false,
     createdAt: Date.now(),
     updatedAt: Date.now()
@@ -350,7 +351,10 @@ function itemHtml(it) {
   const q = it.qty || 1;
   if (it.price !== null && it.price !== undefined) meta.push(q !== 1 ? `${fmtQty(q)} × ${fmtEur(it.price)}` : fmtEur(it.price));
   else if (q !== 1) meta.push(`× ${fmtQty(q)}`);
+  // Articles envoyés par « Nos recettes » : quantité précise (« 200 g ») et recette d'origine.
+  if (it.detail) meta.unshift(esc(it.detail));
   if (it.store && state.storeFilter === null) meta.push(esc(it.store));
+  if (Array.isArray(it.recettes) && it.recettes.length) meta.push('🍳 ' + esc(it.recettes.map(r => r && r.name).filter(Boolean).join(', ')));
   return `<div class="item ${it.checked ? 'is-checked' : ''}" data-id="${esc(it.id)}">
     <button type="button" class="check" data-act="toggle" aria-pressed="${!!it.checked}" aria-label="${it.checked ? 'Décocher' : 'Cocher'} ${esc(it.name)}"><span>✓</span></button>
     <button type="button" class="item-body" data-act="edit" aria-label="Modifier ${esc(it.name)}">
@@ -425,6 +429,8 @@ function openItemSheet({ item = null, name = '' } = {}) {
       ${mem ? `<p class="hint">💡 Dernier prix et magasin connus pré-remplis.</p>` : ''}
       <label class="label" for="f-name">Article</label>
       <input id="f-name" class="input" value="${esc(v.name)}" required autocapitalize="sentences">
+      <label class="label" for="f-detail">Précision <span class="muted">(facultatif)</span></label>
+      <input id="f-detail" class="input" value="${esc(v.detail || '')}" placeholder="ex. 200 g, bio, en promo…">
 
       <div class="row2">
         <div>
@@ -502,8 +508,11 @@ function openItemSheet({ item = null, name = '' } = {}) {
         qty: parseQty(qtyEl.value),
         price: parsePrice(priceEl.value),
         store: cleanStore(storeEl.value),
-        category
+        category,
+        detail: $('#f-detail', root).value.trim()
       };
+      // Précision modifiée à la main : « Nos recettes » n'additionnera plus de quantités dessus.
+      if (editing && data.detail !== (item.detail || '')) data.amount = null;
       if (!data.name) { nameEl.focus(); return; }
       if (editing) {
         state.backend.updateItem(item.id, data);

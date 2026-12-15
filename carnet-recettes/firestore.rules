@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Règles communes à « Nos courses » et « Nos recettes » (même projet Firebase).
+    // Tout vit sous /familles/<CODE>/… :
+    //   articles, memoire  → liste de courses
+    //   recettes, photos   → carnet de recettes
+    // Il faut connaître le code pour lire ou écrire : impossible de lister les codes des autres.
+    match /familles/{code}/{collectionName}/{docId} {
+      allow read, write: if request.auth != null
+        && code.size() >= 6
+        && collectionName in ['articles', 'memoire', 'recettes', 'photos'];
+    }
+  }
+}

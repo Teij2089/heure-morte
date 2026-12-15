@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nos recettes</title>
+  <meta name="description" content="Le carnet de recettes de la famille, partagé en temps réel.">
+  <meta name="theme-color" content="#b45309">
+  <meta name="color-scheme" content="light dark">
+  <!-- iPhone : application plein écran depuis l'écran d'accueil -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Recettes">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Thème et taille du texte appliqués avant l'affichage (pas de flash).
+    (function () {
+      var t = localStorage.getItem('recettes.theme') || 'auto';
+      if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.text = localStorage.getItem('recettes.texte') || 'normal';
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Accueil : rejoindre la famille -->
+    <section id="screen-join" class="screen" hidden>
+      <div class="join-box">
+        <div class="join-logo" aria-hidden="true">📖</div>
+        <h1 class="serif">Nos recettes</h1>
+        <p class="muted">Le carnet de la famille : les recettes de mamie, de maman et les nôtres, sur vos deux téléphones.</p>
+
+        <div id="join-detected" class="card card-accent" hidden></div>
+
+        <form id="form-join" class="card" autocomplete="off">
+          <label for="join-code" class="label">Notre code de partage familial</label>
+          <input id="join-code" class="input input-code" placeholder="ex. FRAISE-7K3P" autocapitalize="characters" spellcheck="false" maxlength="30">
+          <p class="hint">💡 Mettez <b>le même code que dans « Nos courses »</b> : le bouton 🛒 enverra alors les ingrédients dans votre liste de courses.</p>
+          <button class="btn btn-primary btn-big" type="submit">Ouvrir notre carnet</button>
+        </form>
+
+        <div class="or"><span>ou</span></div>
+        <button id="btn-create" class="btn btn-secondary btn-big" type="button">Créer un nouveau code</button>
+        <p id="join-error" class="error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- Liste des recettes -->
+    <section id="screen-home" class="screen" hidden>
+      <header class="topbar">
+        <div class="topbar-row">
+          <h1 class="serif title">Nos recettes <span id="sync-dot" class="sync-dot" title="Synchronisation"></span></h1>
+          <button class="icon-btn" id="btn-settings" type="button" aria-label="Réglages">⚙️</button>
+        </div>
+        <div class="search">
+          <span aria-hidden="true">🔍</span>
+          <input id="search" type="search" class="input" placeholder="Nom, ingrédient, mamie…" enterkeyhint="search" aria-label="Rechercher une recette">
+        </div>
+        <div class="chips" id="cat-chips" role="tablist" aria-label="Catégories"></div>
+      </header>
+      <div id="demo-banner" class="banner" hidden>Mode test : les recettes ne sont <b>pas</b> partagées (firebase-config.js est vide).</div>
+      <div id="error-banner" class="banner banner-error" role="alert" hidden></div>
+      <div class="filters" id="filters"></div>
+      <main id="recipe-list" class="recipe-list" aria-live="polite"></main>
+      <button id="btn-add" class="fab" type="button" aria-label="Ajouter une recette">＋ <span>Recette</span></button>
+    </section>
+
+    <!-- Fiche recette -->
+    <section id="screen-recipe" class="screen" hidden></section>
+
+    <!-- Formulaire -->
+    <section id="screen-edit" class="screen" hidden></section>
+
+    <!-- Mode cuisine -->
+    <section id="screen-cook" class="screen cook" hidden></section>
+  </div>
+
+  <!-- Minuteurs en cours (visibles partout) -->
+  <div id="timer-bar" class="timer-bar" hidden></div>
+
+  <!-- Alarme de fin de minuteur -->
+  <div id="alarm" class="alarm" role="alertdialog" aria-live="assertive" hidden></div>
+
+  <!-- Feuille modale réutilisable -->
+  <div id="sheet-backdrop" class="backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div id="sheet-content"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
