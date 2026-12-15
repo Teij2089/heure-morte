@@ -1,6 +1,6 @@
 // Service worker : permet d'ouvrir l'application même sans réseau (en magasin).
 // Changez VERSION à chaque mise à jour du site pour forcer le rafraîchissement.
-const VERSION = 'courses-v1';
+const VERSION = 'courses-v2';
 const FILES = [
   './',
   './index.html',
@@ -22,7 +22,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('courses-') && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

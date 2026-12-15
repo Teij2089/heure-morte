@@ -1,7 +1,7 @@
 {
   "firestore": { "rules": "firestore.rules" },
   "hosting": {
-    "public": "web",
+    "public": "../docs/courses",
     "ignore": ["firebase.json", "**/.*"],
     "headers": [
       { "source": "sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }

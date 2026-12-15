@@ -1,7 +1,7 @@
 # Génère les icônes de l'application (python3 outils/icones.py)
 from PIL import Image, ImageDraw
 import os
-OUT = os.path.join(os.path.dirname(__file__), '..', 'web', 'icons')
+OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'courses', 'icons')
 os.makedirs(OUT, exist_ok=True)
 
 def icon(size, maskable=False, rounded=True):
