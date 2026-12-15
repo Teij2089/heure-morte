@@ -1,0 +1,85 @@
+{
+  "id": "fraise_coup_davance",
+  "titre": "Fraise a toujours un coup d'avance",
+
+  "style": "Hyperrealistic Pixar-style 3D animation, cinematic lighting, shallow depth of field, rich saturated colors, highly detailed fruit skin textures, expressive cartoon faces with big glossy eyes, soap-opera drama mood",
+
+  "personnages": {
+    "Fraise": "a female anthropomorphic strawberry, glossy bright red skin covered with tiny golden seeds, a crown of fresh green leaves on her head like a messy bun, big emerald-green eyes with long black eyelashes, thin arms and legs, wearing small gold hoop earrings and a pink silk scarf",
+    "Banane": "a male anthropomorphic banana, tall and slightly curved, smooth yellow peel with a few brown freckles, brown stem on top styled like a quiff, big brown eyes, confident smirk, wearing a black leather jacket and a thin silver chain",
+    "Pêche": "a female anthropomorphic peach, round soft fuzzy orange-pink skin with a blushing gradient, one green leaf on her head like a hair clip, big honey-colored eyes with long lashes, glossy lips, wearing a white summer dress",
+    "Nectarine": "a male anthropomorphic nectarine, smooth shiny red-and-yellow skin without fuzz, short brown stem on top, calm hazel eyes, charming half-smile, wearing a navy blue turtleneck sweater and a silver watch, visibly the banana's brother by his same confident attitude"
+  },
+
+  "scenes": [
+    {
+      "lieu": "a cozy modern kitchen at night, inside a giant fruit bowl turned into a living room, warm lamp light",
+      "personnages": ["Fraise", "Banane"],
+      "action": "Banane is asleep on the couch. His phone lights up on the table with a message notification showing a peach emoji and a red heart. Fraise picks up the phone, her face lit by the screen, her eyes widen in shock. Banane wakes up, panicking.",
+      "camera": "slow push-in on Fraise's face, then quick cut to Banane",
+      "dialogues": [
+        {"personnage": "Fraise", "ton": "suspicious, cold", "texte": "Pêche ? Pourquoi elle t'écrit à minuit ?"},
+        {"personnage": "Banane", "ton": "nervous, stammering", "texte": "C'est... pour un projet de smoothie !"}
+      ],
+      "duree": 8
+    },
+    {
+      "lieu": "a romantic fruit market terrace at night, string lights, small round café tables",
+      "personnages": ["Fraise", "Banane", "Pêche"],
+      "action": "Fraise hides behind a stack of crates, wearing sunglasses. In the background, Banane and Pêche sit very close at a café table, laughing, then Pêche kisses Banane on the cheek. Fraise slowly lowers her sunglasses.",
+      "camera": "over-the-shoulder shot from behind Fraise, rack focus to the couple",
+      "dialogues": [
+        {"personnage": "Fraise", "ton": "whispering, sarcastic", "texte": "Un projet de smoothie... bien sûr."}
+      ],
+      "duree": 8
+    },
+    {
+      "lieu": "the same fruit market terrace at night, string lights",
+      "personnages": ["Fraise", "Banane", "Pêche"],
+      "action": "Fraise walks up calmly to the table and stands with crossed arms. Banane jumps up from his chair, spilling his drink. Pêche looks at Banane, outraged.",
+      "camera": "medium shot, dramatic zoom on Banane's shocked face",
+      "dialogues": [
+        {"personnage": "Banane", "ton": "panicked", "texte": "Fraise ! C'est pas ce que tu crois !"},
+        {"personnage": "Pêche", "ton": "outraged", "texte": "Attends... t'es en couple ?!"}
+      ],
+      "duree": 8
+    },
+    {
+      "lieu": "the same fruit market terrace at night, string lights",
+      "personnages": ["Fraise", "Banane", "Nectarine"],
+      "action": "Fraise smiles, totally calm and confident. Nectarine walks into frame from behind her and gently puts his arm around Fraise's shoulders. Fraise leans on him.",
+      "camera": "low-angle hero shot of Fraise, Nectarine entering in slow motion",
+      "dialogues": [
+        {"personnage": "Fraise", "ton": "calm, amused", "texte": "T'inquiète, Banane. Moi aussi, j'ai quelqu'un."}
+      ],
+      "duree": 8
+    },
+    {
+      "lieu": "the same fruit market terrace at night, string lights",
+      "personnages": ["Fraise", "Banane", "Nectarine"],
+      "action": "Banane's jaw drops, he stares at Nectarine in total disbelief. Nectarine shrugs with a smirk. Fraise turns to the camera and winks.",
+      "camera": "dramatic whip pan from Banane to Nectarine, ends on a close-up of Fraise winking at the camera",
+      "dialogues": [
+        {"personnage": "Banane", "ton": "shocked, shouting", "texte": "NECTARINE ?! Mon propre frère ?!"},
+        {"personnage": "Nectarine", "ton": "relaxed, smug", "texte": "Désolé frérot... elle avait un coup d'avance."}
+      ],
+      "duree": 8
+    }
+  ],
+
+  "tiktok": {
+    "description": "Banane pensait être malin... mais Fraise avait TOUJOURS un coup d'avance 🍓😏 Team Fraise ou Team Banane ? Dis-le en commentaire 👇",
+    "hashtags": ["#fruitdrama", "#fruitlove", "#drama", "#pixar", "#ia", "#histoire", "#trahison", "#couple", "#pourtoi", "#fyp"]
+  },
+
+  "musique": {
+    "fichier": "",
+    "volume": 0.12
+  },
+
+  "sous_titres": {
+    "police": "Arial",
+    "taille": 82,
+    "mots_par_ligne": 4
+  }
+}
