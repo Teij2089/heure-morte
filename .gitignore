@@ -3,3 +3,4 @@ build/
 .DS_Store
 liste-courses/liste-courses.zip
 carnet-recettes/carnet-recettes.zip
+*-debug.log
