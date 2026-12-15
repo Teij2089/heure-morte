@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nos courses</title>
+  <meta name="description" content="Liste de courses partagée en famille, synchronisée en temps réel.">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="color-scheme" content="light dark">
+  <!-- iPhone : application plein écran depuis l'écran d'accueil -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Courses">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Thème appliqué avant l'affichage pour éviter un flash blanc.
+    (function () {
+      var t = localStorage.getItem('courses.theme') || 'auto';
+      if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Écran d'accueil : créer ou rejoindre une liste -->
+    <section id="screen-join" class="screen" hidden>
+      <div class="join-box">
+        <div class="join-logo" aria-hidden="true">🛒</div>
+        <h1>Nos courses</h1>
+        <p class="muted">Une liste partagée, mise à jour en direct sur vos deux téléphones.</p>
+
+        <form id="form-join" class="card" autocomplete="off">
+          <label for="join-code" class="label">J'ai reçu un code de partage</label>
+          <input id="join-code" class="input input-code" placeholder="ex. FRAISE-7K3P" autocapitalize="characters" spellcheck="false" maxlength="30">
+          <button class="btn btn-primary btn-big" type="submit">Rejoindre la liste</button>
+        </form>
+
+        <div class="or"><span>ou</span></div>
+
+        <button id="btn-create" class="btn btn-secondary btn-big" type="button">Créer une nouvelle liste</button>
+        <p id="join-error" class="error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- Écran principal : la liste -->
+    <section id="screen-list" class="screen" hidden>
+      <header class="topbar">
+        <div class="topbar-row">
+          <div class="totals" id="totals" role="button" tabindex="0" aria-label="Voir les totaux par magasin">
+            <div class="total-label">Total estimé <span id="sync-dot" class="sync-dot" title="Synchronisation"></span></div>
+            <div class="total-value" id="total-value">0,00 €</div>
+            <div class="total-sub" id="total-sub">Rien dans le caddie</div>
+          </div>
+          <button class="icon-btn" id="btn-settings" type="button" aria-label="Réglages">⚙️</button>
+        </div>
+        <div class="store-chips" id="store-chips" role="tablist" aria-label="Filtrer par magasin"></div>
+      </header>
+
+      <div id="demo-banner" class="banner" hidden>
+        Mode test : la liste n'est <b>pas</b> partagée. Remplissez <code>firebase-config.js</code> (voir le guide).
+      </div>
+      <div id="error-banner" class="banner banner-error" role="alert" hidden></div>
+
+      <main id="list" class="list" aria-live="polite"></main>
+
+      <div class="bottom">
+        <div id="suggestions" class="suggestions" hidden></div>
+        <form id="form-add" class="addbar" autocomplete="off">
+          <button type="button" id="btn-frequent" class="btn btn-ghost addbar-side" aria-label="Articles fréquents">⭐</button>
+          <input id="add-input" class="input" placeholder="Ajouter un article…" enterkeyhint="go" aria-label="Nom de l'article">
+          <button type="submit" class="btn btn-primary addbar-plus" aria-label="Ajouter">＋</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Feuille modale réutilisable (ajout / modification / réglages / fréquents / totaux) -->
+  <div id="sheet-backdrop" class="backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div id="sheet-content"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
