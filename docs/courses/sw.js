@@ -1,6 +1,6 @@
 // Service worker : permet d'ouvrir l'application même sans réseau (en magasin).
 // Changez VERSION à chaque mise à jour du site pour forcer le rafraîchissement.
-const VERSION = 'courses-v3';
+const VERSION = 'courses-v4';
 const FILES = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const FILES = [
   './categories.js',
   './firebase-config.js',
   './vendor/firebase.js',
+  '../frigo/produits.js',   // pour ranger un article acheté dans « Notre frigo »
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

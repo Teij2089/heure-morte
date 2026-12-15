@@ -24,7 +24,9 @@ familles/{CODE}/
 └── photos/{id}       ← photo en grand de chaque recette (« Nos recettes »)
 ```
 
-Règles de sécurité communes : [`firestore.rules`](firestore.rules). Elles exigent une connexion anonyme Firebase, un code d'au moins 6 caractères et l'une des quatre collections ci-dessus.
+« Notre frigo » ajoute `inventaire`, `habitudes` et `historique`, lit les recettes et écrit aussi dans `articles` (ingrédients manquants, avec ces mêmes règles) : voir [`../notre-frigo/FORMAT-ECHANGE.md`](../notre-frigo/FORMAT-ECHANGE.md).
+
+Règles de sécurité communes : [`firestore.rules`](firestore.rules). Elles exigent une connexion anonyme Firebase, un code d'au moins 6 caractères et l'une des collections autorisées (les quatre ci-dessus et les trois de « Notre frigo »).
 
 ---
 

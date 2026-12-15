@@ -6,6 +6,7 @@ import { CATEGORIES, CATEGORY_BY_ID, guessCategory, normalize } from './categori
 
 const LS_FAMILY = 'courses.famille';
 const LS_THEME = 'courses.theme';
+const LS_FRIDGE = 'courses.proposerFrigo'; // « 0 » = ne pas proposer de ranger dans « Notre frigo »
 const NO_STORE = '\u0000sans'; // clé interne pour « sans magasin »
 
 const state = {
@@ -113,6 +114,7 @@ async function createFirebaseBackend(code, handlers) {
 
   const itemsCol = fb.collection(db, 'familles', code, 'articles');
   const memCol = fb.collection(db, 'familles', code, 'memoire');
+  const fridgeCol = fb.collection(db, 'familles', code, 'inventaire');   // « Notre frigo »
   const fail = err => handlers.onError(err);
 
   const unsubs = [];
@@ -149,6 +151,18 @@ async function createFirebaseBackend(code, handlers) {
       return fb.setDoc(fb.doc(memCol, key), payload, { merge: true }).catch(fail);
     },
     forget: key => fb.deleteDoc(fb.doc(memCol, key)).catch(fail),
+    // Range des articles achetés dans l'inventaire de « Notre frigo » (voir notre-frigo/FORMAT-ECHANGE.md).
+    // Renvoie 'ok', 'denied' (règles Firebase pas encore publiées) ou 'error'.
+    storeToFridge: entries => {
+      const b = fb.writeBatch(db);
+      entries.forEach(({ article, stock }) => {
+        b.set(fb.doc(fridgeCol, stock.id), strip(stock));
+        b.update(fb.doc(itemsCol, article.id), { frigo: stock.id, updatedAt: Date.now() });
+      });
+      const p = b.commit().then(() => 'ok', err => (/permission-denied/.test(err.code || '') ? 'denied' : 'error'));
+      // Hors ligne, Firestore garde l'écriture et l'enverra plus tard : on n'attend pas.
+      return Promise.race([p, new Promise(r => setTimeout(() => r('ok'), 2500))]);
+    },
     close: () => unsubs.forEach(u => u())
   };
 }
@@ -181,6 +195,7 @@ function createLocalBackend(code, handlers) {
       save();
     },
     forget: key => { delete data.memory[key]; save(); },
+    storeToFridge: async () => 'local',
     close: () => window.removeEventListener('storage', onStorage)
   };
 }
@@ -239,6 +254,31 @@ function toggleItem(id) {
   if (!it) return;
   if (navigator.vibrate) navigator.vibrate(12);
   state.backend.updateItem(id, { checked: !it.checked });
+  // Article acheté : proposer de le ranger dans « Notre frigo ».
+  if (!it.checked && !it.frigo && proposeFridge()) {
+    toast(`✓ ${it.name}`, { action: '🧊 Ranger au frigo', onAction: () => storeToFridge([{ ...it, checked: true }]) });
+  }
+}
+
+// ---------- Lien avec « Notre frigo » (inventaire) ----------
+
+const proposeFridge = () => localStorage.getItem(LS_FRIDGE) !== '0' && state.backend && state.backend.kind === 'firebase';
+
+async function storeToFridge(items) {
+  items = items.filter(it => it && !it.frigo);
+  if (!items.length) return true;
+  let mod;
+  try { mod = await import('../frigo/produits.js'); }
+  catch { toast('« Notre frigo » est introuvable pour le moment (réseau ?)'); return false; }
+  const now = Date.now();
+  const entries = items.map(article => ({ article, stock: mod.articleToStock(article, { id: newId(), now }) }));
+  const res = await state.backend.storeToFridge(entries);
+  if (res === 'denied') { toast('Accès refusé : publie les nouvelles règles Firebase (voir guide de « Notre frigo »)', { duration: 8000 }); return false; }
+  if (res === 'local') { toast('Mode test : « Notre frigo » a besoin de Firebase'); return false; }
+  if (res !== 'ok') { toast('Impossible de ranger dans « Notre frigo » pour le moment'); return false; }
+  const loc = mod.LOCATION_BY_ID[entries[0].stock.location];
+  toast(entries.length === 1 ? `🧊 « ${entries[0].stock.name} » rangé : ${loc ? loc.label.toLowerCase() : 'frigo'}` : `🧊 ${entries.length} articles rangés dans « Notre frigo »`);
+  return true;
 }
 
 function deleteItems(ids, message) {
@@ -355,6 +395,7 @@ function itemHtml(it) {
   if (it.detail) meta.unshift(esc(it.detail));
   if (it.store && state.storeFilter === null) meta.push(esc(it.store));
   if (Array.isArray(it.recettes) && it.recettes.length) meta.push('🍳 ' + esc(it.recettes.map(r => r && r.name).filter(Boolean).join(', ')));
+  if (it.frigo && it.frigo !== 'ignore') meta.push('🧊 rangé');
   return `<div class="item ${it.checked ? 'is-checked' : ''}" data-id="${esc(it.id)}">
     <button type="button" class="check" data-act="toggle" aria-pressed="${!!it.checked}" aria-label="${it.checked ? 'Décocher' : 'Cocher'} ${esc(it.name)}"><span>✓</span></button>
     <button type="button" class="item-body" data-act="edit" aria-label="Modifier ${esc(it.name)}">
@@ -569,15 +610,25 @@ function openTotalsSheet() {
 function openClearSheet() {
   const checked = [...state.items.values()].filter(i => i.checked);
   if (!checked.length) return;
+  const toStore = proposeFridge() ? checked.filter(i => !i.frigo) : [];
   openSheet(`<h2 class="sheet-title">Vider les articles cochés ?</h2>
     <p>${checked.length} article${checked.length > 1 ? 's' : ''} déjà dans le caddie ${checked.length > 1 ? 'seront retirés' : 'sera retiré'} de la liste, sur les deux téléphones. Ils restent dans vos articles fréquents ⭐.</p>
+    ${toStore.length ? `<p class="hint">🧊 ${toStore.length} ${toStore.length > 1 ? 'ne sont pas encore rangés' : 'n’est pas encore rangé'} dans « Notre frigo ».</p>` : ''}
     <div class="sheet-actions">
-      <button type="button" class="btn btn-danger btn-big" id="confirm-clear">Oui, vider (${checked.length})</button>
+      ${toStore.length ? `<button type="button" class="btn btn-primary btn-big" id="confirm-store">🧊 Ranger dans « Notre frigo » puis vider</button>` : ''}
+      <button type="button" class="btn btn-danger btn-big" id="confirm-clear">${toStore.length ? 'Vider sans ranger' : 'Oui, vider'} (${checked.length})</button>
       <button type="button" class="btn btn-ghost btn-big" data-close>Annuler</button>
     </div>`, root => {
     $('#confirm-clear', root).addEventListener('click', () => {
       closeSheet();
       deleteItems(checked.map(i => i.id), `${checked.length} article${checked.length > 1 ? 's' : ''} retiré${checked.length > 1 ? 's' : ''}`);
+    });
+    $('#confirm-store', root)?.addEventListener('click', async () => {
+      closeSheet();
+      if (await storeToFridge(toStore)) {
+        state.backend.deleteItems(checked.map(i => i.id));
+        toast(`🧊 ${toStore.length} article${toStore.length > 1 ? 's' : ''} rangé${toStore.length > 1 ? 's' : ''} dans « Notre frigo », liste vidée`);
+      }
     });
   });
 }
@@ -609,6 +660,11 @@ function openSettingsSheet() {
       </div>
     </div>
     <div class="card">
+      <span class="label">🧊 Notre frigo</span>
+      <label class="fridge-opt"><input type="checkbox" id="s-fridge" ${localStorage.getItem(LS_FRIDGE) !== '0' ? 'checked' : ''}> Quand je coche un article, proposer de le ranger dans l’inventaire</label>
+      <a class="btn btn-secondary btn-big" href="../frigo/?famille=${encodeURIComponent(state.family)}" style="margin-top:10px">🧊 Ouvrir « Notre frigo »</a>
+    </div>
+    <div class="card">
       <span class="label">Articles mémorisés (${state.memory.size})</span>
       <p class="hint">Dernier prix et magasin connus de chaque article.</p>
       <button type="button" class="btn btn-secondary btn-big" id="s-memory">Gérer les articles mémorisés</button>
@@ -634,6 +690,7 @@ function openSettingsSheet() {
       root.querySelectorAll('[data-theme-opt]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
     }));
     $('#s-memory', root).addEventListener('click', openMemorySheet);
+    $('#s-fridge', root).addEventListener('change', e => localStorage.setItem(LS_FRIDGE, e.target.checked ? '1' : '0'));
     $('#s-leave', root).addEventListener('click', () => {
       openSheet(`<h2 class="sheet-title">Quitter la liste ?</h2>
         <p>La liste n'est pas effacée : elle reste sur l'autre téléphone. Pour revenir, il faudra retaper le code <b>${esc(state.family)}</b> — notez-le !</p>
@@ -688,14 +745,14 @@ function renderSuggestions() {
 // ---------- Toast, thème, presse-papiers ----------
 
 let toastTimer = null;
-function toast(msg, { action, onAction } = {}) {
+function toast(msg, { action, onAction, duration } = {}) {
   const t = $('#toast');
   t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button" class="toast-btn">${esc(action)}</button>` : ''}`;
   t.hidden = false;
   t.classList.add('show');
   if (action) $('.toast-btn', t).onclick = () => { onAction(); hideToast(); };
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(hideToast, action ? 6000 : 2500);
+  toastTimer = setTimeout(hideToast, duration || (action ? 6000 : 2500));
 }
 function hideToast() {
   const t = $('#toast');

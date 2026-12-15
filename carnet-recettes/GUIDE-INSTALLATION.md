@@ -50,7 +50,7 @@ Firebase est la « base de données dans le nuage » qui relie vos deux téléph
        match /familles/{code}/{collectionName}/{docId} {
          allow read, write: if request.auth != null
            && code.size() >= 6
-           && collectionName in ['articles', 'memoire', 'recettes', 'photos'];
+           && collectionName in ['articles', 'memoire', 'recettes', 'photos', 'inventaire', 'habitudes', 'historique'];
        }
      }
    }
@@ -58,7 +58,7 @@ Firebase est la « base de données dans le nuage » qui relie vos deux téléph
 
 7. Cliquez sur le bouton bleu **Publier** (« Publish »). Un message confirme la publication.
 
-✅ C'est tout pour Firebase. La seule différence avec avant : `'recettes', 'photos'` ont été ajoutés à la dernière ligne. Votre liste de courses n'est pas touchée.
+✅ C'est tout pour Firebase. La seule différence avec avant : `'recettes', 'photos'` ont été ajoutés à la dernière ligne (et `'inventaire', 'habitudes', 'historique'` pour « Notre frigo », voir `notre-frigo/GUIDE-INSTALLATION.md`). Votre liste de courses n'est pas touchée.
 
 **Ce que ces règles signifient :** seules nos applications peuvent lire ou écrire, et seulement dans le « dossier » dont elles connaissent le **code familial**. Personne ne peut voir la liste des codes. Gardez votre code pour vous, comme le code d'un cadenas.
 
