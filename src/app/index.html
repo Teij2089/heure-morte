@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0e11">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="L’Heure morte — enquête policière coopérative. Application compagnon du dossier imprimé.">
+<title>L’Heure morte — Une enquête à Ombreval</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v={{VERSION}}">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar">
+  <a class="brand" href="#/hub" aria-label="Tableau de bord">L’Heure <span>morte</span></a>
+  <div class="actbadge" id="actbadge" aria-live="polite"></div>
+  <button class="iconbtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer">☰</button>
+</header>
+<nav class="drawer" id="drawer" hidden aria-label="Menu principal"></nav>
+<main id="main" tabindex="-1"></main>
+<nav class="tabbar" id="tabbar" aria-label="Navigation"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<noscript><p style="padding:1rem">Cette application nécessite JavaScript.</p></noscript>
+<script src="data.js?v={{VERSION}}"></script>
+<script src="app.js?v={{VERSION}}"></script>
+</body>
+</html>

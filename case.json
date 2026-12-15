@@ -1,0 +1,4857 @@
+{
+  "meta": {
+    "title": "L’Heure morte",
+    "subtitle": "Une enquête à Ombreval",
+    "tagline": "La montre s’est arrêtée à 23 h 34. La vérité, elle, a continué de marcher.",
+    "version": "1.0.0",
+    "players": "1 à 3 enquêteurs",
+    "duration": "3 à 4 heures",
+    "age": "14 ans et +",
+    "salt": "OMBREVAL-1987-HM",
+    "truthCode": "HEURE-MORTE",
+    "setting": "Ombreval, petit port fictif de la Côte d’Argence. Nuit de tempête du vendredi 14 au samedi 15 novembre 2025.",
+    "playerRole": "Vous appartenez à la cellule d’enquête criminelle de Lanvic, dépêchée à Ombreval le samedi 15 novembre 2025 à 10 h, pour appuyer la brigade locale.",
+    "disclaimer": "Tous les personnages, lieux, entreprises, marques et numéros de téléphone de ce jeu sont fictifs. Les numéros utilisés appartiennent aux plages réservées à la fiction."
+  },
+  "victim": {
+    "name": "Adrien Valcourt",
+    "age": 47,
+    "born": "02/06/1978",
+    "role": "Propriétaire de l’hôtel-restaurant Le Grand Large et gérant de la SCI Albatros, porteuse du projet immobilier « Les Terrasses du Phare ».",
+    "portrait": "Fils d’Ombreval, ancien champion de voile, charmeur, autoritaire et criblé de dettes. Il voulait raser le quartier du vieux phare pour y bâtir une résidence de luxe.",
+    "discovery": "Le samedi 15 novembre 2025 à 6 h 55, Gaspard Lefloch, ancien gardien du phare, découvre le corps d’Adrien Valcourt sur les rochers de la Vieille, au pied du phare désaffecté, à l’extrémité de la jetée. Il appelle le 17 à 7 h 02."
+  },
+  "acts": [
+    {
+      "id": 1,
+      "title": "Acte I — Le terrain",
+      "envelope": "Enveloppe 1",
+      "summary": "Découverte du corps, premières constatations, premières auditions. Tout semble désigner le militant Thomas Le Guen, venu au phare à 23 h 30, l’heure exacte où la montre de la victime s’est brisée.",
+      "intro": "Samedi 15 novembre, 10 h. La tempête est tombée, mais la jetée d’Ombreval ruisselle encore. Un homme est mort au pied du phare. Sa montre, brisée, s’est arrêtée à 23 h 34. La brigade locale a déjà son suspect. À vous de reprendre le dossier depuis le début.",
+      "objectives": [
+        "Prendre connaissance des pièces de l’enveloppe 1.",
+        "Déverrouiller le téléphone de la victime.",
+        "Interroger les premiers témoins et Thomas Le Guen.",
+        "Formuler la théorie de la brigade : à quelle heure la victime est-elle morte selon elle ?"
+      ],
+      "gate": "acte2"
+    },
+    {
+      "id": 2,
+      "title": "Acte II — Le doute",
+      "envelope": "Enveloppe 2",
+      "summary": "L’autopsie, la marée et le téléphone de la victime démolissent la première théorie : Adrien Valcourt était vivant bien après 23 h 34. Un détournement de fonds fait d’Inès Morvan la nouvelle suspecte.",
+      "intro": "Dimanche 16 novembre, 9 h. Le rapport de l’institut médico-légal vient d’arriver. Le légiste est formel : quelque chose ne colle pas avec l’heure de la montre. Le procureur suspend la garde à vue de Thomas Le Guen. Ouvrez l’enveloppe 2.",
+      "objectives": [
+        "Établir l’heure réelle de la chute à l’aide de la marée et de l’autopsie.",
+        "Comprendre pourquoi la montre indique 23 h 34.",
+        "Accéder à la messagerie de la victime.",
+        "Ouvrir le coffre de son bureau."
+      ],
+      "gate": "acte3"
+    },
+    {
+      "id": 3,
+      "title": "Acte III — La marée remonte",
+      "envelope": "Enveloppe 3",
+      "summary": "Le contenu du coffre révèle l’affaire Albatros. Les alibis sont vérifiés un à un. Un seul homme a pu se trouver sur la jetée à 1 h 15, et c’est celui qui avait fixé l’heure du décès.",
+      "intro": "Lundi 17 novembre, 8 h. Le coffre est ouvert. Ce soir, le conseil municipal devait voter le permis des Terrasses du Phare. Les vérifications d’alibis que vous avez demandées sont arrivées dans l’enveloppe 3. Le temps de l’accusation approche.",
+      "objectives": [
+        "Déchiffrer le dossier Albatros.",
+        "Vérifier l’alibi de chaque suspect pour la fenêtre 0 h 45 – 1 h 45.",
+        "Identifier le véhicule venu sur la jetée à 1 h 04.",
+        "Porter l’accusation finale."
+      ],
+      "gate": null
+    }
+  ],
+  "profiles": [
+    {
+      "id": "terrain",
+      "name": "Terrain",
+      "icon": "▲",
+      "desc": "Lieux, véhicules, vidéosurveillance, tickets, marée et météo. Vous savez qui est passé où, et quand."
+    },
+    {
+      "id": "scientifique",
+      "name": "Scientifique",
+      "icon": "●",
+      "desc": "Corps, autopsie, objets, téléphone, relevés et documents techniques. Vous savez ce que disent les preuves matérielles."
+    },
+    {
+      "id": "interrogatoire",
+      "name": "Interrogatoire",
+      "icon": "■",
+      "desc": "Auditions, presse, courriers et témoignages. Vous savez ce que disent les gens — et ce qu’ils taisent."
+    }
+  ],
+  "distribution": {
+    "1": {
+      "players": [
+        {
+          "id": "solo",
+          "name": "Enquêteur",
+          "profiles": [
+            "terrain",
+            "scientifique",
+            "interrogatoire"
+          ]
+        }
+      ]
+    },
+    "2": {
+      "players": [
+        {
+          "id": "A",
+          "name": "Enquêteur A — Terrain et Témoins",
+          "profiles": [
+            "terrain",
+            "interrogatoire:A"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Enquêteur B — Labo et Témoins",
+          "profiles": [
+            "scientifique",
+            "interrogatoire:B"
+          ]
+        }
+      ]
+    },
+    "3": {
+      "players": [
+        {
+          "id": "terrain",
+          "name": "Enquêteur Terrain",
+          "profiles": [
+            "terrain"
+          ]
+        },
+        {
+          "id": "scientifique",
+          "name": "Enquêteur Scientifique",
+          "profiles": [
+            "scientifique"
+          ]
+        },
+        {
+          "id": "interrogatoire",
+          "name": "Enquêteur Interrogatoire",
+          "profiles": [
+            "interrogatoire"
+          ]
+        }
+      ]
+    }
+  },
+  "hintCosts": {
+    "levels": [
+      3,
+      6,
+      12
+    ],
+    "factor": {
+      "1": 0.5,
+      "2": 0.75,
+      "3": 1
+    },
+    "freeFirstLevelSolo": true,
+    "wrongAccusationPenalty": 10
+  },
+  "places": [
+    {
+      "id": "phare",
+      "name": "Phare d’Ombreval",
+      "desc": "Phare désaffecté depuis 1987, à l’extrémité de la jetée. Rochers de la Vieille en contrebas, à 2,60 m sous le parapet."
+    },
+    {
+      "id": "parking",
+      "name": "Parking de la jetée",
+      "desc": "À l’enracinement de la jetée. Accessible uniquement par le quai des Brisants."
+    },
+    {
+      "id": "cam",
+      "name": "Caméra CAM-02, capitainerie",
+      "desc": "Filme le quai des Brisants, chaussée et trottoir, à 250 m du parking."
+    },
+    {
+      "id": "hotel",
+      "name": "Hôtel Le Grand Large",
+      "desc": "Boulevard de la Mer."
+    },
+    {
+      "id": "mairie",
+      "name": "Mairie d’Ombreval",
+      "desc": "Place du Marché."
+    },
+    {
+      "id": "haubans",
+      "name": "4, rue des Haubans",
+      "desc": "Cabinet médical et domicile du Dr Serre."
+    },
+    {
+      "id": "villa",
+      "name": "Villa Les Embruns",
+      "desc": "Domicile du couple Valcourt, route de la Corniche."
+    },
+    {
+      "id": "venelle",
+      "name": "Venelle des Pêcheurs",
+      "desc": "Maison de l’ancien gardien, Gaspard Lefloch."
+    },
+    {
+      "id": "lanvic",
+      "name": "Lanvic",
+      "desc": "Sous-préfecture, à 18 km d’Ombreval."
+    },
+    {
+      "id": "kerlouan",
+      "name": "Pointe de Kerlouan",
+      "desc": "De l’autre côté de la baie : 5,5 km par la route, 3 milles par la mer."
+    }
+  ],
+  "travel": [
+    {
+      "from": "parking",
+      "to": "phare",
+      "km": 0.4,
+      "min": 5,
+      "mode": "à pied"
+    },
+    {
+      "from": "cam",
+      "to": "parking",
+      "km": 0.25,
+      "min": 1,
+      "mode": "voiture"
+    },
+    {
+      "from": "parking",
+      "to": "hotel",
+      "km": 1.6,
+      "min": 3,
+      "mode": "voiture"
+    },
+    {
+      "from": "parking",
+      "to": "mairie",
+      "km": 1.2,
+      "min": 3,
+      "mode": "voiture"
+    },
+    {
+      "from": "parking",
+      "to": "haubans",
+      "km": 2.1,
+      "min": 4,
+      "mode": "voiture"
+    },
+    {
+      "from": "parking",
+      "to": "villa",
+      "km": 3,
+      "min": 5,
+      "mode": "voiture"
+    },
+    {
+      "from": "parking",
+      "to": "venelle",
+      "km": 0.6,
+      "min": 7,
+      "mode": "à pied"
+    },
+    {
+      "from": "parking",
+      "to": "lanvic",
+      "km": 18,
+      "min": 22,
+      "mode": "voiture"
+    },
+    {
+      "from": "parking",
+      "to": "lanvic",
+      "km": 18,
+      "min": 28,
+      "mode": "scooter"
+    },
+    {
+      "from": "phare",
+      "to": "kerlouan",
+      "km": 5.5,
+      "min": 30,
+      "mode": "bateau (3 milles à 6 nœuds)"
+    }
+  ],
+  "suspects": [
+    {
+      "id": "claire",
+      "code": "S1",
+      "name": "Claire Valcourt",
+      "age": 44,
+      "role": "Épouse de la victime, copropriétaire du Grand Large",
+      "portrait": {
+        "hair": "bob",
+        "shade": 0.35,
+        "glasses": false
+      },
+      "bio": "Élégante, froide en apparence, elle tient les comptes du couple depuis vingt ans. Elle sait tout des infidélités de son mari.",
+      "motive": "Assurance décès de 600 000 € dont elle est bénéficiaire, alors qu’elle venait d’engager une procédure de divorce. Infidélités répétées de son mari.",
+      "alibi": "Dîner chez sa sœur Agnès à Lanvic de 20 h à 23 h, puis retour à la villa.",
+      "secret": "Elle avait engagé un détective privé (Agence Sentinelle) pour prouver la liaison d’Adrien avec Solène Duret. Elle a récupéré le rapport à Lanvic, au bar Le Corsaire, entre 23 h 15 et 0 h 36.",
+      "lie": "Elle affirme être rentrée à 23 h 45. En réalité, elle est arrivée à 0 h 58.",
+      "lieReason": "Cacher le détective, qui renforcerait son mobile aux yeux des enquêteurs.",
+      "exclusion": "Le journal d’alarme de la villa (C06) montre la mise en service du mode nuit à 1 h 03 sans aucune ouverture jusqu’à 7 h 35. Sa voiture ne passe jamais devant la caméra du quai (A11, B03).",
+      "exclusionPieces": [
+        "C06",
+        "B03"
+      ],
+      "liePieces": [
+        "A08"
+      ]
+    },
+    {
+      "id": "thomas",
+      "code": "S2",
+      "name": "Thomas Le Guen",
+      "age": 31,
+      "role": "Militant du collectif « Sauvons le Phare »",
+      "portrait": {
+        "hair": "beanie",
+        "shade": 0.5,
+        "glasses": false
+      },
+      "bio": "Charpentier de marine, petit-fils de pêcheur. Le projet des Terrasses rasera la maison de son grand-père. Sanguin, il a menacé Valcourt en public.",
+      "motive": "Le projet immobilier détruit son quartier. Menaces publiques et message vocal menaçant le soir même.",
+      "alibi": "D’abord : « chez moi, puis chez ma compagne à Lanvic ». Ensuite : au phare de 23 h 30 à 23 h 50, puis à Lanvic.",
+      "secret": "C’est lui qui a peint « ASSASSIN DU PHARE » sur la porte du phare, ce soir-là.",
+      "lie": "Il nie s’être rendu au phare.",
+      "lieReason": "Il sait que son rendez-vous, sa dispute et le graffiti font de lui le coupable idéal.",
+      "exclusion": "À 1 h 04, il achète des cigarettes au Relais d’Argence, à Lanvic (B11), à 18 km et 28 min de scooter du phare. La chute a lieu à 1 h 15 (B02). Son scooter quitte le quai à 23 h 53 et ne revient pas (A11, B03).",
+      "exclusionPieces": [
+        "B11",
+        "B02",
+        "B03"
+      ],
+      "liePieces": [
+        "A15"
+      ]
+    },
+    {
+      "id": "ines",
+      "code": "S3",
+      "name": "Inès Morvan",
+      "age": 36,
+      "role": "Sous-directrice et comptable du Grand Large",
+      "portrait": {
+        "hair": "long",
+        "shade": 0.6,
+        "glasses": true
+      },
+      "bio": "Brillante, discrète, indispensable. Elle a fait tourner l’hôtel pendant que Valcourt jouait au promoteur.",
+      "motive": "Valcourt a découvert qu’elle avait détourné 62 000 € via sa micro-entreprise Morvan Conseil. Il la menaçait de la dénoncer le lendemain à 8 h.",
+      "alibi": "« Rentrée chez moi à 23 h, couchée. »",
+      "secret": "Elle est revenue à l’hôtel à 0 h 59 pour supprimer les fichiers comptables compromettants.",
+      "lie": "Elle prétend ne pas être ressortie de chez elle.",
+      "lieReason": "Avouer son retour à l’hôtel, c’est avouer le détournement.",
+      "exclusion": "Badges et caméra du couloir administratif (C09) : elle est dans le bureau de 1 h 02 à 1 h 38, filmée à 1 h 21. Sa Clio a ses deux phares (B06, C10).",
+      "exclusionPieces": [
+        "C09",
+        "B06",
+        "C10"
+      ],
+      "liePieces": [
+        "B07"
+      ]
+    },
+    {
+      "id": "raphael",
+      "code": "S4",
+      "name": "Raphaël Valcourt",
+      "age": 22,
+      "role": "Fils de la victime (premier mariage)",
+      "portrait": {
+        "hair": "messy",
+        "shade": 0.45,
+        "glasses": false
+      },
+      "bio": "Étudiant en droit en échec, joueur compulsif. Son père l’avait coupé de tout soutien financier.",
+      "motive": "14 000 € de dettes de jeu à rembourser avant lundi. Refus brutal de son père le soir même (« Plus un centime »). Héritier.",
+      "alibi": "« Chez moi à Lanvic, je jouais au poker en ligne. »",
+      "secret": "Il a rechuté : il passait la nuit au casino des Sables de Lanvic.",
+      "lie": "Il affirme être resté chez lui.",
+      "lieReason": "Il avait juré à toute la famille avoir arrêté de jouer, et il craint de passer pour un fils aux abois prêt à tout.",
+      "exclusion": "Registre du casino des Sables (C07) : entré à 22 h 41, sorti à 2 h 16, opérations au guichet en sa présence à 0 h 48, 1 h 12, 1 h 31 et 1 h 39.",
+      "exclusionPieces": [
+        "C07"
+      ],
+      "liePieces": [
+        "B08"
+      ]
+    },
+    {
+      "id": "solene",
+      "code": "S5",
+      "name": "Solène Duret",
+      "age": 39,
+      "role": "Journaliste au Courrier d’Argence",
+      "portrait": {
+        "hair": "updo",
+        "shade": 0.3,
+        "glasses": false
+      },
+      "bio": "Plume acérée du journal local, elle enquête depuis des mois sur les dessous du projet des Terrasses. Elle connaissait bien la victime — mieux qu’elle ne le dit.",
+      "motive": "Valcourt rompait avec elle ce soir-là et refusait de lui livrer avant lundi le dossier promis. SMS rageur à 23 h 44 : « Tu es un lâche. »",
+      "alibi": "« Chez moi à Lanvic toute la soirée, j’écrivais. »",
+      "secret": "Liaison avec la victime depuis un an. Elle était au Grand Large de 22 h 05 à 23 h 38.",
+      "lie": "Elle nie l’avoir vu ce soir-là.",
+      "lieReason": "Protéger sa source, sa réputation et son article.",
+      "exclusion": "Elle part en taxi à 23 h 38 et arrive à Lanvic à 0 h 04. Aucune autre course vers Ombreval cette nuit-là, sa voiture est au garage, et elle est connectée au serveur du journal depuis chez elle de 0 h 19 à 1 h 58 (C08).",
+      "exclusionPieces": [
+        "C08",
+        "B06"
+      ],
+      "liePieces": [
+        "B09"
+      ]
+    },
+    {
+      "id": "gaspard",
+      "code": "S6",
+      "name": "Gaspard Lefloch",
+      "age": 63,
+      "role": "Ancien gardien du phare, pêcheur — il a découvert le corps",
+      "portrait": {
+        "hair": "bald",
+        "shade": 0.55,
+        "glasses": false,
+        "beard": true
+      },
+      "bio": "Dernier gardien du phare jusqu’à son extinction en 1987. Il vit toujours dans la petite maison de la venelle des Pêcheurs, que la SCI de Valcourt veut récupérer.",
+      "motive": "Lettre d’expulsion de la SCI Albatros : il doit quitter sa maison avant le 31 décembre.",
+      "alibi": "« J’ai dormi de 22 h à 6 h 30. »",
+      "secret": "Il braconnait la civelle dans la baie cette nuit-là. Il a été contrôlé en mer par les Affaires maritimes.",
+      "lie": "Il prétend avoir dormi chez lui.",
+      "lieReason": "Cacher le braconnage, qui lui coûtera son bateau et son permis.",
+      "exclusion": "PV des Affaires maritimes (C05) : contrôlé en mer à la pointe de Kerlouan, à 3 milles, de 1 h 05 à 1 h 25, puis escorté jusqu’au port de Kerlouan à 2 h 10. Aucun débarquement possible au pied du phare par force 6 (A05).",
+      "exclusionPieces": [
+        "C05",
+        "A05"
+      ],
+      "liePieces": [
+        "A09"
+      ]
+    },
+    {
+      "id": "serre",
+      "code": "S7",
+      "name": "Dr Mathieu Serre",
+      "age": 49,
+      "role": "Médecin généraliste, adjoint au maire chargé de l’urbanisme",
+      "portrait": {
+        "hair": "short",
+        "shade": 0.4,
+        "glasses": true
+      },
+      "bio": "Ami d’enfance de la victime, médecin respecté de tout Ombreval. C’est lui qui, de garde ce matin-là, a constaté le décès.",
+      "motive": "Il a touché 80 000 € de la SCI Albatros en mars 2025 pour faire passer le permis. Valcourt menaçait de tout révéler à Solène Duret si le vote du lundi 17 échouait.",
+      "alibi": "Commission d’urbanisme à la mairie jusqu’à 23 h 45, puis « couché à minuit, réveillé à 7 h 10 par l’appel des gendarmes ».",
+      "secret": "La corruption, le rendez-vous de 1 h au phare, le meurtre, la mise en scène.",
+      "lie": "Il nie être ressorti après minuit, nie tout versement et a donné une fausse heure de décès (23 h 30, rigidité « complète »).",
+      "lieReason": "Il est le coupable.",
+      "guilty": true,
+      "exclusion": null,
+      "exclusionPieces": [],
+      "liePieces": [
+        "C13",
+        "A02"
+      ]
+    }
+  ],
+  "culprit": "serre",
+  "timeline": [
+    {
+      "t": "14/11 18:40",
+      "what": "SMS de Claire à Adrien : elle dîne chez sa sœur Agnès à Lanvic.",
+      "who": [
+        "claire"
+      ],
+      "src": [
+        "A14"
+      ]
+    },
+    {
+      "t": "14/11 19:22",
+      "what": "Alarme de la villa mise en service totale (code de Claire) : Claire part pour Lanvic.",
+      "who": [
+        "claire"
+      ],
+      "src": [
+        "C06"
+      ]
+    },
+    {
+      "t": "14/11 20:15",
+      "what": "Message vocal menaçant de Thomas Le Guen sur le répondeur d’Adrien.",
+      "who": [
+        "thomas"
+      ],
+      "src": [
+        "A12",
+        "A14"
+      ]
+    },
+    {
+      "t": "14/11 20:30",
+      "what": "Ouverture de la commission d’urbanisme à la mairie (Dr Serre rapporteur).",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "C04"
+      ]
+    },
+    {
+      "t": "14/11 21:00",
+      "what": "Adrien dîne au restaurant du Grand Large (sole, pommes vapeur).",
+      "who": [],
+      "src": [
+        "B01",
+        "B07"
+      ]
+    },
+    {
+      "t": "14/11 21:24",
+      "what": "Raphaël réclame 14 000 € à son père, qui refuse à 21 h 30.",
+      "who": [
+        "raphael"
+      ],
+      "src": [
+        "A14"
+      ]
+    },
+    {
+      "t": "14/11 21:41",
+      "what": "Adrien fixe rendez-vous à Thomas : « 23 h 30 au phare ». Thomas accepte à 21 h 58.",
+      "who": [
+        "thomas"
+      ],
+      "src": [
+        "A14"
+      ]
+    },
+    {
+      "t": "14/11 21:52",
+      "what": "Adrien photographie les virements frauduleux vers Morvan Conseil.",
+      "who": [
+        "ines"
+      ],
+      "src": [
+        "A14",
+        "B05"
+      ]
+    },
+    {
+      "t": "14/11 22:05",
+      "what": "Solène Duret entre à pied dans le hall du Grand Large.",
+      "who": [
+        "solene"
+      ],
+      "src": [
+        "B06"
+      ]
+    },
+    {
+      "t": "14/11 22:10",
+      "what": "E-mail d’Adrien à Inès : « Demain 8 h. J’ai vu les virements. »",
+      "who": [
+        "ines"
+      ],
+      "src": [
+        "B04"
+      ]
+    },
+    {
+      "t": "14/11 22:41",
+      "what": "Raphaël entre au casino des Sables à Lanvic.",
+      "who": [
+        "raphael"
+      ],
+      "src": [
+        "C07"
+      ]
+    },
+    {
+      "t": "14/11 22:45",
+      "what": "Suspension de séance à la mairie, à la demande du Dr Serre (jusqu’à 23 h).",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "C04"
+      ]
+    },
+    {
+      "t": "14/11 22:47",
+      "what": "Adrien écrit à « Albatros » (le portable du Dr Serre) : « 1 h au phare. Viens seul. Dernière chance avant lundi. » Réponse à 22 h 51 : « J’y serai. »",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "C03",
+        "B02"
+      ]
+    },
+    {
+      "t": "14/11 23:08",
+      "what": "Inès quitte le parking du Grand Large (Clio blanche, deux phares).",
+      "who": [
+        "ines"
+      ],
+      "src": [
+        "B06"
+      ]
+    },
+    {
+      "t": "14/11 23:15",
+      "what": "Claire retrouve le détective de l’Agence Sentinelle au bar Le Corsaire, à Lanvic.",
+      "who": [
+        "claire"
+      ],
+      "src": [
+        "C06"
+      ]
+    },
+    {
+      "t": "14/11 23:18",
+      "what": "Adrien quitte l’hôtel dans son SUV noir.",
+      "who": [],
+      "src": [
+        "B06"
+      ]
+    },
+    {
+      "t": "14/11 23:22",
+      "what": "SUV d’Adrien filmé vers la jetée (CAM-02).",
+      "who": [],
+      "src": [
+        "A11"
+      ]
+    },
+    {
+      "t": "14/11 23:26",
+      "what": "Scooter de Thomas (casque rouge) filmé vers la jetée.",
+      "who": [
+        "thomas"
+      ],
+      "src": [
+        "A11"
+      ]
+    },
+    {
+      "t": "14/11 23:30",
+      "what": "Dispute au phare entre Adrien et Thomas. Graffiti « ASSASSIN DU PHARE ». Adrien : « J’ai un rendez-vous plus important dans un peu plus d’une heure. »",
+      "who": [
+        "thomas"
+      ],
+      "src": [
+        "B12",
+        "A01"
+      ]
+    },
+    {
+      "t": "14/11 23:38",
+      "what": "Solène monte dans un taxi devant le Grand Large ; arrivée à Lanvic à 0 h 04.",
+      "who": [
+        "solene"
+      ],
+      "src": [
+        "B06",
+        "C08"
+      ]
+    },
+    {
+      "t": "14/11 23:40",
+      "what": "Séance levée à la mairie. Le Dr Serre signe le registre et part à 23 h 45.",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "C04"
+      ]
+    },
+    {
+      "t": "14/11 23:44",
+      "what": "SMS de Solène : « Tu es un lâche. Lundi, avec ou sans toi. »",
+      "who": [
+        "solene"
+      ],
+      "src": [
+        "A14"
+      ]
+    },
+    {
+      "t": "14/11 23:52",
+      "what": "Pleine mer : 6,10 m. Les rochers de la Vieille sont sous l’eau depuis 22 h 15 environ.",
+      "who": [],
+      "src": [
+        "A05"
+      ]
+    },
+    {
+      "t": "14/11 23:53",
+      "what": "Scooter de Thomas filmé vers la ville. Adrien retourne attendre dans son SUV.",
+      "who": [
+        "thomas"
+      ],
+      "src": [
+        "A11",
+        "B02"
+      ]
+    },
+    {
+      "t": "14/11 23:58",
+      "what": "SMS de Claire : « Tu dors à l’hôtel ? » — lu par Adrien à 0 h 02.",
+      "who": [
+        "claire"
+      ],
+      "src": [
+        "A14"
+      ]
+    },
+    {
+      "t": "15/11 00:19",
+      "what": "Solène se connecte au serveur du journal depuis son domicile de Lanvic (jusqu’à 1 h 58).",
+      "who": [
+        "solene"
+      ],
+      "src": [
+        "C08"
+      ]
+    },
+    {
+      "t": "15/11 00:21",
+      "what": "Appel de 47 s du cabinet du Dr Serre (02 61 91 47 08) vers Adrien.",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "C03",
+        "B02"
+      ]
+    },
+    {
+      "t": "15/11 00:36",
+      "what": "Claire règle l’addition au Corsaire, à Lanvic.",
+      "who": [
+        "claire"
+      ],
+      "src": [
+        "C06"
+      ]
+    },
+    {
+      "t": "15/11 00:40",
+      "what": "Fin de la pluie.",
+      "who": [],
+      "src": [
+        "A05"
+      ]
+    },
+    {
+      "t": "15/11 00:48",
+      "what": "Raphaël achète des jetons au casino.",
+      "who": [
+        "raphael"
+      ],
+      "src": [
+        "C07"
+      ]
+    },
+    {
+      "t": "15/11 00:58",
+      "what": "Claire désactive l’alarme de la villa ; mode nuit activé à 1 h 03.",
+      "who": [
+        "claire"
+      ],
+      "src": [
+        "C06"
+      ]
+    },
+    {
+      "t": "15/11 00:59",
+      "what": "Inès revient au parking du Grand Large ; badge au bureau administratif à 1 h 02.",
+      "who": [
+        "ines"
+      ],
+      "src": [
+        "B06",
+        "C09"
+      ]
+    },
+    {
+      "t": "15/11 01:04",
+      "what": "Voiture claire, un seul phare allumé (côté passager), filmée vers la jetée.",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "B03"
+      ]
+    },
+    {
+      "t": "15/11 01:04",
+      "what": "Thomas achète des cigarettes au Relais d’Argence, à Lanvic.",
+      "who": [
+        "thomas"
+      ],
+      "src": [
+        "B11"
+      ]
+    },
+    {
+      "t": "15/11 01:05",
+      "what": "Gaspard contrôlé en mer à la pointe de Kerlouan par les Affaires maritimes (jusqu’à 1 h 25).",
+      "who": [
+        "gaspard"
+      ],
+      "src": [
+        "C05"
+      ]
+    },
+    {
+      "t": "15/11 01:08",
+      "what": "Adrien marche du parking vers le phare (podomètre, 440 pas).",
+      "who": [],
+      "src": [
+        "B02"
+      ]
+    },
+    {
+      "t": "15/11 01:10",
+      "what": "La mer descend sous la cote 5,20 m : les rochers de la Vieille se découvrent.",
+      "who": [],
+      "src": [
+        "A05"
+      ]
+    },
+    {
+      "t": "15/11 01:15",
+      "what": "Le Dr Serre frappe Adrien à la tête avec une clé en croix et le fait basculer sur les rochers. Détection de chute à 1 h 15 min 40 s.",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "B01",
+        "B02"
+      ]
+    },
+    {
+      "t": "15/11 01:16",
+      "what": "Alerte de chute annulée (1 h 16 min 05 s), téléphone déverrouillé avec l’empreinte de la victime, SMS « Albatros » et appel de 0 h 21 effacés.",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "B02"
+      ]
+    },
+    {
+      "t": "15/11 01:18",
+      "what": "Montre reculée à 23 h 34 et verre brisé ; téléphone lancé vers la mer, il tombe dans une flaque (immersion détectée à 1 h 18). Clé en croix jetée à la mer.",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "B02",
+        "A03"
+      ]
+    },
+    {
+      "t": "15/11 01:23",
+      "what": "Depuis la mer, Gaspard et les agents voient une lumière unique quitter la jetée.",
+      "who": [
+        "gaspard",
+        "serre"
+      ],
+      "src": [
+        "C05"
+      ]
+    },
+    {
+      "t": "15/11 01:25",
+      "what": "La voiture borgne repasse devant la caméra vers la ville.",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "B03"
+      ]
+    },
+    {
+      "t": "15/11 01:31",
+      "what": "Raphaël encaisse ses gains au guichet du casino.",
+      "who": [
+        "raphael"
+      ],
+      "src": [
+        "C07"
+      ]
+    },
+    {
+      "t": "15/11 01:38",
+      "what": "Inès quitte le bureau administratif ; sortie du parking à 1 h 41.",
+      "who": [
+        "ines"
+      ],
+      "src": [
+        "C09",
+        "B06"
+      ]
+    },
+    {
+      "t": "15/11 02:10",
+      "what": "Le bateau de Gaspard est escorté jusqu’au port de Kerlouan.",
+      "who": [
+        "gaspard"
+      ],
+      "src": [
+        "C05"
+      ]
+    },
+    {
+      "t": "15/11 02:16",
+      "what": "Raphaël quitte le casino.",
+      "who": [
+        "raphael"
+      ],
+      "src": [
+        "C07"
+      ]
+    },
+    {
+      "t": "15/11 05:12",
+      "what": "Batterie du téléphone de la victime épuisée.",
+      "who": [],
+      "src": [
+        "B02"
+      ]
+    },
+    {
+      "t": "15/11 06:08",
+      "what": "Basse mer : 0,95 m.",
+      "who": [],
+      "src": [
+        "A05"
+      ]
+    },
+    {
+      "t": "15/11 06:48",
+      "what": "Gaspard, à pied, filmé vers la jetée pour la pêche à pied.",
+      "who": [
+        "gaspard"
+      ],
+      "src": [
+        "C12"
+      ]
+    },
+    {
+      "t": "15/11 06:55",
+      "what": "Gaspard découvre le corps ; appel au 17 à 7 h 02.",
+      "who": [
+        "gaspard"
+      ],
+      "src": [
+        "A13",
+        "A01"
+      ]
+    },
+    {
+      "t": "15/11 07:10",
+      "what": "La brigade requiert le médecin de garde : le Dr Serre.",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "A01"
+      ]
+    },
+    {
+      "t": "15/11 07:21",
+      "what": "Arrivée de la gendarmerie sur la jetée.",
+      "who": [],
+      "src": [
+        "A01",
+        "C12"
+      ]
+    },
+    {
+      "t": "15/11 07:36",
+      "what": "La Peugeot 3008 blanche du Dr Serre, phare avant gauche éteint, filmée vers la jetée.",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "C12"
+      ]
+    },
+    {
+      "t": "15/11 07:40",
+      "what": "Le Dr Serre rédige le constat : décès « vers 23 h 30 », rigidité « complète ».",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "A02"
+      ]
+    },
+    {
+      "t": "15/11 07:45",
+      "what": "L’adjudant-chef note une rigidité partielle (mâchoires et bras seulement).",
+      "who": [],
+      "src": [
+        "A01"
+      ]
+    },
+    {
+      "t": "15/11 08:05",
+      "what": "Température rectale relevée par le technicien : 30,4 °C.",
+      "who": [],
+      "src": [
+        "B01"
+      ]
+    },
+    {
+      "t": "15/11 09:12",
+      "what": "Le Dr Serre achète une clé en croix neuve chez Brico-Lande.",
+      "who": [
+        "serre"
+      ],
+      "src": [
+        "C11"
+      ]
+    },
+    {
+      "t": "15/11 14:00",
+      "what": "Autopsie à l’IML de Lanvic : décès entre 0 h 45 et 1 h 45, coup porté avant la chute.",
+      "who": [],
+      "src": [
+        "B01"
+      ]
+    }
+  ],
+  "pieces": [
+    {
+      "id": "A01",
+      "act": 1,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "pv",
+      "title": "Procès-verbal de découverte et de constatations",
+      "support": "PV dactylographié de la brigade",
+      "content": {
+        "org": "GENDARMERIE — BRIGADE D’OMBREVAL",
+        "ref": "PV n° 2025/1147 — Procédure : découverte de cadavre",
+        "title": "PROCÈS-VERBAL DE CONSTATATIONS",
+        "meta": [
+          [
+            "Date",
+            "Samedi 15 novembre 2025"
+          ],
+          [
+            "Rédacteur",
+            "Adjudant-chef Yann Corlay, OPJ"
+          ],
+          [
+            "Lieu",
+            "Jetée du phare, rochers de la Vieille, Ombreval"
+          ]
+        ],
+        "paras": [
+          "À 7 h 02, le centre opérationnel reçoit l’appel de M. Gaspard LEFLOCH, 63 ans, signalant un corps sur les rochers au pied du phare. À 7 h 10, nous requérons le médecin de garde du secteur, le Dr Mathieu SERRE. Nous arrivons sur la jetée à 7 h 21.",
+          "Le corps est celui d’un homme de type européen, identifié par M. LEFLOCH et par sa carte d’identité comme M. Adrien VALCOURT, 47 ans. Il repose sur le dos, sur les rochers de la Vieille, 2,60 m sous le parapet de la jetée, à quatre mètres de l’échelle de service. Plaie importante à l’arrière gauche du crâne.",
+          "Constatations sur les vêtements : manteau de laine et pantalon humides en surface, mais **non imprégnés d’eau de mer** ; aucune algue, aucun sable dans les plis ; chaussures sèches à l’intérieur.",
+          "À 7 h 45, nous constatons une **rigidité installée aux mâchoires et aux membres supérieurs, absente aux membres inférieurs**.",
+          "Au poignet gauche, une montre mécanique au verre brisé, aiguilles arrêtées sur 23 h 34. Un téléphone portable est retrouvé dans une flaque d’eau de mer, à trois mètres du corps, éteint.",
+          "Sur la porte du phare, une inscription à la peinture rouge, encore poisseuse : « ASSASSIN DU PHARE ». Une bombe de peinture vide est retrouvée au pied du parapet.",
+          "Le véhicule de la victime, un SUV noir immatriculé GT-551-AV, est stationné sur le parking de la jetée, portières verrouillées. Le capot est froid.",
+          "Le Dr SERRE, filmé sur le quai à 7 h 36 et sur les lieux à 7 h 39, rédige le certificat de décès à 7 h 40 (pièce jointe). Le corps est transporté à l’institut médico-légal de Lanvic à 9 h 50."
+        ],
+        "sign": "Adjudant-chef Y. Corlay"
+      },
+      "clue": {
+        "proves": "Le corps n’a jamais été submergé ; la rigidité était partielle à 7 h 45 ; un graffiti accuse le projet de Valcourt.",
+        "excludes": "Une chute à marée haute.",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début."
+      }
+    },
+    {
+      "id": "A02",
+      "act": 1,
+      "profile": "scientifique",
+      "duo": "B",
+      "type": "form",
+      "title": "Certificat de constat de décès",
+      "support": "Formulaire médical rempli à la main",
+      "content": {
+        "org": "CERTIFICAT DE DÉCÈS — VOLET MÉDICAL",
+        "ref": "Établi sur réquisition de la brigade d’Ombreval",
+        "hand": true,
+        "fields": [
+          [
+            "Nom et prénom du défunt",
+            "VALCOURT Adrien"
+          ],
+          [
+            "Date et heure de l’examen",
+            "15/11/2025 — 7 h 40"
+          ],
+          [
+            "Lieu",
+            "Rochers de la Vieille, jetée du phare, Ombreval"
+          ],
+          [
+            "Signes de la mort",
+            "Rigidité cadavérique complète. Lividités dorsales fixées. Corps froid."
+          ],
+          [
+            "Heure estimée du décès",
+            "14/11/2025 vers 23 h 30 (± 30 min)"
+          ],
+          [
+            "Cause apparente",
+            "Traumatisme crânien consécutif à une chute de la jetée sur les rochers."
+          ],
+          [
+            "Obstacle médico-légal",
+            "OUI — mort violente, autopsie à prévoir"
+          ]
+        ],
+        "sign": "Dr Mathieu Serre",
+        "stamp": "Dr M. SERRE — Médecine générale — 4, rue des Haubans — Ombreval"
+      },
+      "clue": {
+        "proves": "L’heure de 23 h 30 avancée par le médecin.",
+        "excludes": "Rien : ce document est mensonger (voir A01 et B01).",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début."
+      }
+    },
+    {
+      "id": "A03",
+      "act": 1,
+      "profile": "scientifique",
+      "duo": "B",
+      "type": "photo",
+      "title": "Planche photographique de la scène",
+      "support": "Planche photo de l’identité judiciaire",
+      "content": {
+        "ref": "Planche n° 1 — TIC Lanvic — 15/11/2025, 7 h 50",
+        "plates": [
+          {
+            "ill": "scene",
+            "caption": "Photo 1 — Vue générale depuis le parapet. Le corps repose sur les rochers de la Vieille ; à droite, l’échelle de service."
+          },
+          {
+            "ill": "watch",
+            "params": {
+              "h": 23,
+              "m": 34,
+              "date": 15
+            },
+            "caption": "Photo 2 — Poignet gauche : montre Nautilia Marine 300, verre brisé, aiguilles arrêtées."
+          },
+          {
+            "ill": "graffiti",
+            "caption": "Photo 3 — Porte du phare : inscription à la peinture rouge."
+          }
+        ]
+      },
+      "clue": {
+        "proves": "Aiguilles sur 23 h 34, mais le guichet de date affiche le 15 : la montre a été arrêtée après minuit, puis les aiguilles ont été reculées.",
+        "excludes": "La théorie d’une mort à 23 h 34 le 14.",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début. Détail exploité par l’énigme « Le guichet » (acte II)."
+      }
+    },
+    {
+      "id": "A04",
+      "act": 1,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "map",
+      "title": "Plan du port et de la jetée",
+      "support": "Plan topographique annoté de la capitainerie",
+      "content": {
+        "ref": "Capitainerie du port d’Ombreval — plan d’ensemble, édition 2025",
+        "ill": "port",
+        "notes": [
+          "La jetée (400 m) n’est accessible que par le **quai des Brisants**, entièrement filmé par la caméra CAM-02 (chaussée et trottoirs).",
+          "Sentier des douaniers : **fermé et barricadé** depuis l’éboulement d’octobre (arrêté municipal n° 2025-88).",
+          "Passage de la Roche Percée (plage → rochers de la Vieille) : praticable uniquement lorsque la hauteur d’eau est **inférieure à 2,00 m**.",
+          "Échelle de service en fer entre la jetée et les rochers de la Vieille."
+        ],
+        "table": {
+          "cols": [
+            "Trajet depuis le parking de la jetée",
+            "Distance",
+            "Durée de nuit"
+          ],
+          "rows": [
+            [
+              "Phare (à pied, sur la jetée)",
+              "400 m",
+              "5 min"
+            ],
+            [
+              "Hôtel Le Grand Large",
+              "1,6 km",
+              "3 min en voiture"
+            ],
+            [
+              "Mairie",
+              "1,2 km",
+              "3 min en voiture"
+            ],
+            [
+              "4, rue des Haubans (cabinet médical)",
+              "2,1 km",
+              "4 min en voiture"
+            ],
+            [
+              "Villa Les Embruns (route de la Corniche)",
+              "3,0 km",
+              "5 min en voiture"
+            ],
+            [
+              "Venelle des Pêcheurs",
+              "600 m",
+              "7 min à pied"
+            ],
+            [
+              "Lanvic (centre)",
+              "18 km",
+              "22 min en voiture — 28 min en scooter"
+            ],
+            [
+              "Pointe de Kerlouan",
+              "5,5 km par la route — 3 milles par la mer",
+              "10 min en voiture — 30 min en bateau"
+            ]
+          ]
+        }
+      },
+      "clue": {
+        "proves": "Dans la fenêtre du crime, on ne peut atteindre la jetée que par le quai filmé.",
+        "excludes": "Un accès discret par la plage ou par le sentier.",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début."
+      }
+    },
+    {
+      "id": "A05",
+      "act": 1,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "table",
+      "title": "Main courante de la capitainerie : marées et météo",
+      "support": "Registre tabulé de la capitainerie",
+      "content": {
+        "org": "CAPITAINERIE DU PORT D’OMBREVAL",
+        "title": "Main courante — nuit du 14 au 15 novembre 2025",
+        "intro": "Pleine mer le 14/11 à 23 h 52 : 6,10 m (coefficient 98). Basse mer le 15/11 à 6 h 08 : 0,95 m. Les rochers de la Vieille (cote + 5,20 m) sont **submergés tant que la hauteur d’eau dépasse 5,20 m** ; ils l’ont été à partir de 22 h 15 environ.",
+        "cols": [
+          "Heure",
+          "Hauteur d’eau",
+          "Observations météo (sémaphore)"
+        ],
+        "rows": [
+          [
+            "22:00",
+            "4,95 m",
+            "Pluie forte. Vent SO force 6, rafales 7."
+          ],
+          [
+            "23:00",
+            "5,88 m",
+            "Pluie forte. Vent SO force 6."
+          ],
+          [
+            "23:52",
+            "6,10 m",
+            "PLEINE MER. Pluie."
+          ],
+          [
+            "00:30",
+            "5,72 m",
+            "Pluie faible."
+          ],
+          [
+            "00:40",
+            "5,59 m",
+            "Fin de la pluie."
+          ],
+          [
+            "00:50",
+            "5,46 m",
+            "Ciel couvert, sans pluie. Vent SO force 6."
+          ],
+          [
+            "01:00",
+            "5,32 m",
+            "Sans pluie."
+          ],
+          [
+            "01:10",
+            "5,18 m",
+            "Sans pluie."
+          ],
+          [
+            "01:20",
+            "5,04 m",
+            "Sans pluie."
+          ],
+          [
+            "01:30",
+            "4,90 m",
+            "Sans pluie."
+          ],
+          [
+            "01:40",
+            "4,75 m",
+            "Sans pluie."
+          ],
+          [
+            "02:00",
+            "4,45 m",
+            "Vent SO force 6."
+          ],
+          [
+            "03:00",
+            "3,35 m",
+            "Vent faiblissant force 5."
+          ],
+          [
+            "04:00",
+            "2,25 m",
+            "Vent force 5."
+          ],
+          [
+            "05:00",
+            "1,40 m",
+            "Vent force 4."
+          ],
+          [
+            "06:08",
+            "0,95 m",
+            "BASSE MER."
+          ],
+          [
+            "07:00",
+            "1,25 m",
+            "Nuit noire. Aube vers 7 h 50, lever du soleil à 8 h 14."
+          ],
+          [
+            "08:00",
+            "2,05 m",
+            "Temps sec, 9 °C."
+          ]
+        ],
+        "notes": [
+          "Consigne permanente : tout accostage ou débarquement au pied du phare est impossible par vent de force 5 ou plus (houle déferlante côté large). Les rochers de la Vieille, côté port, sont abrités de la houle par la jetée : une fois la mer redescendue sous leur cote, ils restent hors d’eau et s’égouttent rapidement.",
+          "Température de l’air : 9 °C toute la nuit."
+        ]
+      },
+      "clue": {
+        "proves": "Les rochers ne se découvrent qu’à 1 h 10 ; la pluie cesse à 0 h 40 ; aucun débarquement par mer possible avant 3 h.",
+        "excludes": "Une chute avant 1 h 10, sinon le corps aurait été submergé (A01).",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début. Exploité par l’énigme « La marée » (acte II)."
+      }
+    },
+    {
+      "id": "A06",
+      "act": 1,
+      "profile": "interrogatoire",
+      "duo": "A",
+      "type": "press",
+      "title": "Article : « Les Terrasses du Phare, le projet qui déchire Ombreval »",
+      "support": "Page du quotidien local",
+      "content": {
+        "masthead": "Le Courrier d’Argence",
+        "date": "Mercredi 12 novembre 2025",
+        "issue": "N° 23 418 — 1,40 €",
+        "kicker": "OMBREVAL — URBANISME",
+        "headline": "Les Terrasses du Phare, le projet qui déchire Ombreval",
+        "standfirst": "Lundi 17 novembre, le conseil municipal votera le permis de construire de la résidence de luxe voulue par l’hôtelier Adrien Valcourt. Le quartier du vieux phare retient son souffle.",
+        "byline": "Par Solène Duret",
+        "paras": [
+          "Quarante-deux appartements avec vue sur la baie, un spa, une marina privée : sur le papier, les Terrasses du Phare ont tout pour séduire. Pour les y installer, la SCI Albatros, structure créée et gérée par Adrien Valcourt, propriétaire du Grand Large, doit raser les sept maisons de pêcheurs de la venelle et réhabiliter le vieux phare en « lounge panoramique ».",
+          "Construit en 1862, le phare d’Ombreval s’est éteint définitivement en 1987, remplacé par le feu automatique de la Roche Percée. Il est protégé depuis 2003 par une simple inscription au plan local, que le projet propose de lever.",
+          "Le docteur Mathieu Serre, adjoint chargé de l’urbanisme et rapporteur du dossier, se dit « favorable, pour l’emploi et pour l’avenir d’Ombreval ». La commission d’urbanisme rendra son avis vendredi soir.",
+          "En face, le collectif « Sauvons le Phare » mené par Thomas Le Guen, charpentier de marine, multiplie les actions. Lors de la réunion publique du 4 novembre, le jeune homme a lancé à l’hôtelier : « Vous ne toucherez pas au phare. Il faudra me passer dessus. »",
+          "Gaspard Lefloch, dernier gardien du phare, habite toujours la maison de fonction de la venelle. Il a reçu le mois dernier une lettre de la SCI Albatros lui demandant de libérer les lieux avant le 31 décembre. « J’ai allumé ce phare pendant vingt ans. On ne me sortira pas de chez moi comme un chien », confie-t-il.",
+          "Contacté, Adrien Valcourt n’a pas souhaité répondre à nos questions."
+        ],
+        "sidebar": {
+          "h": "Repères",
+          "paras": [
+            "1862 : construction du phare.",
+            "1987 : extinction définitive.",
+            "2003 : inscription au plan local.",
+            "17 novembre 2025 : vote du permis en conseil municipal."
+          ]
+        }
+      },
+      "clue": {
+        "proves": "Le contexte : SCI Albatros, vote du lundi 17, rôle du Dr Serre, menaces de Thomas, expulsion de Gaspard. Le phare s’est éteint en 1987.",
+        "excludes": "—",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début. Sert au code du coffre (acte II)."
+      }
+    },
+    {
+      "id": "A07",
+      "act": 1,
+      "profile": "interrogatoire",
+      "duo": "B",
+      "type": "press",
+      "title": "Archive : « Le jeune Valcourt remporte la régate des Brisants »",
+      "support": "Coupure de presse jaunie de 1995",
+      "content": {
+        "masthead": "Le Courrier d’Argence",
+        "date": "Jeudi 10 août 1995",
+        "issue": "Archives",
+        "kicker": "VOILE",
+        "headline": "À 17 ans, le jeune Valcourt remporte la régate des Brisants",
+        "standfirst": "Une victoire historique pour le club d’Ombreval, la seule de la saison.",
+        "byline": "De notre correspondant",
+        "old": true,
+        "photo": {
+          "ill": "boat",
+          "caption": "Adrien Valcourt à la barre de l’Alcyone, hier, au passage de la Roche Percée."
+        },
+        "paras": [
+          "Il n’avait que dix-sept ans et pas grand monde ne misait sur lui. Hier, mercredi 9 août, par un vent de nord-ouest musclé, Adrien Valcourt a pourtant mené l’Alcyone, le vieux sloop familial, jusqu’à la victoire dans la 41e régate des Brisants.",
+          "« Ce bateau, c’est ma vie. Je ne m’en séparerai jamais », a lancé le jeune skipper sous les applaudissements, avant de promettre « d’autres victoires ». Ce sera pourtant, à ce jour, son unique titre.",
+          "Le maire a remis la coupe au jeune homme devant le phare, qui brillait encore à l’époque sur la jetée."
+        ]
+      },
+      "clue": {
+        "proves": "Date de l’unique victoire en mer : 9 août (code 0908). Nom du bateau : Alcyone.",
+        "excludes": "—",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début."
+      }
+    },
+    {
+      "id": "A08",
+      "act": 1,
+      "profile": "interrogatoire",
+      "duo": "A",
+      "type": "pv",
+      "title": "Audition de Claire Valcourt",
+      "support": "PV d’audition dactylographié",
+      "content": {
+        "org": "GENDARMERIE — BRIGADE D’OMBREVAL",
+        "ref": "PV n° 2025/1148 — Audition de témoin",
+        "title": "PROCÈS-VERBAL D’AUDITION",
+        "meta": [
+          [
+            "Personne entendue",
+            "Claire VALCOURT, née MOREL, 44 ans, épouse du défunt"
+          ],
+          [
+            "Date",
+            "15/11/2025, 11 h 20"
+          ]
+        ],
+        "qa": [
+          [
+            "Où étiez-vous hier soir ?",
+            "J’ai dîné chez ma sœur Agnès, à Lanvic, à partir de 20 heures. Je suis partie vers 23 heures et je suis rentrée directement à la villa. J’étais couchée à 23 h 45."
+          ],
+          [
+            "Vous ne vous êtes pas inquiétée de l’absence de votre mari ?",
+            "Non. Il dormait souvent à l’hôtel. Nous vivions… disons, des vies parallèles."
+          ],
+          [
+            "Votre mari avait-il des ennemis ?",
+            "Tout Ombreval, depuis ce projet. Le petit Le Guen surtout. Il lui avait laissé des messages horribles."
+          ],
+          [
+            "Connaissez-vous le code de son téléphone ?",
+            "Non, il ne me disait jamais rien. Mais je connais sa manie : tous ses codes à quatre chiffres suivent la même règle, le jour puis le mois d’une victoire en mer. Il n’en a gagné qu’une seule dans sa vie, il en parlait encore à chaque dîner."
+          ],
+          [
+            "Que pouvez-vous nous dire de sa montre ?",
+            "Sa Nautilia ? C’était une obsession. Il la faisait réviser chez Le Bihan, l’horloger, et la réglait à la seconde près, heure et date. Elle était encore passée en révision le 3 novembre."
+          ],
+          [
+            "Votre couple traversait-il une crise ?",
+            "Comme tous les couples. Je n’ai rien d’autre à déclarer."
+          ]
+        ],
+        "sign": "C. Valcourt — Adj.-chef Y. Corlay"
+      },
+      "clue": {
+        "proves": "Règle des codes (jour + mois de l’unique victoire en mer) ; montre réglée heure et date le 3 novembre.",
+        "excludes": "Une montre mal réglée.",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début."
+      }
+    },
+    {
+      "id": "A09",
+      "act": 1,
+      "profile": "interrogatoire",
+      "duo": "B",
+      "type": "pv",
+      "title": "Audition de Gaspard Lefloch",
+      "support": "PV d’audition dactylographié",
+      "content": {
+        "org": "GENDARMERIE — BRIGADE D’OMBREVAL",
+        "ref": "PV n° 2025/1149 — Audition de témoin",
+        "title": "PROCÈS-VERBAL D’AUDITION",
+        "meta": [
+          [
+            "Personne entendue",
+            "Gaspard LEFLOCH, 63 ans, pêcheur retraité, ancien gardien du phare"
+          ],
+          [
+            "Date",
+            "15/11/2025, 8 h 30"
+          ]
+        ],
+        "qa": [
+          [
+            "Racontez-nous votre matinée.",
+            "Je descends à la pêche à pied à chaque grande marée. J’ai quitté la venelle vers 6 h 40, je suis passé par le quai, et en arrivant au bout de la jetée, j’ai vu une forme sur les rochers. C’était lui. J’ai appelé le 17."
+          ],
+          [
+            "Et hier soir ?",
+            "J’étais couché à 22 heures. J’ai dormi jusqu’à 6 h 30. À mon âge, on dort."
+          ],
+          [
+            "Vous n’avez rien entendu ?",
+            "Avec la tempête ? Rien."
+          ],
+          [
+            "Que pensiez-vous de M. Valcourt ?",
+            "Qu’il voulait me jeter dehors. Sa SCI m’a envoyé une lettre d’expulsion. Je ne vais pas pleurer, mais je ne l’ai pas tué."
+          ],
+          [
+            "Avez-vous touché au corps ?",
+            "Je suis descendu par l’échelle de service, j’ai touché son cou. Il était froid. Je suis remonté."
+          ]
+        ],
+        "sign": "G. Lefloch — Adj.-chef Y. Corlay"
+      },
+      "clue": {
+        "proves": "Mobile de Gaspard (expulsion). Prétend avoir dormi.",
+        "excludes": "—",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début."
+      }
+    },
+    {
+      "id": "A10",
+      "act": 1,
+      "profile": "scientifique",
+      "duo": "B",
+      "type": "form",
+      "title": "Inventaire des effets personnels (avec ordonnance)",
+      "support": "Formulaire de scellés et document annexé",
+      "content": {
+        "org": "GENDARMERIE — INVENTAIRE DES SCELLÉS",
+        "ref": "Procédure 2025/1147 — Scellés n° 1 à 6",
+        "fields": [
+          [
+            "Scellé 1",
+            "Montre-bracelet Nautilia Marine 300, mouvement automatique, guichet de date à 3 h. Verre brisé, mouvement arrêté. Ticket de révision au nom de M. Valcourt : Horlogerie Le Bihan, 03/11/2025, « révision, réglage heure et date ». Note de l’horloger au dos : « La date change seule à minuit, en marche avant. Reculer les aiguilles ne la fait pas revenir en arrière. »"
+          ],
+          [
+            "Scellé 2",
+            "Portefeuille de cuir : 85 € en espèces, carte bancaire, carte nationale d’identité au nom de VALCOURT Adrien, né le 02/06/1978 à Ombreval ; une ordonnance pliée (copie ci-dessous)."
+          ],
+          [
+            "Scellé 3",
+            "Trousseau : clés du SUV GT-551-AV, de la villa, de l’hôtel, une petite clé de coffre."
+          ],
+          [
+            "Scellé 4",
+            "Téléphone Orka X12 (étanche), éteint, retrouvé dans une flaque. Transmis au laboratoire pour extraction. Code de déverrouillage inconnu."
+          ],
+          [
+            "Scellé 5",
+            "Bombe de peinture rouge vide (retrouvée au pied du parapet)."
+          ],
+          [
+            "Scellé 6",
+            "Lampe-torche du véhicule, intacte, interrupteur en position allumée, pile épuisée, trouvée dans la poche du manteau. Aucune trace biologique."
+          ]
+        ],
+        "attachment": {
+          "kind": "ordonnance",
+          "head": "Docteur Mathieu SERRE — Médecine générale",
+          "lines": [
+            "4, rue des Haubans — 29 Ombreval (fictif)",
+            "Cabinet : 02 61 91 47 08 — Astreinte : 06 39 98 51 26"
+          ],
+          "date": "Ombreval, le 28 octobre 2025",
+          "patient": "M. Adrien Valcourt",
+          "rx": [
+            "Noctavil 10 mg : 1 comprimé au coucher si besoin.",
+            "Quantité suffisante pour 1 mois. Non renouvelable."
+          ],
+          "sign": "Dr M. Serre"
+        }
+      },
+      "clue": {
+        "proves": "Date de naissance (1978), ticket de révision de la montre, numéros du cabinet et de l’astreinte du Dr Serre.",
+        "excludes": "Un défaut de la montre.",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début."
+      }
+    },
+    {
+      "id": "A11",
+      "act": 1,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "cctv",
+      "title": "Vidéosurveillance CAM-02 (quai des Brisants) : 22 h – 0 h 30",
+      "support": "Journal d’exploitation et vignettes",
+      "content": {
+        "cam": "CAM-02 — Capitainerie — quai des Brisants (seul accès à la jetée)",
+        "period": "Extrait requis par la brigade : 14/11 22:00 → 15/11 00:30",
+        "note": "Extraction limitée à la fenêtre retenue par le constat médical (décès vers 23 h 30).",
+        "rows": [
+          [
+            "22:14",
+            "Fourgon municipal (balayage des quais)",
+            "vers jetée"
+          ],
+          [
+            "22:19",
+            "Fourgon municipal",
+            "vers ville"
+          ],
+          [
+            "22:37",
+            "Piéton avec parapluie et chien (riverain identifié)",
+            "vers jetée"
+          ],
+          [
+            "22:51",
+            "Même piéton",
+            "vers ville"
+          ],
+          [
+            "23:22",
+            "SUV noir GT-551-AV (véhicule de la victime)",
+            "vers jetée"
+          ],
+          [
+            "23:26",
+            "Scooter, conducteur au casque rouge",
+            "vers jetée"
+          ],
+          [
+            "23:53",
+            "Scooter, conducteur au casque rouge",
+            "vers ville"
+          ],
+          [
+            "00:17",
+            "Renard",
+            "traverse"
+          ]
+        ],
+        "frames": [
+          {
+            "t": "23:22:41",
+            "scene": "suv"
+          },
+          {
+            "t": "23:26:09",
+            "scene": "scooter"
+          },
+          {
+            "t": "23:53:30",
+            "scene": "scooter-back"
+          }
+        ]
+      },
+      "clue": {
+        "proves": "Thomas arrive à 23 h 26 et repart à 23 h 53.",
+        "excludes": "—",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début."
+      }
+    },
+    {
+      "id": "A12",
+      "act": 1,
+      "profile": "interrogatoire",
+      "duo": "A",
+      "type": "audio",
+      "title": "Message vocal de Thomas Le Guen (20 h 15)",
+      "support": "Enregistrement de messagerie — transcription",
+      "content": {
+        "ref": "Messagerie du 06 39 98 70 33 — reçu le 14/11/2025 à 20:15 — durée 0:48",
+        "lines": [
+          {
+            "sp": "Thomas Le Guen",
+            "t": "Valcourt, c’est Le Guen. Vous avez envoyé vos bulldozers mesurer la maison de mon grand-père ce matin. Vos géomètres, avec leurs petits piquets orange. Je vous préviens une dernière fois : lundi, si ce vote passe, vous aurez la guerre. Vous croyez que tout s’achète, à Ombreval ? Pas moi. Pas le phare. Vous allez payer pour ce que vous faites à ce quartier. Je sais où vous trouver."
+          }
+        ],
+        "voices": {
+          "Thomas Le Guen": {
+            "pitch": 0.9,
+            "rate": 1.08
+          }
+        }
+      },
+      "clue": {
+        "proves": "Hostilité de Thomas.",
+        "excludes": "—",
+        "where": "Enveloppe 1 (QR) et dans l’application.",
+        "unlockedBy": "Disponible dès le début."
+      },
+      "redHerring": "Menaçant, mais il s’agit d’une menace politique (le vote) et non d’un aveu."
+    },
+    {
+      "id": "A13",
+      "act": 1,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "audio",
+      "title": "Appel au 17 de Gaspard Lefloch (7 h 02)",
+      "support": "Enregistrement du centre opérationnel — transcription",
+      "content": {
+        "ref": "CORG — appel entrant du 06 39 98 12 40 — 15/11/2025 à 07:02:18 — durée 1:12",
+        "lines": [
+          {
+            "sp": "Opératrice",
+            "t": "Gendarmerie, j’écoute."
+          },
+          {
+            "sp": "Gaspard Lefloch",
+            "t": "Il y a un homme… un homme mort, au pied du phare d’Ombreval. Sur les rochers de la Vieille."
+          },
+          {
+            "sp": "Opératrice",
+            "t": "Vous êtes sûr qu’il est décédé, monsieur ?"
+          },
+          {
+            "sp": "Gaspard Lefloch",
+            "t": "Il est froid. Il a la tête… C’est Valcourt. Adrien Valcourt, l’hôtelier."
+          },
+          {
+            "sp": "Opératrice",
+            "t": "Ne touchez à rien. Une patrouille arrive. Restez sur la jetée."
+          },
+          {
+            "sp": "Gaspard Lefloch",
+            "t": "Je ne bouge pas. Je ne l’aimais pas, vous savez. Mais pas ça. Pas comme ça."
+          }
+        ],
+        "voices": {
+          "Opératrice": {
+            "pitch": 1.2,
+            "rate": 1
+          },
+          "Gaspard Lefloch": {
+            "pitch": 0.7,
+            "rate": 0.9
+          }
+        }
+      },
+      "clue": {
+        "proves": "Heure de découverte.",
+        "excludes": "—",
+        "where": "Enveloppe 1 (QR).",
+        "unlockedBy": "Disponible dès le début."
+      }
+    },
+    {
+      "id": "A14",
+      "act": 1,
+      "profile": "scientifique",
+      "duo": "B",
+      "type": "phone",
+      "title": "Téléphone de la victime (scellé 4)",
+      "support": "Accès numérique : application, écran « Téléphone »",
+      "content": {
+        "ref": "Scellé n° 4 — Orka X12 — séché et rechargé par le laboratoire",
+        "screen": "phone"
+      },
+      "clue": {
+        "proves": "Rendez-vous avec Thomas à 23 h 30 ; message de Claire lu à 0 h 02 ; refus d’argent à Raphaël ; SMS de Solène ; note « Albatros = le vrai problème ».",
+        "excludes": "Une mort avant 0 h 02 (le message de Claire est lu à 0 h 02).",
+        "where": "Application (code requis).",
+        "unlockedBy": "Énigme « Le code du téléphone » (0908)."
+      }
+    },
+    {
+      "id": "A15",
+      "act": 1,
+      "profile": "interrogatoire",
+      "duo": "B",
+      "type": "pv",
+      "title": "Première audition de Thomas Le Guen",
+      "support": "PV d’audition dactylographié",
+      "content": {
+        "org": "GENDARMERIE — BRIGADE D’OMBREVAL",
+        "ref": "PV n° 2025/1152 — Audition",
+        "title": "PROCÈS-VERBAL D’AUDITION",
+        "meta": [
+          [
+            "Personne entendue",
+            "Thomas LE GUEN, 31 ans, charpentier de marine"
+          ],
+          [
+            "Date",
+            "15/11/2025, 13 h 10"
+          ]
+        ],
+        "qa": [
+          [
+            "Où étiez-vous hier soir ?",
+            "Chez moi, rue du Moulin, jusqu’à 23 heures. Ensuite je suis parti en scooter chez ma compagne, Léna Caradec, à Lanvic."
+          ],
+          [
+            "Êtes-vous allé au phare ?",
+            "Non. Pourquoi j’irais au phare sous la pluie ?"
+          ],
+          [
+            "M. Valcourt vous avait-il donné rendez-vous ?",
+            "Je ne parle pas à ce type. Je lui laisse des messages, c’est tout."
+          ],
+          [
+            "Le graffiti sur la porte du phare ?",
+            "Tout le collectif pense la même chose. Ça peut être n’importe qui."
+          ],
+          [
+            "Que portiez-vous comme casque ?",
+            "Un casque rouge. Et alors ?"
+          ]
+        ],
+        "sign": "T. Le Guen — Adj.-chef Y. Corlay",
+        "note": "Mention de l’OPJ : M. Le Guen est placé en garde à vue à 14 h 05."
+      },
+      "clue": {
+        "proves": "Thomas ment (contredit par A11 et A14).",
+        "excludes": "—",
+        "where": "Enveloppe 1.",
+        "unlockedBy": "Disponible dès le début."
+      }
+    },
+    {
+      "id": "B01",
+      "act": 2,
+      "profile": "scientifique",
+      "duo": "B",
+      "type": "report",
+      "title": "Rapport d’autopsie",
+      "support": "Rapport médico-légal",
+      "content": {
+        "org": "CHU DE LANVIC — INSTITUT MÉDICO-LÉGAL",
+        "ref": "Dossier IML 25-0412 — Autopsie de M. Adrien VALCOURT",
+        "title": "RAPPORT D’AUTOPSIE",
+        "meta": [
+          [
+            "Médecin légiste",
+            "Dr Anouk Belhadj"
+          ],
+          [
+            "Date de l’examen",
+            "15/11/2025, 14 h 00"
+          ],
+          [
+            "Requérant",
+            "Parquet de Lanvic"
+          ]
+        ],
+        "sections": [
+          {
+            "h": "1. Lésion principale",
+            "p": [
+              "Fracture embarrure pariéto-occipitale gauche. L’empreinte osseuse dessine une **croix à quatre branches**, chaque branche se terminant par une cavité hexagonale d’environ 19 mm. Présence dans la plaie de **graisse automobile et d’oxyde de fer**. Aucune trace de sable, d’algue ou de minéral rocheux dans la plaie.",
+              "Ce coup, porté par un objet métallique cruciforme manié avec force, a entraîné une perte de connaissance immédiate et le décès en quelques minutes."
+            ]
+          },
+          {
+            "h": "2. Lésions secondaires",
+            "p": [
+              "Éraflures et fractures costales du côté droit, peu hémorragiques : elles sont consécutives à une chute d’environ 2,50 m survenue **au moment du coup ou dans les secondes qui ont suivi**."
+            ]
+          },
+          {
+            "h": "3. Datation du décès",
+            "p": [
+              "Température rectale relevée sur place à 8 h 05 par le technicien : 30,4 °C, air à 9 °C, vêtements humides, vent.",
+              "Rigidité notée à 7 h 45 par l’OPJ : mâchoires et membres supérieurs seulement. À 14 h 00 : rigidité généralisée.",
+              "Contenu gastrique : repas de poisson et de pommes de terre en digestion avancée, compatible avec un dernier repas pris 4 heures environ avant la mort (repas pris vers 21 h selon l’enquête).",
+              "**Conclusion : décès survenu entre 0 h 45 et 1 h 45 le 15 novembre 2025.**"
+            ]
+          },
+          {
+            "h": "4. Observations",
+            "p": [
+              "Toxicologie : alcoolémie 0,21 g/L (vin au dîner) ; absence de Noctavil et de tout autre médicament. Absence d’eau de mer dans les voies respiratoires. Absence d’imprégnation saline des vêtements de la face dorsale : **le corps n’a jamais été submergé.**",
+              "L’estimation figurant sur le certificat de décès (« vers 23 h 30 », « rigidité complète ») est **incompatible** avec l’ensemble de nos constatations. Une rigidité complète à 7 h 40 n’est pas compatible avec la rigidité partielle relevée à 7 h 45."
+            ]
+          }
+        ],
+        "sign": "Dr A. Belhadj, médecin légiste"
+      },
+      "clue": {
+        "proves": "Mort entre 0 h 45 et 1 h 45. Arme cruciforme graissée (clé en croix). Coup avant la chute. Le constat du Dr Serre est faux.",
+        "excludes": "La théorie de 23 h 34, l’accident et un coup porté par un rocher.",
+        "where": "Enveloppe 2.",
+        "unlockedBy": "Ouverture de l’acte II (code 2334)."
+      }
+    },
+    {
+      "id": "B02",
+      "act": 2,
+      "profile": "scientifique",
+      "duo": "B",
+      "type": "report",
+      "title": "Rapport d’extraction du téléphone (partiel)",
+      "support": "Rapport technique du laboratoire",
+      "content": {
+        "org": "LABORATOIRE DE CRIMINALISTIQUE NUMÉRIQUE — LANVIC",
+        "ref": "Extraction n° N-25-388 — Scellé 4 (Orka X12) — rapport intermédiaire",
+        "title": "RAPPORT D’EXTRACTION",
+        "sections": [
+          {
+            "h": "1. Journal de batterie",
+            "table": {
+              "cols": [
+                "Heure",
+                "Niveau"
+              ],
+              "rows": [
+                [
+                  "14/11 23:00",
+                  "38 %"
+                ],
+                [
+                  "15/11 00:21",
+                  "34 %"
+                ],
+                [
+                  "15/11 01:15",
+                  "31 %"
+                ],
+                [
+                  "15/11 01:18",
+                  "Immersion détectée — décharge accélérée (froid, recherche de réseau permanente au fond de la flaque)"
+                ],
+                [
+                  "15/11 05:12",
+                  "0 % — extinction"
+                ]
+              ]
+            }
+          },
+          {
+            "h": "2. Capteurs de santé (podomètre et chute)",
+            "table": {
+              "cols": [
+                "Heure",
+                "Événement"
+              ],
+              "rows": [
+                [
+                  "23:24 → 23:31",
+                  "Marche : 450 pas (parking → phare)"
+                ],
+                [
+                  "23:52 → 23:58",
+                  "Marche : 430 pas (phare → parking)"
+                ],
+                [
+                  "01:08 → 01:14",
+                  "Marche : 440 pas (parking → phare)"
+                ],
+                [
+                  "01:15:22",
+                  "Dernier pas enregistré"
+                ],
+                [
+                  "01:15:40",
+                  "DÉTECTION DE CHUTE BRUTALE — écran « Vous semblez avoir fait une chute grave. Appeler les secours ? »"
+                ],
+                [
+                  "01:16:05",
+                  "Alerte ANNULÉE manuellement (bouton « Je vais bien »). Aucun appel d’urgence."
+                ],
+                [
+                  "01:16:31",
+                  "Déverrouillage par empreinte digitale (seules les empreintes du propriétaire sont enregistrées)"
+                ],
+                [
+                  "01:16:52",
+                  "Suppression d’une conversation SMS"
+                ],
+                [
+                  "01:17:10",
+                  "Suppression d’une entrée du journal d’appels"
+                ],
+                [
+                  "01:18:02",
+                  "Détection d’immersion"
+                ]
+              ]
+            }
+          },
+          {
+            "h": "3. Éléments supprimés (récupération partielle)",
+            "p": [
+              "Conversation SMS avec le contact enregistré « **Albatros** » (numéro non récupéré à ce stade). Fragments lisibles : 22:47 (envoyé) « …au phare. Viens seul. Dernière ch[…] » — 22:51 (reçu) « J’y s[…] ».",
+              "Journal d’appels : appel **entrant** le 15/11 à **00:21**, durée 47 s, numéro partiellement récupéré : **02 61 91 4█ ██**.",
+              "Une récupération complète est en cours (délai : 24 à 48 h)."
+            ]
+          },
+          {
+            "h": "4. Géolocalisation",
+            "p": [
+              "23:22 parking de la jetée — 23:31 phare — 23:58 parking de la jetée — 01:14 phare — 01:18 rochers de la Vieille (dernière position)."
+            ]
+          }
+        ],
+        "sign": "Ing. P. Kervella, laboratoire numérique"
+      },
+      "clue": {
+        "proves": "Adrien marchait encore à 1 h 14. Chute à 1 h 15 min 40 s. Quelqu’un d’autre, présent, a annulé l’alerte, utilisé son doigt, effacé un rendez-vous avec « Albatros » et un appel reçu à 0 h 21.",
+        "excludes": "Toute personne ne pouvant se trouver au phare à 1 h 15.",
+        "where": "Enveloppe 2.",
+        "unlockedBy": "Ouverture de l’acte II."
+      }
+    },
+    {
+      "id": "B03",
+      "act": 2,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "cctv",
+      "title": "Vidéosurveillance CAM-02 : 0 h 30 – 2 h",
+      "support": "Journal d’exploitation et vignettes",
+      "content": {
+        "cam": "CAM-02 — Capitainerie — quai des Brisants (seul accès à la jetée)",
+        "period": "Extrait complémentaire : 15/11 00:30 → 02:00",
+        "note": "Objectif embué par l’humidité entre 0 h 50 et 2 h 10 environ : plaques illisibles.",
+        "rows": [
+          [
+            "01:04",
+            "Véhicule de couleur claire, type SUV compact. **Un seul feu avant allumé (côté passager).** Plaque illisible.",
+            "vers jetée"
+          ],
+          [
+            "01:25",
+            "Même véhicule (silhouette et feu unique identiques)",
+            "vers ville"
+          ]
+        ],
+        "frames": [
+          {
+            "t": "01:04:12",
+            "scene": "onelight"
+          },
+          {
+            "t": "01:25:47",
+            "scene": "onelight-back"
+          }
+        ]
+      },
+      "clue": {
+        "proves": "Un seul véhicule a accédé à la jetée dans la fenêtre du crime : une voiture claire, au feu avant gauche (côté conducteur) éteint.",
+        "excludes": "Toute personne arrivée par un autre moyen ; tout véhicule aux deux phares fonctionnels.",
+        "where": "Enveloppe 2.",
+        "unlockedBy": "Ouverture de l’acte II."
+      }
+    },
+    {
+      "id": "B04",
+      "act": 2,
+      "profile": "interrogatoire",
+      "duo": "A",
+      "type": "mail",
+      "title": "Messagerie d’Adrien Valcourt (avec post-it du service informatique)",
+      "support": "Post-it et accès numérique : application, écran « Messagerie »",
+      "content": {
+        "ref": "Ordinateur du bureau de la direction — Grand Large",
+        "postit": [
+          "Rappel pour M. Valcourt :",
+          "mot de passe = nom du bateau",
+          "en MAJUSCULES + année de naissance.",
+          "Arrêtez de me le redemander !!",
+          "— Kévin (informatique)"
+        ],
+        "screen": "mail",
+        "mails": [
+          {
+            "from": "Adrien Valcourt",
+            "to": "Inès Morvan",
+            "date": "14/11/2025 22:10",
+            "subject": "Virements Morvan Conseil",
+            "body": "Inès,\n\nJ’ai passé la soirée sur les relevés. 62 000 € versés depuis janvier à « Morvan Conseil ». Je ne savais pas que tu avais une société de conseil. Moi, je sais lire un relevé.\n\nDemain, 8 h, dans mon bureau. Apporte ta démission et un chèque. Sinon j’appelle les gendarmes à 8 h 01.\n\nA. V."
+          },
+          {
+            "from": "Me Hélène Ferrand",
+            "to": "Adrien Valcourt",
+            "date": "13/11/2025 17:32",
+            "subject": "Requête en divorce",
+            "body": "Cher Monsieur,\n\nJe vous informe que Maître Gourvès, conseil de votre épouse, m’a notifié ce jour le dépôt d’une requête en divorce pour faute. Il évoque une « liaison notoire » et indique disposer de « preuves photographiques ».\n\nJe vous propose un rendez-vous lundi.\n\nBien à vous,\nH. Ferrand, avocate"
+          },
+          {
+            "from": "Mutuelle Atlantis Vie",
+            "to": "Adrien Valcourt",
+            "date": "06/11/2025 09:00",
+            "subject": "Votre contrat Sérénité Décès n° 77-0412",
+            "body": "Monsieur,\n\nNous vous confirmons le maintien de votre contrat d’assurance décès. Capital garanti : 600 000 €. Bénéficiaire désigné : Mme Claire Valcourt (conjointe).\n\nToute modification du bénéficiaire doit nous être adressée par écrit."
+          },
+          {
+            "from": "Adrien Valcourt",
+            "to": "Solène Duret",
+            "date": "14/11/2025 18:05",
+            "subject": "Re : ce soir",
+            "body": "Passe à 22 h. Mais je te le redis : le dossier, tu l’auras lundi, après le vote. Pas avant. Ne fais rien de stupide."
+          },
+          {
+            "from": "Banque Côtière d’Argence",
+            "to": "SCI Albatros",
+            "date": "10/11/2025 08:12",
+            "subject": "Dépassement de découvert autorisé",
+            "body": "Monsieur le gérant,\n\nLe compte de la SCI Albatros présente un solde débiteur de 312 480 €, au-delà de l’autorisation consentie. Sans obtention du permis de construire avant le 30 novembre, nous serons contraints de dénoncer le prêt relais."
+          },
+          {
+            "from": "Mairie d’Ombreval",
+            "to": "Adrien Valcourt",
+            "date": "12/11/2025 11:40",
+            "subject": "Ordre du jour du conseil municipal du 17/11",
+            "body": "Point 4 : permis de construire « Les Terrasses du Phare » (SCI Albatros). Rapporteur : M. Mathieu Serre, adjoint à l’urbanisme."
+          },
+          {
+            "from": "Collectif Sauvons le Phare",
+            "to": "Adrien Valcourt",
+            "date": "12/11/2025 21:03",
+            "subject": "Dernier avertissement",
+            "body": "Le phare appartient à Ombreval. Retirez votre projet ou nous mènerons des actions jusqu’au vote. — T. Le Guen"
+          }
+        ]
+      },
+      "clue": {
+        "proves": "Mobile d’Inès (menace de dénonciation), mobile de Claire (divorce et assurance), pression financière extrême sur Valcourt, rôle du Dr Serre comme rapporteur.",
+        "excludes": "—",
+        "where": "Enveloppe 2 (post-it) et application.",
+        "unlockedBy": "Énigme « Le mot de passe » (ALCYONE1978)."
+      }
+    },
+    {
+      "id": "B05",
+      "act": 2,
+      "profile": "scientifique",
+      "duo": "B",
+      "type": "bank",
+      "title": "Relevé de compte de l’hôtel Le Grand Large",
+      "support": "Relevé bancaire annoté",
+      "content": {
+        "bank": "Banque Côtière d’Argence",
+        "title": "Relevé de compte courant professionnel",
+        "holder": "SARL LE GRAND LARGE — boulevard de la Mer — Ombreval",
+        "account": "Compte n° 0044 2071 9908 — Extrait des opérations 2025",
+        "cols": [
+          "Date",
+          "Libellé",
+          "Débit",
+          "Crédit"
+        ],
+        "rows": [
+          [
+            "06/01",
+            "VIR MORVAN CONSEIL — prestation audit",
+            "8 000,00",
+            ""
+          ],
+          [
+            "15/01",
+            "REMISE CB restaurant",
+            "",
+            "21 412,30"
+          ],
+          [
+            "03/03",
+            "VIR MORVAN CONSEIL — conseil fiscal",
+            "12 500,00",
+            ""
+          ],
+          [
+            "28/03",
+            "PRLV EDF PRO",
+            "3 812,44",
+            ""
+          ],
+          [
+            "12/05",
+            "VIR MORVAN CONSEIL — mission RH",
+            "9 800,00",
+            ""
+          ],
+          [
+            "30/06",
+            "REMISE CB hébergement",
+            "",
+            "48 220,00"
+          ],
+          [
+            "21/07",
+            "VIR MORVAN CONSEIL — audit qualité",
+            "14 200,00",
+            ""
+          ],
+          [
+            "02/09",
+            "VIR MORVAN CONSEIL — conseil",
+            "9 500,00",
+            ""
+          ],
+          [
+            "14/10",
+            "VIR MORVAN CONSEIL — clôture",
+            "8 000,00",
+            ""
+          ],
+          [
+            "31/10",
+            "SALAIRES OCTOBRE",
+            "38 905,12",
+            ""
+          ]
+        ],
+        "footer": "Annotation manuscrite en marge, de la main d’A. Valcourt : « Morvan Conseil = Inès ?! 62 000 !!! »",
+        "handNote": "Morvan Conseil = Inès ?! 62 000 !!!"
+      },
+      "clue": {
+        "proves": "62 000 € détournés au profit de Morvan Conseil (8 000 + 12 500 + 9 800 + 14 200 + 9 500 + 8 000).",
+        "excludes": "—",
+        "where": "Enveloppe 2.",
+        "unlockedBy": "Ouverture de l’acte II."
+      },
+      "redHerring": "Mobile solide pour Inès, réfuté par son alibi en acte III."
+    },
+    {
+      "id": "B06",
+      "act": 2,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "cctv",
+      "title": "Vidéosurveillance du parking du Grand Large",
+      "support": "Journal d’exploitation et vignettes",
+      "content": {
+        "cam": "Hôtel Le Grand Large — caméra parking et entrée du hall",
+        "period": "14/11 21:30 → 15/11 02:00",
+        "rows": [
+          [
+            "22:05",
+            "Piétonne, manteau clair, arrivant à pied, entre dans le hall",
+            "entrée"
+          ],
+          [
+            "23:08",
+            "Renault Clio blanche FT-207-KD (véhicule d’Inès Morvan), deux feux avant allumés",
+            "sortie"
+          ],
+          [
+            "23:18",
+            "SUV noir GT-551-AV (victime)",
+            "sortie"
+          ],
+          [
+            "23:38",
+            "Taxi « TAXIS DE L’ARGENCE » ; la piétonne au manteau clair monte à bord",
+            "sortie"
+          ],
+          [
+            "00:59",
+            "Renault Clio blanche FT-207-KD, deux feux avant allumés",
+            "entrée"
+          ],
+          [
+            "01:41",
+            "Renault Clio blanche FT-207-KD",
+            "sortie"
+          ]
+        ],
+        "frames": [
+          {
+            "t": "23:38:20",
+            "scene": "taxi"
+          },
+          {
+            "t": "00:59:03",
+            "scene": "clio"
+          }
+        ]
+      },
+      "clue": {
+        "proves": "Inès revient à l’hôtel à 0 h 59 et repart à 1 h 41, avec une voiture blanche… aux deux phares fonctionnels. Solène (manteau clair) était à l’hôtel de 22 h 05 à 23 h 38.",
+        "excludes": "La Clio d’Inès comme voiture borgne de 1 h 04.",
+        "where": "Enveloppe 2.",
+        "unlockedBy": "Ouverture de l’acte II."
+      }
+    },
+    {
+      "id": "B07",
+      "act": 2,
+      "profile": "interrogatoire",
+      "duo": "A",
+      "type": "pv",
+      "title": "Audition d’Inès Morvan",
+      "support": "PV d’audition dactylographié",
+      "content": {
+        "org": "CELLULE D’ENQUÊTE CRIMINELLE — LANVIC",
+        "ref": "PV n° 25-CE-061 — Audition de témoin",
+        "title": "PROCÈS-VERBAL D’AUDITION",
+        "meta": [
+          [
+            "Personne entendue",
+            "Inès MORVAN, 36 ans, sous-directrice du Grand Large"
+          ],
+          [
+            "Date",
+            "16/11/2025, 10 h 15"
+          ]
+        ],
+        "qa": [
+          [
+            "Quand avez-vous vu M. Valcourt pour la dernière fois ?",
+            "Au dîner de service, vers 21 heures. Il a mangé la sole, comme tous les vendredis. Je suis partie à 23 heures."
+          ],
+          [
+            "Et ensuite ?",
+            "Je suis rentrée chez moi, rue des Mouettes. Je me suis couchée. Je ne suis pas ressortie."
+          ],
+          [
+            "Avez-vous reçu un message de lui ce soir-là ?",
+            "Je ne crois pas. Des mails de travail, peut-être."
+          ],
+          [
+            "Quel véhicule possédez-vous ?",
+            "Une Clio blanche."
+          ],
+          [
+            "Connaissez-vous la société Morvan Conseil ?",
+            "C’est… une petite structure à moi, pour des missions extérieures. C’est parfaitement légal."
+          ]
+        ],
+        "sign": "I. Morvan"
+      },
+      "clue": {
+        "proves": "Inès ment : sa Clio revient à l’hôtel à 0 h 59 (B06), elle a bien reçu l’e-mail de 22 h 10 (B04) et lui a répondu par SMS à 22 h 12 (A14).",
+        "excludes": "—",
+        "where": "Enveloppe 2.",
+        "unlockedBy": "Ouverture de l’acte II."
+      }
+    },
+    {
+      "id": "B08",
+      "act": 2,
+      "profile": "interrogatoire",
+      "duo": "B",
+      "type": "pv",
+      "title": "Audition de Raphaël Valcourt",
+      "support": "PV d’audition dactylographié",
+      "content": {
+        "org": "CELLULE D’ENQUÊTE CRIMINELLE — LANVIC",
+        "ref": "PV n° 25-CE-062 — Audition de témoin",
+        "title": "PROCÈS-VERBAL D’AUDITION",
+        "meta": [
+          [
+            "Personne entendue",
+            "Raphaël VALCOURT, 22 ans, étudiant, fils du défunt"
+          ],
+          [
+            "Date",
+            "16/11/2025, 11 h 00"
+          ]
+        ],
+        "qa": [
+          [
+            "Où étiez-vous dans la nuit de vendredi à samedi ?",
+            "Chez moi, dans mon studio à Lanvic. Je jouais au poker en ligne, jusqu’à deux ou trois heures."
+          ],
+          [
+            "Vous avez écrit à votre père ce soir-là ?",
+            "Je lui ai demandé un coup de main. Il a dit non. Comme d’habitude."
+          ],
+          [
+            "« Tu le regretteras », c’était une menace ?",
+            "C’était de la colère. Je voulais dire qu’il regretterait de m’avoir laissé tomber. Pas que j’allais… Non."
+          ],
+          [
+            "Avez-vous des dettes ?",
+            "Quatorze mille euros. À des gens pas très patients. Ça ne fait pas de moi un assassin."
+          ],
+          [
+            "Avez-vous une voiture ?",
+            "Non. Je prends le bus."
+          ]
+        ],
+        "sign": "R. Valcourt"
+      },
+      "clue": {
+        "proves": "Mobile financier de Raphaël. Il prétend être resté chez lui.",
+        "excludes": "—",
+        "where": "Enveloppe 2.",
+        "unlockedBy": "Ouverture de l’acte II."
+      }
+    },
+    {
+      "id": "B09",
+      "act": 2,
+      "profile": "interrogatoire",
+      "duo": "A",
+      "type": "pv",
+      "title": "Audition de Solène Duret",
+      "support": "PV d’audition dactylographié",
+      "content": {
+        "org": "CELLULE D’ENQUÊTE CRIMINELLE — LANVIC",
+        "ref": "PV n° 25-CE-063 — Audition de témoin",
+        "title": "PROCÈS-VERBAL D’AUDITION",
+        "meta": [
+          [
+            "Personne entendue",
+            "Solène DURET, 39 ans, journaliste au Courrier d’Argence"
+          ],
+          [
+            "Date",
+            "16/11/2025, 14 h 30"
+          ]
+        ],
+        "qa": [
+          [
+            "Quelle était la nature de vos relations avec M. Valcourt ?",
+            "Professionnelles. J’enquêtais sur son projet. C’était une source, parfois."
+          ],
+          [
+            "L’avez-vous vu vendredi soir ?",
+            "Non. J’étais chez moi à Lanvic. J’écrivais."
+          ],
+          [
+            "Comment expliquez-vous votre SMS de 23 h 44 ?",
+            "Il m’avait promis des documents et il se défilait. Je me suis énervée."
+          ],
+          [
+            "Quels documents ?",
+            "Je protège mes sources. Je n’en dirai pas plus."
+          ],
+          [
+            "Avez-vous un véhicule ?",
+            "Une Twingo, immobilisée au garage depuis mercredi. Embrayage."
+          ]
+        ],
+        "sign": "S. Duret"
+      },
+      "clue": {
+        "proves": "Solène ment sur sa présence à l’hôtel (B06 : piétonne au manteau clair, taxi à 23 h 38).",
+        "excludes": "—",
+        "where": "Enveloppe 2.",
+        "unlockedBy": "Ouverture de l’acte II."
+      }
+    },
+    {
+      "id": "B10",
+      "act": 2,
+      "profile": "scientifique",
+      "duo": "B",
+      "type": "letter",
+      "title": "Lettre à demi brûlée (cheminée du bureau de la victime)",
+      "support": "Lettre manuscrite partiellement calcinée",
+      "content": {
+        "ref": "Scellé n° 9 — retrouvé dans l’âtre du bureau de direction, Grand Large, 16/11/2025",
+        "lines": [
+          "Solène,",
+          "Si tu lis ceci, c’est que les choses ont {{très}} mal tourné.",
+          "Tout est dans le coffre de mon bureau : le dossier Alba{{tros}},",
+          "les copies des virements et la preuve que {{M. S.}} a touché sa part.",
+          "Tu connais le code : l’année où l’on a éteint le ph{{are}},",
+          "l’année de mes neuf a{{ns. Le phare noir, la mer noire, tout}}",
+          "{{a commencé là. Pardonne-moi pour}} ce soir.",
+          "Lundi, après le vote, je t’aurais tout donné de toute façon.",
+          "A."
+        ],
+        "burn": true
+      },
+      "clue": {
+        "proves": "Le coffre contient le dossier Albatros. Code : année d’extinction du phare (1987, A06), soit aussi les neuf ans d’Adrien (1978 + 9, A10).",
+        "excludes": "—",
+        "where": "Enveloppe 2.",
+        "unlockedBy": "Ouverture de l’acte II."
+      }
+    },
+    {
+      "id": "B11",
+      "act": 2,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "ticket",
+      "title": "Ticket du Relais d’Argence (Lanvic)",
+      "support": "Ticket de caisse thermique",
+      "content": {
+        "shop": "RELAIS D’ARGENCE",
+        "addr": [
+          "Station-service 24 h/24",
+          "42, avenue de la Gare — LANVIC"
+        ],
+        "dt": "15/11/2025   01:04:37",
+        "lines": [
+          [
+            "CIGARETTES BRUNE x1",
+            "11,50"
+          ],
+          [
+            "SP95 POMPE 3  4,12 L",
+            "7,83"
+          ]
+        ],
+        "total": "19,33",
+        "pay": [
+          "CB **** 2871 — SANS CONTACT",
+          "FIDÉLITÉ : LE GUEN THOMAS"
+        ],
+        "footer": [
+          "Merci de votre visite",
+          "TICKET N° 004871"
+        ],
+        "note": "Note de l’enquêteur : la caméra de la station confirme la présence d’un homme au casque rouge, arrivé en scooter, de 1 h 03 à 1 h 06."
+      },
+      "clue": {
+        "proves": "Thomas est à Lanvic à 1 h 04.",
+        "excludes": "Thomas (18 km = 28 min en scooter ; il ne pouvait pas être au phare à 1 h 15).",
+        "where": "Enveloppe 2.",
+        "unlockedBy": "Ouverture de l’acte II."
+      }
+    },
+    {
+      "id": "B12",
+      "act": 2,
+      "profile": "interrogatoire",
+      "duo": "B",
+      "type": "pv",
+      "title": "Seconde audition de Thomas Le Guen (garde à vue)",
+      "support": "PV d’audition dactylographié",
+      "content": {
+        "org": "GENDARMERIE — BRIGADE D’OMBREVAL",
+        "ref": "PV n° 2025/1160 — Audition en garde à vue",
+        "title": "PROCÈS-VERBAL D’AUDITION",
+        "meta": [
+          [
+            "Personne entendue",
+            "Thomas LE GUEN"
+          ],
+          [
+            "Date",
+            "15/11/2025, 22 h 40, en présence de son avocate"
+          ]
+        ],
+        "qa": [
+          [
+            "Revenez-vous sur vos déclarations ?",
+            "Oui. J’étais au phare. Il m’avait donné rendez-vous à 23 h 30 par SMS. Je suis arrivé un peu avant. J’ai peint le graffiti en l’attendant, je l’avoue."
+          ],
+          [
+            "Que s’est-il passé ?",
+            "Il est arrivé à pied depuis le parking. Il a ri en voyant la porte. Il m’a proposé de l’argent pour que le collectif se taise jusqu’à lundi. Je l’ai insulté. On a crié, mais je ne l’ai pas touché."
+          ],
+          [
+            "A-t-il dit autre chose ?",
+            "Il regardait sa montre sans arrêt. À la fin, il m’a dit : « Dégage, Le Guen. J’ai un rendez-vous autrement plus important dans un peu plus d’une heure. » Je suis parti vers 23 h 50. Il redescendait vers sa voiture derrière moi, vivant."
+          ],
+          [
+            "Où êtes-vous allé ?",
+            "Chez Léna, à Lanvic. Vers une heure, je suis ressorti acheter des cigarettes au Relais d’Argence. Puis je me suis couché."
+          ],
+          [
+            "Pourquoi avoir menti ?",
+            "Parce qu’avec le message vocal, le graffiti et le rendez-vous, j’étais le coupable parfait."
+          ]
+        ],
+        "sign": "T. Le Guen — Adj.-chef Y. Corlay"
+      },
+      "clue": {
+        "proves": "Valcourt était vivant à 23 h 50 et attendait un second rendez-vous un peu plus d’une heure plus tard (vers 1 h).",
+        "excludes": "—",
+        "where": "Enveloppe 2.",
+        "unlockedBy": "Ouverture de l’acte II."
+      }
+    },
+    {
+      "id": "C01",
+      "act": 3,
+      "profile": "scientifique",
+      "duo": "B",
+      "type": "dossier",
+      "title": "Contenu du coffre : le dossier « Albatros »",
+      "support": "Chemise cartonnée, note chiffrée manuscrite, copie d’ordre de virement",
+      "content": {
+        "ref": "Scellé n° 11 — coffre du bureau de direction, ouvert le 17/11/2025 à 8 h 05 (code 1987)",
+        "label": "ALBATROS",
+        "cipher": [
+          "DOEDWURV",
+          "VHUUH : 80 000 — 14/03",
+          "YRWH OXQGL 17",
+          "VLQRQ WRXW D VROHQH"
+        ],
+        "transfer": {
+          "bank": "Banque Côtière d’Argence — ORDRE DE VIREMENT (copie client)",
+          "rows": [
+            [
+              "Donneur d’ordre",
+              "SCI ALBATROS — gérant : A. Valcourt"
+            ],
+            [
+              "Bénéficiaire",
+              "S[[ERRE]] Mathieu"
+            ],
+            [
+              "IBAN bénéficiaire",
+              "FR76 4471 [[0000 0000 0000]] 0815"
+            ],
+            [
+              "Montant",
+              "80 000,00 €"
+            ],
+            [
+              "Date d’exécution",
+              "14/03/2025"
+            ],
+            [
+              "Motif",
+              "Honoraires de conseil"
+            ]
+          ]
+        }
+      },
+      "clue": {
+        "proves": "Pot-de-vin de 80 000 € versé au Dr Serre le 14/03 ; chantage : « Vote lundi 17, sinon tout à Solène ».",
+        "excludes": "—",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III (code 1987)."
+      }
+    },
+    {
+      "id": "C02",
+      "act": 3,
+      "profile": "interrogatoire",
+      "duo": "A",
+      "type": "audio",
+      "title": "Mémo du dictaphone d’Adrien Valcourt (12 novembre)",
+      "support": "Dictaphone trouvé dans le coffre — transcription",
+      "content": {
+        "ref": "Scellé n° 12 — dictaphone numérique — fichier MEMO_0412 — 12/11/2025 23:10 — durée 0:57",
+        "lines": [
+          {
+            "sp": "Adrien Valcourt",
+            "t": "Mémo. Mercredi 12. Mathieu se dégonfle. Quatre-vingt mille euros encaissés en mars, et monsieur se découvre une conscience à cinq jours du vote. Il dit que la commission va traîner, qu’il faut attendre le printemps. La banque ne m’attendra pas jusqu’au printemps."
+          },
+          {
+            "sp": "Adrien Valcourt",
+            "t": "Je lui laisse une dernière chance. Si lundi le permis ne passe pas, tout part chez Solène, le virement, les dates, tout. Et même s’il passe, je garde le dossier : Mathieu votera ce que je veux jusqu’à la fin de son mandat. Il croit que je bluffe. Il a tort. Penser à changer le code du coffre après lundi."
+          }
+        ],
+        "voices": {
+          "Adrien Valcourt": {
+            "pitch": 0.85,
+            "rate": 1
+          }
+        }
+      },
+      "clue": {
+        "proves": "Mobile du Dr Serre : chantage à la révélation de la corruption.",
+        "excludes": "—",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    },
+    {
+      "id": "C03",
+      "act": 3,
+      "profile": "scientifique",
+      "duo": "B",
+      "type": "report",
+      "title": "Rapport d’extraction complémentaire",
+      "support": "Rapport technique du laboratoire",
+      "content": {
+        "org": "LABORATOIRE DE CRIMINALISTIQUE NUMÉRIQUE — LANVIC",
+        "ref": "Extraction n° N-25-388 — Scellé 4 — rapport final",
+        "title": "RAPPORT D’EXTRACTION COMPLÉMENTAIRE",
+        "sections": [
+          {
+            "h": "1. Conversation SMS supprimée à 01:16:52 (récupération intégrale)",
+            "table": {
+              "cols": [
+                "Heure",
+                "Sens",
+                "Correspondant",
+                "Message"
+              ],
+              "rows": [
+                [
+                  "14/11 22:47",
+                  "Envoyé",
+                  "« Albatros » — 06 39 98 51 26",
+                  "1h au phare. Viens seul. Dernière chance avant lundi."
+                ],
+                [
+                  "14/11 22:51",
+                  "Reçu",
+                  "« Albatros » — 06 39 98 51 26",
+                  "J’y serai."
+                ]
+              ]
+            }
+          },
+          {
+            "h": "2. Entrée du journal d’appels supprimée à 01:17:10",
+            "table": {
+              "cols": [
+                "Heure",
+                "Sens",
+                "Numéro",
+                "Durée"
+              ],
+              "rows": [
+                [
+                  "15/11 00:21",
+                  "Entrant",
+                  "02 61 91 47 08",
+                  "47 s"
+                ]
+              ]
+            }
+          },
+          {
+            "h": "3. Fiche contact « Albatros »",
+            "p": [
+              "Un seul numéro enregistré : 06 39 98 51 26. Aucune photo, aucun autre champ renseigné. Aucun autre élément n’a été supprimé sur l’appareil."
+            ]
+          }
+        ],
+        "sign": "Ing. P. Kervella"
+      },
+      "clue": {
+        "proves": "« Albatros » = 06 39 98 51 26 = astreinte du Dr Serre ; appel de 0 h 21 = cabinet du Dr Serre (A10).",
+        "excludes": "Les autres lignes en 02 61 91 4… (hôtel, mairie, Gaspard).",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    },
+    {
+      "id": "C04",
+      "act": 3,
+      "profile": "interrogatoire",
+      "duo": "B",
+      "type": "pv",
+      "title": "Procès-verbal de la commission d’urbanisme du 14 novembre",
+      "support": "Compte rendu administratif de la mairie",
+      "content": {
+        "org": "MAIRIE D’OMBREVAL — COMMISSION MUNICIPALE D’URBANISME",
+        "ref": "Séance extraordinaire du vendredi 14 novembre 2025",
+        "title": "PROCÈS-VERBAL DE SÉANCE",
+        "meta": [
+          [
+            "Présidence",
+            "Mme Odile Garrec, maire"
+          ],
+          [
+            "Rapporteur",
+            "M. Mathieu Serre, adjoint à l’urbanisme"
+          ],
+          [
+            "Présents",
+            "7 membres sur 7"
+          ]
+        ],
+        "paras": [
+          "20 h 30 — Ouverture de la séance. Ordre du jour unique : avis sur le permis de construire « Les Terrasses du Phare » (SCI Albatros).",
+          "21 h 10 — Présentation du rapport par M. Serre. Débat animé ; deux membres dénoncent l’absence d’étude de submersion marine.",
+          "22 h 45 — Suspension de séance à la demande de M. Serre. Reprise à 23 h 00.",
+          "23 h 25 — Vote : avis favorable par 4 voix contre 3. Le dossier sera soumis au conseil municipal du lundi 17 novembre.",
+          "23 h 40 — Séance levée. Les membres signent le registre de présence ; M. Serre quitte la mairie à 23 h 45, le dernier."
+        ],
+        "sign": "La secrétaire de séance, M. Le Dantec"
+      },
+      "clue": {
+        "proves": "Le Dr Serre a un alibi solide pour 23 h 34… mais aucun après 23 h 45. Suspension à 22 h 45 : il répond « J’y serai » à 22 h 51.",
+        "excludes": "—",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    },
+    {
+      "id": "C05",
+      "act": 3,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "pv",
+      "title": "PV de contrôle des Affaires maritimes",
+      "support": "Procès-verbal administratif",
+      "content": {
+        "org": "UNITÉ LITTORALE DES AFFAIRES MARITIMES D’ARGENCE",
+        "ref": "PV n° ULAM-25-219 — Contrôle des pêches",
+        "title": "PROCÈS-VERBAL DE CONTRÔLE EN MER",
+        "meta": [
+          [
+            "Date et heure",
+            "15/11/2025, de 01 h 05 à 01 h 25"
+          ],
+          [
+            "Position",
+            "Pointe de Kerlouan, à 3 milles nautiques du phare d’Ombreval"
+          ],
+          [
+            "Navire",
+            "« Ty-Gwenn », canot de 5,80 m, sans feux de navigation"
+          ],
+          [
+            "Patron",
+            "Gaspard LEFLOCH, 63 ans"
+          ]
+        ],
+        "paras": [
+          "Le navire, parti de la cale de Kerlouan vers 23 h 40 selon le patron (fourgon Kangoo blanc DL-339-GE stationné sur la cale), est intercepté par la vedette à 01 h 05. À bord : 3,2 kg de civelles et un tamis, sans licence. Saisie de la pêche et du matériel.",
+          "**Observations** : vers 01 h 23, pendant le contrôle, M. LEFLOCH désigne aux agents une lumière unique se déplaçant sur la route de la jetée du phare d’Ombreval, de l’autre côté de la baie, en direction de la ville. « Une voiture borgne », selon ses termes. Les deux agents confirment avoir vu une lueur unique en mouvement, sans pouvoir en préciser la nature.",
+          "Le navire est escorté jusqu’au port de Kerlouan, où il accoste à 02 h 10. M. LEFLOCH est laissé libre après notification de l’infraction."
+        ],
+        "sign": "Agents R. Prigent et L. Savina"
+      },
+      "clue": {
+        "proves": "Gaspard est en mer à 3 milles de 1 h 05 à 1 h 25, puis escorté jusqu’à 2 h 10. Une voiture « borgne » quitte la jetée vers 1 h 23.",
+        "excludes": "Gaspard.",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    },
+    {
+      "id": "C06",
+      "act": 3,
+      "profile": "scientifique",
+      "duo": "B",
+      "type": "table",
+      "title": "Vérification de l’alibi de Claire Valcourt",
+      "support": "Journal d’alarme, ticket de bar et facture de détective",
+      "content": {
+        "org": "SÉCURIVIA — TÉLÉSURVEILLANCE",
+        "title": "Journal d’événements — Villa Les Embruns, route de la Corniche",
+        "cols": [
+          "Horodatage",
+          "Événement",
+          "Code"
+        ],
+        "rows": [
+          [
+            "14/11 19:22:05",
+            "Mise en service TOTALE",
+            "Code 2 — Claire"
+          ],
+          [
+            "15/11 00:58:14",
+            "Mise HORS service",
+            "Code 2 — Claire"
+          ],
+          [
+            "15/11 01:03:40",
+            "Mise en service PARTIELLE « nuit » (portes et fenêtres)",
+            "Code 2 — Claire"
+          ],
+          [
+            "15/11 07:35:02",
+            "Mise HORS service",
+            "Code 2 — Claire"
+          ]
+        ],
+        "notes": [
+          "Aucune ouverture de porte ou de fenêtre détectée entre 01:03:40 et 07:35:02.",
+          "Pièce jointe 1 — Ticket du bar Le Corsaire, quai Ouest, Lanvic : 15/11/2025 00:36, table 6, « 2 cafés, 1 cognac — 14,50 € », CB **** 2215 (C. VALCOURT).",
+          "Pièce jointe 2 — Facture de l’Agence Sentinelle, investigations privées, Lanvic : « Surveillance de M. A. Valcourt du 3 au 14 novembre. Remise du rapport et de 46 photographies à la cliente, le 14/11 au soir. 1 850,00 € TTC. » Cliente : Mme Claire Valcourt."
+        ]
+      },
+      "clue": {
+        "proves": "Claire était au Corsaire à Lanvic à 0 h 36, à la villa à 0 h 58 et n’en est plus sortie.",
+        "excludes": "Claire.",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    },
+    {
+      "id": "C07",
+      "act": 3,
+      "profile": "interrogatoire",
+      "duo": "A",
+      "type": "table",
+      "title": "Registre du casino des Sables (Lanvic)",
+      "support": "Extrait de registre d’entrées et fiche joueur",
+      "content": {
+        "org": "CASINO DES SABLES — LANVIC",
+        "title": "Extrait du registre des entrées et de la fiche joueur n° 18 552",
+        "intro": "Joueur : VALCOURT Raphaël, né le 11/04/2003. Contrôle d’identité à chaque passage et à chaque opération au guichet.",
+        "cols": [
+          "Heure",
+          "Opération",
+          "Lieu"
+        ],
+        "rows": [
+          [
+            "22:41",
+            "Entrée",
+            "Contrôle accueil"
+          ],
+          [
+            "22:55",
+            "Achat de jetons : 300 €",
+            "Guichet (caisse 2)"
+          ],
+          [
+            "00:48",
+            "Achat de jetons : 200 €",
+            "Guichet (caisse 2)"
+          ],
+          [
+            "01:12",
+            "Achat de jetons : 150 €",
+            "Guichet (caisse 1)"
+          ],
+          [
+            "01:31",
+            "Encaissement : 940 €",
+            "Guichet (caisse 1)"
+          ],
+          [
+            "01:39",
+            "Achat de jetons : 400 €",
+            "Guichet (caisse 2)"
+          ],
+          [
+            "02:16",
+            "Sortie",
+            "Contrôle accueil"
+          ]
+        ],
+        "notes": [
+          "Aucune autre entrée ni sortie enregistrée pour ce joueur dans la nuit du 14 au 15 novembre."
+        ]
+      },
+      "clue": {
+        "proves": "Raphaël est au casino de Lanvic de 22 h 41 à 2 h 16, vu au guichet à 1 h 12 et à 1 h 31.",
+        "excludes": "Raphaël.",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    },
+    {
+      "id": "C08",
+      "act": 3,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "table",
+      "title": "Vérification de l’alibi de Solène Duret",
+      "support": "Registre de taxis, journal de serveur, attestation de garage",
+      "content": {
+        "org": "TAXIS DE L’ARGENCE",
+        "title": "Registre des courses — nuit du 14 au 15 novembre 2025 (seul taxi de nuit du secteur)",
+        "cols": [
+          "Prise en charge",
+          "Départ",
+          "Arrivée",
+          "Client"
+        ],
+        "rows": [
+          [
+            "23:38",
+            "Hôtel Le Grand Large, Ombreval",
+            "13, rue des Corderies, Lanvic — 00:04",
+            "Mme Duret"
+          ],
+          [
+            "00:41",
+            "Gare de Lanvic",
+            "Kerlouan bourg — 00:58",
+            "M. Hamon"
+          ],
+          [
+            "01:50",
+            "Casino des Sables, Lanvic",
+            "Lanvic centre — 01:57",
+            "Client anonyme"
+          ],
+          [
+            "05:40",
+            "Lanvic centre",
+            "Gare de Lanvic — 05:46",
+            "Mme Rioual"
+          ]
+        ],
+        "notes": [
+          "Aucune course vers Ombreval entre 00:04 et 06:00.",
+          "Pièce jointe 1 — Courrier d’Argence, journal du serveur éditorial : utilisateur « s.duret », connexion depuis la box de son domicile (13, rue des Corderies, Lanvic) de 00:19 à 01:58, 41 enregistrements de texte, dont 01:09, 01:14, 01:21 et 01:33.",
+          "Pièce jointe 2 — Garage de la Corderie, Lanvic : « Renault Twingo de Mme Duret immobilisée du 12/11 au 19/11 (remplacement d’embrayage). Véhicule resté dans l’atelier fermé. »",
+          "Dernier bus Lanvic → Ombreval : 21 h 30."
+        ]
+      },
+      "clue": {
+        "proves": "Solène est à Lanvic de 0 h 04 à au moins 1 h 58, active sur son ordinateur, sans véhicule.",
+        "excludes": "Solène.",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    },
+    {
+      "id": "C09",
+      "act": 3,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "cctv",
+      "title": "Badges et caméra du couloir administratif (Grand Large)",
+      "support": "Journal de contrôle d’accès et vignettes",
+      "content": {
+        "cam": "Grand Large — contrôle d’accès et caméra du couloir administratif",
+        "period": "15/11 00:55 → 01:45",
+        "rows": [
+          [
+            "00:59:40",
+            "Badge n° 07 (I. MORVAN) — porte de service",
+            "entrée"
+          ],
+          [
+            "01:02:11",
+            "Badge n° 07 — bureau administratif",
+            "entrée"
+          ],
+          [
+            "01:05",
+            "Caméra couloir : I. Morvan devant la porte du bureau, ordinateur portable sous le bras",
+            "—"
+          ],
+          [
+            "01:06 → 01:34",
+            "Session informatique « I.MORVAN » : 214 fichiers comptables supprimés",
+            "—"
+          ],
+          [
+            "01:21",
+            "Caméra couloir : I. Morvan sort chercher un carton d’archives et revient",
+            "—"
+          ],
+          [
+            "01:36",
+            "Caméra couloir : I. Morvan, carton d’archives dans les bras",
+            "—"
+          ],
+          [
+            "01:38:05",
+            "Badge n° 07 — bureau administratif",
+            "sortie"
+          ],
+          [
+            "01:40:30",
+            "Badge n° 07 — porte de service",
+            "sortie"
+          ]
+        ],
+        "frames": [
+          {
+            "t": "01:21:14",
+            "scene": "corridor"
+          }
+        ]
+      },
+      "clue": {
+        "proves": "Inès est à l’hôtel de 0 h 59 à 1 h 40, filmée à 1 h 05, 1 h 21 et 1 h 36 ; elle détruisait des fichiers comptables.",
+        "excludes": "Inès (impossible d’être au phare à 1 h 15 et dans le couloir à 1 h 21 : 5 min de marche et 3 min de voiture au minimum, sans passer devant la caméra du quai).",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    },
+    {
+      "id": "C10",
+      "act": 3,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "invoice",
+      "title": "Véhicules clairs de l’entourage et facture du garage Duval",
+      "support": "Tableau de vérification et facture de garage",
+      "content": {
+        "company": "GARAGE DUVAL & FILS",
+        "addr": [
+          "Mécanique — Carrosserie",
+          "Zone du Port — Ombreval — 02 61 91 49 90"
+        ],
+        "title": "FACTURE N° 2025-1186 — 10/11/2025",
+        "client": "Dr Mathieu SERRE — 4, rue des Haubans — Ombreval",
+        "vehicle": "Peugeot 3008, blanc nacré, immatriculation GH-418-KT",
+        "lines": [
+          [
+            "Diagnostic éclairage",
+            "35,00"
+          ],
+          [
+            "Bloc optique AVANT GAUCHE fêlé, lampe hors service : pièce commandée, pose prévue le 18/11",
+            "—"
+          ],
+          [
+            "Acompte sur pièce",
+            "120,00"
+          ]
+        ],
+        "total": "155,00 € TTC",
+        "notes": [
+          "Le client est informé qu’il roule avec un seul feu de croisement, le feu avant droit (côté passager), jusqu’à la réparation."
+        ],
+        "check": {
+          "title": "Fiche de vérification — véhicules de couleur claire liés à l’entourage de la victime (16/11)",
+          "cols": [
+            "Propriétaire",
+            "Véhicule",
+            "Constat"
+          ],
+          "rows": [
+            [
+              "Inès Morvan",
+              "Renault Clio blanche FT-207-KD",
+              "Deux feux avant fonctionnels (vérifié le 16/11)"
+            ],
+            [
+              "Gaspard Lefloch",
+              "Renault Kangoo blanc DL-339-GE",
+              "Stationné sur la cale de Kerlouan toute la nuit (C05)"
+            ],
+            [
+              "Dr Mathieu Serre",
+              "Peugeot 3008 blanche GH-418-KT",
+              "Feu avant gauche (côté conducteur) hors service : seul le feu côté passager éclaire"
+            ],
+            [
+              "Claire Valcourt",
+              "Audi A4 gris anthracite",
+              "Couleur sombre — non concernée"
+            ]
+          ]
+        }
+      },
+      "clue": {
+        "proves": "Le seul véhicule clair de l’entourage dont le feu avant gauche est éteint est la 3008 du Dr Serre.",
+        "excludes": "Inès et Gaspard comme conducteurs de la voiture borgne.",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    },
+    {
+      "id": "C11",
+      "act": 3,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "ticket",
+      "title": "Ticket Brico-Lande (15 novembre, 9 h 12)",
+      "support": "Ticket de caisse retrouvé dans la Peugeot 3008",
+      "content": {
+        "shop": "BRICO-LANDE",
+        "addr": [
+          "Bricolage — Auto — Jardin",
+          "ZA de la Lande — OMBREVAL",
+          "Ouvert le samedi dès 9 h"
+        ],
+        "dt": "15/11/2025   09:12:48",
+        "lines": [
+          [
+            "CLÉ EN CROIX 17-19-21-23 MM",
+            "14,90"
+          ],
+          [
+            "CHIFFONS MICROFIBRE x3",
+            "4,50"
+          ]
+        ],
+        "total": "19,40",
+        "pay": [
+          "CB **** 0815",
+          "CARTE FIDÉLITÉ : SERRE MATHIEU"
+        ],
+        "footer": [
+          "Échange sous 30 jours avec ticket",
+          "TICKET N° 118 204"
+        ],
+        "note": "Note de l’enquêteur (vérification du 16/11) : ticket découvert dans la portière conducteur de la Peugeot 3008 GH-418-KT. Une clé en croix neuve, étiquette de prix (14,90 €) encore collée, se trouve dans le coffre. Aucun autre outil de démontage de roue à bord."
+      },
+      "clue": {
+        "proves": "Le lendemain matin du crime, le Dr Serre remplace sa clé en croix (outil cruciforme à embouts hexagonaux de 17 à 23 mm, compatible avec la plaie de 19 mm, B01). Même carte bancaire **** 0815 que l’IBAN du virement (C01).",
+        "excludes": "—",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    },
+    {
+      "id": "C12",
+      "act": 3,
+      "profile": "terrain",
+      "duo": "A",
+      "type": "cctv",
+      "title": "Vidéosurveillance CAM-02 : 6 h 30 – 8 h",
+      "support": "Journal d’exploitation et vignettes",
+      "content": {
+        "cam": "CAM-02 — Capitainerie — quai des Brisants (seul accès à la jetée)",
+        "period": "Extrait complémentaire : 15/11 06:30 → 08:00 (il fait nuit jusqu’à l’aube, vers 7 h 50)",
+        "note": "Objectif sec : plaques lisibles.",
+        "rows": [
+          [
+            "06:48",
+            "Piéton, ciré jaune, seau et épuisette (G. Lefloch)",
+            "vers jetée"
+          ],
+          [
+            "07:19",
+            "Véhicule de gendarmerie (patrouille)",
+            "vers jetée"
+          ],
+          [
+            "07:27",
+            "Fourgon de l’identification criminelle",
+            "vers jetée"
+          ],
+          [
+            "07:36",
+            "Peugeot 3008 blanche GH-418-KT (médecin requis). **Un seul feu avant allumé (côté passager).**",
+            "vers jetée"
+          ]
+        ],
+        "frames": [
+          {
+            "t": "07:36:02",
+            "scene": "peugeot"
+          }
+        ]
+      },
+      "clue": {
+        "proves": "La voiture du Dr Serre présente la même signature lumineuse (un seul feu, côté passager) que le véhicule de 1 h 04.",
+        "excludes": "—",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    },
+    {
+      "id": "C13",
+      "act": 3,
+      "profile": "interrogatoire",
+      "duo": "B",
+      "type": "pv",
+      "title": "Audition du Dr Mathieu Serre",
+      "support": "PV d’audition dactylographié",
+      "content": {
+        "org": "CELLULE D’ENQUÊTE CRIMINELLE — LANVIC",
+        "ref": "PV n° 25-CE-070 — Audition de témoin",
+        "title": "PROCÈS-VERBAL D’AUDITION",
+        "meta": [
+          [
+            "Personne entendue",
+            "Dr Mathieu SERRE, 49 ans, médecin généraliste, adjoint au maire"
+          ],
+          [
+            "Date",
+            "16/11/2025, 17 h 00"
+          ]
+        ],
+        "qa": [
+          [
+            "Votre emploi du temps vendredi soir ?",
+            "Commission d’urbanisme jusqu’à 23 h 45. Je suis rentré directement rue des Haubans. Couché vers minuit. Le téléphone de garde m’a réveillé à 7 h 10, quand la brigade m’a requis."
+          ],
+          [
+            "Êtes-vous ressorti dans la nuit ?",
+            "Non. Pas une minute."
+          ],
+          [
+            "Vos relations avec la victime ?",
+            "Nous étions amis d’enfance. Nous avions nos désaccords, mais c’était un ami."
+          ],
+          [
+            "Avez-vous reçu de l’argent de M. Valcourt ou de ses sociétés ?",
+            "Jamais. Je suis médecin et élu. Cette question est insultante."
+          ],
+          [
+            "Comment avez-vous estimé l’heure du décès ?",
+            "À l’état du corps : rigidité complète, froideur. Dans le froid et le vent, avec la pluie, l’estimation est délicate. Je n’ai jamais prétendu à la précision d’un légiste."
+          ],
+          [
+            "Quel véhicule conduisez-vous ?",
+            "Une Peugeot 3008 blanche."
+          ]
+        ],
+        "sign": "M. Serre"
+      },
+      "clue": {
+        "proves": "Le Dr Serre nie être sorti, nie le virement et maintient la « rigidité complète ».",
+        "excludes": "—",
+        "where": "Enveloppe 3.",
+        "unlockedBy": "Ouverture de l’acte III."
+      }
+    }
+  ],
+  "phone": {
+    "owner": "Adrien Valcourt",
+    "number": "06 39 98 70 33",
+    "lockPuzzle": "tel",
+    "wallpaper": "Alcyone",
+    "act1": {
+      "threads": [
+        {
+          "with": "Thomas Le Guen",
+          "number": "06 39 98 64 09",
+          "msgs": [
+            [
+              "out",
+              "14/11 21:41",
+              "Le Guen. Ce soir 23h30 au phare, on règle ça entre hommes. Pas de banderole, pas de journaliste."
+            ],
+            [
+              "in",
+              "14/11 21:58",
+              "OK. 23h30. Seul."
+            ]
+          ]
+        },
+        {
+          "with": "Raphaël",
+          "number": "06 39 98 30 81",
+          "msgs": [
+            [
+              "in",
+              "14/11 21:24",
+              "Papa, il me faut 14 000 € avant lundi. Je t’en supplie, ils ne rigolent pas."
+            ],
+            [
+              "out",
+              "14/11 21:30",
+              "Plus un centime. Débrouille-toi, tu as 22 ans."
+            ],
+            [
+              "in",
+              "14/11 21:33",
+              "Tu le regretteras."
+            ]
+          ]
+        },
+        {
+          "with": "S.",
+          "number": "06 39 98 77 52",
+          "msgs": [
+            [
+              "in",
+              "14/11 19:02",
+              "Ce soir ? J’ai besoin de te voir. Et du dossier."
+            ],
+            [
+              "out",
+              "14/11 19:10",
+              "22h, au bureau. Passe par le hall."
+            ],
+            [
+              "in",
+              "14/11 23:44",
+              "Tu es un lâche. Lundi, avec ou sans toi."
+            ]
+          ]
+        },
+        {
+          "with": "Claire",
+          "number": "06 39 98 22 15",
+          "msgs": [
+            [
+              "in",
+              "14/11 18:40",
+              "Je dîne chez Agnès, ne m’attends pas."
+            ],
+            [
+              "in",
+              "14/11 23:58",
+              "Tu dors à l’hôtel ? — Lu à 00:02"
+            ]
+          ]
+        },
+        {
+          "with": "Inès",
+          "number": "06 39 98 45 63",
+          "msgs": [
+            [
+              "in",
+              "14/11 22:12",
+              "Adrien, je peux tout expliquer. Laisse-moi jusqu’à demain matin, je t’en prie."
+            ]
+          ]
+        }
+      ],
+      "calls": [
+        [
+          "14/11 18:55",
+          "sortant",
+          "Hôtel Le Grand Large — 02 61 91 44 20",
+          "1 min 12"
+        ],
+        [
+          "14/11 20:15",
+          "manqué",
+          "Thomas Le Guen — 06 39 98 64 09",
+          "messagerie 0:48"
+        ],
+        [
+          "14/11 23:46",
+          "manqué",
+          "S. — 06 39 98 77 52",
+          "—"
+        ]
+      ],
+      "photos": [
+        {
+          "ill": "boat",
+          "caption": "08/11 — L’Alcyone au mouillage."
+        },
+        {
+          "ill": "watch",
+          "params": {
+            "h": 10,
+            "m": 10,
+            "date": 3
+          },
+          "caption": "03/11 — « Révisée chez Le Bihan, réglée heure et date ! »"
+        },
+        {
+          "ill": "bank",
+          "caption": "14/11 21:52 — Capture : relevé de l’hôtel, virements Morvan Conseil."
+        },
+        {
+          "ill": "render",
+          "caption": "12/11 — Maquette des Terrasses du Phare."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Lundi 17",
+          "body": "Vote. Tout se joue lundi. Si le permis tombe, la banque coupe tout le 30."
+        },
+        {
+          "title": "Priorités",
+          "body": "Le Guen = du bruit.\nAlbatros = le vrai problème.\nInès : demain 8h."
+        },
+        {
+          "title": "Coffre",
+          "body": "Changer le code après lundi."
+        }
+      ],
+      "map": [
+        [
+          "18:30",
+          "Hôtel Le Grand Large"
+        ],
+        [
+          "23:22",
+          "Parking de la jetée"
+        ],
+        [
+          "23:31",
+          "Phare d’Ombreval"
+        ],
+        [
+          "23:58",
+          "Parking de la jetée"
+        ],
+        [
+          "—",
+          "Synchronisation interrompue (téléphone immergé). Historique complet après extraction par le laboratoire."
+        ]
+      ]
+    },
+    "act2": {
+      "recovered": "Éléments supprimés partiellement récupérés (voir B02) : conversation « Albatros » — « …au phare. Viens seul. Dernière ch[…] » / « J’y s[…] » ; appel entrant 00:21 (47 s) du 02 61 91 4█ ██.",
+      "map": [
+        [
+          "01:14",
+          "Phare d’Ombreval"
+        ],
+        [
+          "01:18",
+          "Rochers de la Vieille (dernière position)"
+        ]
+      ]
+    },
+    "act3": {
+      "recovered": "Récupération intégrale (voir C03) : « Albatros » (06 39 98 51 26) — 22:47 « 1h au phare. Viens seul. Dernière chance avant lundi. » — 22:51 « J’y serai. » ; appel entrant 00:21, 47 s, du 02 61 91 47 08."
+    }
+  },
+  "puzzles": [
+    {
+      "id": "tel",
+      "act": 1,
+      "kind": "Code déduit d’un document",
+      "title": "Le code du téléphone",
+      "prompt": "Le téléphone de la victime est verrouillé par un code à 4 chiffres. Retrouvez-le.",
+      "input": "digits4",
+      "answer": "0908",
+      "pieces": [
+        "A08",
+        "A07",
+        "A14"
+      ],
+      "derivation": "Claire (A08) : ses codes sont « le jour puis le mois d’une victoire en mer », la seule de sa vie. L’article de 1995 (A07) : il a gagné la régate le mercredi 9 août → 09 puis 08 → 0908.",
+      "mustContain": [
+        [
+          "A08",
+          "le jour puis le mois"
+        ],
+        [
+          "A07",
+          "mercredi 9 août"
+        ]
+      ],
+      "reward": "Le téléphone se déverrouille.",
+      "hints": [
+        "Une audition décrit la manie de la victime pour ses codes.",
+        "Claire parle du jour et du mois d’une victoire en mer. Cherchez une coupure de presse ancienne.",
+        "La régate des Brisants est gagnée le 9 août 1995 : jour 09, mois 08."
+      ]
+    },
+    {
+      "id": "acte2",
+      "act": 1,
+      "kind": "Lecture d’image et théorie",
+      "title": "La théorie de la brigade",
+      "prompt": "La brigade boucle sa théorie : Thomas Le Guen a frappé Valcourt pendant leur rendez-vous, et la montre s’est brisée dans la chute. À quelle heure exacte, à la minute près, la brigade fixe-t-elle la mort ? (4 chiffres, format HHMM.) C’est le code de l’enveloppe 2.",
+      "input": "digits4",
+      "answer": "2334",
+      "gate": 2,
+      "pieces": [
+        "A03",
+        "A01"
+      ],
+      "derivation": "Photo 2 de la planche (A03) et PV (A01) : aiguilles arrêtées sur 23 h 34 → 2334.",
+      "mustContain": [
+        [
+          "A01",
+          "23 h 34"
+        ]
+      ],
+      "reward": "Ouverture de l’acte II.",
+      "hints": [
+        "La brigade ne se fie pas au certificat du médecin, mais à une pièce à conviction plus précise.",
+        "Regardez le poignet de la victime sur la planche photographique.",
+        "Les aiguilles indiquent 23 h 34 : tapez 2334."
+      ]
+    },
+    {
+      "id": "date",
+      "act": 2,
+      "kind": "Image avec détail caché",
+      "title": "Le guichet",
+      "prompt": "La montre aurait été brisée le 14 à 23 h 34. Un détail visible sur la photo la contredit. Quel nombre lit-on dans ce détail ?",
+      "input": "digits2",
+      "answer": "15",
+      "pieces": [
+        "A03",
+        "A10",
+        "A08"
+      ],
+      "derivation": "Le guichet de date de la Nautilia (photo 2, A03) affiche 15. La montre avait été réglée heure et date le 3/11 (A08, A10). Si elle s’était brisée le 14 à 23 h 34, elle afficherait 14 : elle a été arrêtée après minuit, et ses aiguilles ont été reculées.",
+      "mustContain": [
+        [
+          "A10",
+          "guichet de date"
+        ],
+        [
+          "A08",
+          "heure et date"
+        ]
+      ],
+      "reward": "La montre a été truquée : l’heure de 23 h 34 est une mise en scène.",
+      "hints": [
+        "L’inventaire décrit précisément le modèle de montre.",
+        "Une Nautilia Marine 300 possède un guichet de date à 3 h. Agrandissez la photo.",
+        "Le guichet affiche 15, alors que la montre était parfaitement réglée et que la nuit commençait le 14."
+      ]
+    },
+    {
+      "id": "maree",
+      "act": 2,
+      "kind": "Recoupement d’horaires",
+      "title": "La marée",
+      "prompt": "Le corps n’a jamais été submergé. À partir de quelle heure (HHMM) la victime a-t-elle pu tomber sur les rochers de la Vieille sans être recouverte par la mer ?",
+      "input": "digits4",
+      "answer": "0110",
+      "pieces": [
+        "A05",
+        "A01",
+        "B01"
+      ],
+      "derivation": "Rochers à la cote 5,20 m (A05). Pleine mer à 23 h 52, puis la mer descend : 5,32 m à 1 h, 5,18 m à 1 h 10. Les rochers sont découverts à partir de 1 h 10. Le corps n’a pas été submergé (A01, B01) : la chute est postérieure à 1 h 10.",
+      "mustContain": [
+        [
+          "A05",
+          "5,20 m"
+        ],
+        [
+          "A05",
+          "5,18 m"
+        ]
+      ],
+      "reward": "La chute a eu lieu après 1 h 10 : la théorie de 23 h 34 est physiquement impossible.",
+      "hints": [
+        "Comparez l’altitude des rochers à la hauteur d’eau, minute après minute.",
+        "Les rochers de la Vieille sont à la cote 5,20 m. Après la pleine mer, cherchez le premier relevé inférieur à 5,20 m.",
+        "À 1 h 00 : 5,32 m (submergés) ; à 1 h 10 : 5,18 m (découverts) → 0110."
+      ]
+    },
+    {
+      "id": "mdp",
+      "act": 2,
+      "kind": "Mot de passe déduit de la personnalité",
+      "title": "Le mot de passe",
+      "prompt": "Accédez à la messagerie d’Adrien Valcourt. Quel est son mot de passe ?",
+      "input": "text",
+      "answer": "ALCYONE1978",
+      "pieces": [
+        "B04",
+        "A07",
+        "A10"
+      ],
+      "derivation": "Post-it (B04) : nom du bateau en majuscules + année de naissance. « Ce bateau, c’est ma vie » : l’Alcyone (A07). Né le 02/06/1978 (A10) → ALCYONE1978.",
+      "mustContain": [
+        [
+          "A07",
+          "Alcyone"
+        ],
+        [
+          "A10",
+          "02/06/1978"
+        ]
+      ],
+      "reward": "La messagerie s’ouvre.",
+      "hints": [
+        "L’informaticien a laissé un pense-bête.",
+        "Le bateau dont il ne se séparerait jamais apparaît dans une coupure de presse ; sa date de naissance figure dans un inventaire.",
+        "ALCYONE + 1978."
+      ]
+    },
+    {
+      "id": "acte3",
+      "act": 2,
+      "kind": "Texte brûlé à reconstituer",
+      "title": "Le coffre",
+      "prompt": "Ouvrez le coffre du bureau de la victime (code à 4 chiffres). C’est le code de l’enveloppe 3.",
+      "input": "digits4",
+      "answer": "1987",
+      "gate": 3,
+      "pieces": [
+        "B10",
+        "A06",
+        "A10"
+      ],
+      "derivation": "Lettre brûlée (B10) : « l’année où l’on a éteint le ph[are] », « l’année de mes neuf a[ns] ». Le phare s’est éteint en 1987 (A06). Contrôle : né en 1978 (A10), il a eu neuf ans en 1987.",
+      "mustContain": [
+        [
+          "A06",
+          "1987"
+        ],
+        [
+          "B10",
+          "éteint le ph"
+        ]
+      ],
+      "reward": "Ouverture de l’acte III.",
+      "hints": [
+        "La lettre calcinée de la cheminée parle du code du coffre.",
+        "Il manque la fin d’un mot : « ph… ». Que peut-on éteindre à Ombreval ? Un article donne les dates clés.",
+        "Le phare s’est éteint en 1987, l’année des neuf ans d’Adrien, né en 1978."
+      ]
+    },
+    {
+      "id": "acces",
+      "act": 3,
+      "kind": "Plan à interpréter",
+      "title": "Le seul chemin",
+      "prompt": "Entre 0 h 45 et 1 h 45, par où l’assassin a-t-il nécessairement rejoint le phare ?",
+      "input": "choice",
+      "choices": [
+        [
+          "plage",
+          "Par la plage et le passage de la Roche Percée"
+        ],
+        [
+          "sentier",
+          "Par le sentier des douaniers"
+        ],
+        [
+          "mer",
+          "Par la mer, en accostant au pied du phare"
+        ],
+        [
+          "quai",
+          "Par le quai des Brisants, devant la caméra CAM-02"
+        ]
+      ],
+      "answer": "quai",
+      "pieces": [
+        "A04",
+        "A05",
+        "B03"
+      ],
+      "derivation": "Roche Percée praticable seulement sous 2,00 m d’eau (A04) : de 0 h 45 à 1 h 45, l’eau est entre 5,6 m et 4,7 m (A05). Le sentier est barricadé (A04). Aucun débarquement par force 6 (A05). Reste le quai filmé : un seul véhicule y passe, à 1 h 04 et 1 h 25 (B03).",
+      "mustContain": [
+        [
+          "A04",
+          "inférieure à 2,00 m"
+        ],
+        [
+          "A05",
+          "force 5 ou plus"
+        ]
+      ],
+      "reward": "L’assassin est forcément le conducteur de la voiture borgne de 1 h 04.",
+      "hints": [
+        "Le plan indique quatre façons d’atteindre le phare.",
+        "Vérifiez chacune à l’aide de la main courante : hauteur d’eau, vent, arrêté municipal.",
+        "Plage impossible (eau > 2 m), sentier fermé, mer impraticable par force 6 : reste le quai filmé."
+      ]
+    },
+    {
+      "id": "chiffre",
+      "act": 3,
+      "kind": "Chiffrement",
+      "title": "La note chiffrée",
+      "prompt": "Déchiffrez la note du dossier Albatros. Quel est le premier mot de la deuxième ligne ?",
+      "input": "text",
+      "answer": "SERRE",
+      "pieces": [
+        "C01"
+      ],
+      "derivation": "La chemise s’intitule ALBATROS, la première ligne chiffrée est DOEDWURV : A→D, L→O, B→E… chaque lettre est décalée de 3 rangs. On décale donc chaque lettre de 3 rangs en arrière : VHUUH → SERRE ; YRWH OXQGL → VOTE LUNDI ; VLQRQ WRXW D VROHQH → SINON TOUT A SOLENE.",
+      "mustContain": [
+        [
+          "C01",
+          "DOEDWURV"
+        ],
+        [
+          "C01",
+          "VHUUH"
+        ]
+      ],
+      "reward": "« SERRE : 80 000 — 14/03 / VOTE LUNDI 17 / SINON TOUT A SOLENE »",
+      "hints": [
+        "Le titre de la chemise et la première ligne chiffrée ont le même nombre de lettres.",
+        "Comparez ALBATROS et DOEDWURV lettre par lettre : de combien de rangs chaque lettre est-elle décalée ?",
+        "Décalage de 3 : V→S, H→E, U→R. VHUUH = SERRE."
+      ]
+    },
+    {
+      "id": "appel",
+      "act": 3,
+      "kind": "Relevé à analyser",
+      "title": "L’appel de 0 h 21",
+      "prompt": "D’où provenait l’appel de 47 secondes reçu par la victime à 0 h 21 ?",
+      "input": "choice",
+      "choices": [
+        [
+          "hotel",
+          "De l’hôtel Le Grand Large"
+        ],
+        [
+          "mairie",
+          "De la mairie"
+        ],
+        [
+          "gaspard",
+          "Du domicile de Gaspard Lefloch"
+        ],
+        [
+          "cabinet",
+          "Du cabinet médical du Dr Serre"
+        ]
+      ],
+      "answer": "cabinet",
+      "pieces": [
+        "C03",
+        "A10",
+        "A14"
+      ],
+      "derivation": "Numéro complet : 02 61 91 47 08 (C03). L’en-tête de l’ordonnance (A10) indique « Cabinet : 02 61 91 47 08 ». L’hôtel est au 02 61 91 44 20 (A14).",
+      "mustContain": [
+        [
+          "C03",
+          "02 61 91 47 08"
+        ],
+        [
+          "A10",
+          "02 61 91 47 08"
+        ]
+      ],
+      "reward": "Le cabinet du Dr Serre a appelé la victime à 0 h 21, alors que le médecin dit dormir.",
+      "hints": [
+        "Le rapport complémentaire donne le numéro complet.",
+        "Un document médical trouvé dans le portefeuille porte des numéros de téléphone.",
+        "Ordonnance : « Cabinet : 02 61 91 47 08 »."
+      ]
+    },
+    {
+      "id": "contra",
+      "act": 3,
+      "kind": "Contradiction entre deux témoignages",
+      "title": "Deux versions du corps",
+      "prompt": "Deux pièces rédigées à cinq minutes d’intervalle décrivent l’état du corps de façon incompatible. Lesquelles ? (Sélectionnez-en deux.)",
+      "input": "multi",
+      "choices": [
+        [
+          "A01",
+          "A01 — PV de constatations"
+        ],
+        [
+          "A02",
+          "A02 — Certificat de décès"
+        ],
+        [
+          "A03",
+          "A03 — Planche photo"
+        ],
+        [
+          "A09",
+          "A09 — Audition de Gaspard"
+        ],
+        [
+          "A13",
+          "A13 — Appel au 17"
+        ],
+        [
+          "B01",
+          "B01 — Autopsie"
+        ]
+      ],
+      "answer": "A01,A02",
+      "pieces": [
+        "A01",
+        "A02",
+        "B01"
+      ],
+      "derivation": "A02 (7 h 40, Dr Serre) : « rigidité cadavérique complète ». A01 (7 h 45, OPJ) : rigidité aux mâchoires et aux bras seulement, absente aux jambes. Le légiste (B01) confirme l’incompatibilité. Le médecin a menti pour vieillir le décès.",
+      "mustContain": [
+        [
+          "A02",
+          "Rigidité cadavérique complète"
+        ],
+        [
+          "A01",
+          "absente aux membres inférieurs"
+        ]
+      ],
+      "reward": "Le Dr Serre a falsifié le constat de décès.",
+      "hints": [
+        "Cherchez deux descriptions de la rigidité du corps.",
+        "L’une est écrite à la main à 7 h 40, l’autre dactylographiée à 7 h 45.",
+        "Le certificat (A02) dit « complète », le PV (A01) dit « absente aux membres inférieurs »."
+      ]
+    },
+    {
+      "id": "borgne",
+      "act": 3,
+      "kind": "Image et recoupement",
+      "title": "La voiture borgne",
+      "prompt": "Quelle est l’immatriculation de la voiture venue sur la jetée à 1 h 04 ? (Lettres et chiffres, sans tirets.)",
+      "input": "text",
+      "answer": "GH418KT",
+      "pieces": [
+        "B03",
+        "C12",
+        "C10",
+        "C05"
+      ],
+      "derivation": "À 1 h 04 : voiture claire, un seul feu avant allumé côté passager (B03), la « voiture borgne » vue depuis la mer (C05). Seul véhicule clair de l’entourage au feu avant gauche hors service : la Peugeot 3008 GH-418-KT du Dr Serre (C10), filmée avec la même signature à 7 h 36 (C12).",
+      "mustContain": [
+        [
+          "C10",
+          "GH-418-KT"
+        ],
+        [
+          "C12",
+          "Un seul feu avant allumé"
+        ]
+      ],
+      "reward": "La voiture du Dr Serre était sur la jetée de 1 h 04 à 1 h 25.",
+      "hints": [
+        "Comparez les vignettes de nuit et celles du petit matin.",
+        "Quels véhicules clairs de l’entourage ont un feu avant hors service ?",
+        "La facture du garage Duval : 3008 GH-418-KT, feu avant gauche HS."
+      ]
+    }
+  ],
+  "interrogations": {
+    "claire": {
+      "mood": 30,
+      "intro": "Claire Valcourt vous reçoit dans le salon de la villa, droite, les mains jointes. Elle n’a pas pleuré.",
+      "nodes": [
+        {
+          "id": "c1",
+          "act": 1,
+          "q": "Racontez-moi votre soirée.",
+          "a": "Chez ma sœur Agnès, à Lanvic. Partie vers 23 heures, rentrée directement, couchée à 23 h 45. Je l’ai déjà dit à vos collègues.",
+          "mood": 0
+        },
+        {
+          "id": "c2",
+          "act": 1,
+          "q": "Comment était votre mari ces derniers jours ?",
+          "a": "Nerveux. Il parlait de lundi comme d’un jugement dernier. Le vote, la banque… Il disait que tout le monde le lâchait.",
+          "mood": 0
+        },
+        {
+          "id": "c3",
+          "act": 1,
+          "q": "Qui connaissait ses habitudes au phare ?",
+          "a": "Tout le monde. Il y allait petit, avec Mathieu. Ils y ont grandi tous les deux, le fils de l’hôtelier et le fils du pharmacien.",
+          "mood": 0
+        },
+        {
+          "id": "c4",
+          "act": 2,
+          "q": "Vous saviez qu’il vous trompait ?",
+          "a": "Vous croyez qu’on peut l’ignorer, dans une ville de quatre mille habitants ? Oui. Je le savais.",
+          "mood": 10,
+          "requires": {
+            "seen": [
+              "B04"
+            ]
+          }
+        },
+        {
+          "id": "c5",
+          "act": 2,
+          "q": "Vous avez demandé le divorce mercredi. Et vous touchez 600 000 € d’assurance.",
+          "a": "Vous pensez vraiment que je l’aurais tué pour de l’argent que j’aurais de toute façon obtenu au divorce, avec les preuves que j’avais ? Faites vos calculs, capitaine.",
+          "mood": 20,
+          "requires": {
+            "seen": [
+              "B04"
+            ]
+          },
+          "sets": [
+            "claire_motive"
+          ]
+        },
+        {
+          "id": "c6",
+          "act": 3,
+          "q": "Quelles preuves, exactement ?",
+          "a": "Celles de l’Agence Sentinelle. Quarante-six photos de mon mari et de cette journaliste. Je les ai récupérées vendredi soir, au Corsaire. Voilà pourquoi j’ai menti sur l’heure. Je suis rentrée à une heure moins deux. Vérifiez l’alarme.",
+          "mood": -10,
+          "requires": {
+            "flags": [
+              "claire_lie"
+            ]
+          }
+        }
+      ],
+      "presents": [
+        {
+          "piece": "C06",
+          "act": 3,
+          "contradiction": true,
+          "sets": [
+            "claire_lie"
+          ],
+          "mood": 15,
+          "confession": "partielle",
+          "a": "… Oui. Je ne suis pas rentrée à 23 h 45. J’étais au Corsaire avec un détective privé. Il me remettait son rapport. Je ne voulais pas que vous pensiez que je préparais quelque chose. J’ai mis l’alarme à 1 h 03 et je n’ai plus bougé. Votre propre machine le dit."
+        },
+        {
+          "piece": "B04",
+          "act": 2,
+          "a": "L’assurance ? C’est lui qui l’a souscrite, il y a dix ans. Et le divorce, oui. J’en avais assez. Ce n’est pas un crime.",
+          "mood": 10,
+          "sets": [
+            "claire_motive"
+          ]
+        },
+        {
+          "piece": "A14",
+          "act": 1,
+          "a": "« Tu dors à l’hôtel ? » Oui, c’est moi. Il l’a lu, d’ailleurs, je l’ai vu. Il n’a pas répondu. Il ne répondait jamais.",
+          "mood": 0
+        },
+        {
+          "piece": "A03",
+          "act": 1,
+          "a": "Sa Nautilia… Il la réglait à la seconde, heure et date, comme un horloger. Je ne supporte pas de la voir comme ça.",
+          "mood": 5
+        }
+      ],
+      "tooEarly": "Claire vous fixe sans répondre. « Je ne vois pas où vous voulez en venir. Revenez quand vous aurez quelque chose de sérieux. »",
+      "default": "« Cette pièce ne me dit rien. »"
+    },
+    "thomas": {
+      "mood": 55,
+      "intro": "Thomas Le Guen, les avant-bras couverts de sciure, vous toise depuis l’autre côté de la table. « Je n’ai rien fait. »",
+      "nodes": [
+        {
+          "id": "t1",
+          "act": 1,
+          "q": "Où étiez-vous hier soir ?",
+          "a": "Chez moi jusqu’à 23 heures, ensuite chez Léna, à Lanvic. Le phare, je n’y ai pas mis les pieds.",
+          "mood": 5
+        },
+        {
+          "id": "t2",
+          "act": 1,
+          "q": "Pourquoi détestiez-vous Valcourt ?",
+          "a": "Parce qu’il veut raser la maison de mon grand-père pour y mettre un spa. Ça vous suffit ?",
+          "mood": 10
+        },
+        {
+          "id": "t3",
+          "act": 1,
+          "q": "Que voulait dire « Je sais où vous trouver » ?",
+          "a": "Que je viendrais manifester devant son hôtel, pas que j’allais le tuer. Je suis charpentier, pas tueur.",
+          "mood": 10,
+          "requires": {
+            "seen": [
+              "A12"
+            ]
+          }
+        },
+        {
+          "id": "t4",
+          "act": 1,
+          "q": "Que s’est-il dit au phare ?",
+          "a": "Il m’a proposé du fric pour que le collectif se taise jusqu’à lundi. Je l’ai envoyé balader. On a gueulé. Il n’arrêtait pas de regarder sa montre. Il m’a dit : « Dégage, j’ai un rendez-vous autrement plus important dans un peu plus d’une heure. »",
+          "mood": -5,
+          "requires": {
+            "flags": [
+              "thomas_admits"
+            ]
+          },
+          "sets": [
+            "rdv_later"
+          ]
+        },
+        {
+          "id": "t5",
+          "act": 1,
+          "q": "Il était vivant quand vous êtes parti ?",
+          "a": "Bien vivant. Il redescendait vers sa voiture derrière moi. Je suis parti vers 23 h 50.",
+          "mood": -5,
+          "requires": {
+            "flags": [
+              "thomas_admits"
+            ]
+          }
+        },
+        {
+          "id": "t6",
+          "act": 2,
+          "q": "Qu’avez-vous fait à Lanvic ?",
+          "a": "Je suis arrivé chez Léna vers minuit et demie. Vers une heure, je suis ressorti acheter des clopes au Relais d’Argence. Le gars de la caisse m’a vu, il y a des caméras.",
+          "mood": -10,
+          "requires": {
+            "flags": [
+              "thomas_admits"
+            ]
+          }
+        }
+      ],
+      "presents": [
+        {
+          "piece": "A11",
+          "act": 1,
+          "contradiction": true,
+          "sets": [
+            "thomas_admits"
+          ],
+          "mood": 20,
+          "confession": "partielle",
+          "a": "… Bon. Oui, le casque rouge, c’est moi. J’étais au phare. Il m’avait donné rendez-vous. J’ai menti parce que je savais de quoi ça aurait l’air. Et oui, le graffiti, c’est moi aussi. Mais quand je suis parti, il était vivant !"
+        },
+        {
+          "piece": "A14",
+          "act": 1,
+          "contradiction": true,
+          "sets": [
+            "thomas_admits"
+          ],
+          "mood": 20,
+          "confession": "partielle",
+          "a": "Vous avez son téléphone… D’accord. Il m’a donné rendez-vous à 23 h 30, j’y suis allé. J’ai peint la porte en l’attendant. On s’est engueulés. C’est tout. Il était vivant quand je suis parti."
+        },
+        {
+          "piece": "A01",
+          "act": 1,
+          "a": "« Assassin du phare » ? Tout le collectif le pense. Ça ne prouve rien.",
+          "mood": 10
+        },
+        {
+          "piece": "A03",
+          "act": 1,
+          "requiresFlags": [
+            "thomas_admits"
+          ],
+          "a": "23 h 34 ? Non. À 23 h 34, il me criait dessus, debout sur ses deux jambes. Et il est rentré à pied jusqu’au parking. Cette montre ment.",
+          "mood": -5
+        },
+        {
+          "piece": "B11",
+          "act": 2,
+          "a": "Voilà. Le Relais, 1 h 04. Je vous l’avais dit. Comment j’aurais pu être au phare à cette heure-là ?",
+          "mood": -20,
+          "sets": [
+            "thomas_cleared"
+          ]
+        },
+        {
+          "piece": "A12",
+          "act": 1,
+          "a": "J’étais en colère. Ses géomètres avaient planté leurs piquets dans le jardin de mon grand-père le matin même. Vous auriez dit quoi, vous ?",
+          "mood": 10
+        }
+      ],
+      "tooEarly": "Thomas croise les bras. « Vous essayez de me piéger ? Je n’ai plus rien à vous dire tant que vous n’avez rien de concret. »",
+      "default": "« Je ne vois pas le rapport avec moi. »"
+    },
+    "ines": {
+      "mood": 35,
+      "intro": "Inès Morvan a apporté un classeur, qu’elle serre contre elle comme un bouclier.",
+      "nodes": [
+        {
+          "id": "i1",
+          "act": 2,
+          "q": "Quand êtes-vous partie de l’hôtel ?",
+          "a": "À 23 heures. Je suis rentrée chez moi et je n’ai pas bougé.",
+          "mood": 5
+        },
+        {
+          "id": "i2",
+          "act": 2,
+          "q": "Comment était M. Valcourt au dîner ?",
+          "a": "Silencieux. Il a mangé sa sole, comme tous les vendredis à 21 heures, puis il s’est enfermé dans son bureau avec les relevés.",
+          "mood": 0
+        },
+        {
+          "id": "i3",
+          "act": 2,
+          "q": "Qu’est-ce que Morvan Conseil ?",
+          "a": "Une structure à moi. Des missions… d’accompagnement. Je ne vois pas le problème.",
+          "mood": 15,
+          "requires": {
+            "seen": [
+              "B05"
+            ]
+          }
+        },
+        {
+          "id": "i4",
+          "act": 3,
+          "q": "Qu’avez-vous fait dans le bureau entre 1 h 02 et 1 h 38 ?",
+          "a": "J’ai supprimé les fichiers. Tous. Je voulais gagner du temps avant 8 heures, trouver un moyen de rembourser. Je suis une voleuse, capitaine. Pas une meurtrière. J’étais dans ce bureau quand il est mort.",
+          "mood": -10,
+          "requires": {
+            "flags": [
+              "ines_back"
+            ]
+          }
+        }
+      ],
+      "presents": [
+        {
+          "piece": "B06",
+          "act": 2,
+          "contradiction": true,
+          "sets": [
+            "ines_back"
+          ],
+          "mood": 25,
+          "confession": "partielle",
+          "a": "… Oui. Je suis revenue. À une heure moins une. Je n’arrivais pas à dormir après son mail. Je suis allée dans le bureau. Je n’ai pas quitté l’hôtel avant 1 h 40, je vous le jure."
+        },
+        {
+          "piece": "B04",
+          "act": 2,
+          "contradiction": true,
+          "a": "Ce mail… Oui, je l’ai reçu. Je vous ai menti. J’avais peur. Il allait me détruire.",
+          "mood": 15,
+          "sets": [
+            "ines_mail"
+          ]
+        },
+        {
+          "piece": "B05",
+          "act": 2,
+          "a": "Soixante-deux mille. Il l’a trouvé. Je comptais rembourser, je le jure. Ma mère est en maison de retraite, vous savez ce que ça coûte ?",
+          "mood": 10
+        },
+        {
+          "piece": "C09",
+          "act": 3,
+          "a": "Vous voyez. 1 h 05, 1 h 21, 1 h 36. J’étais là, à effacer ma vie. Je n’ai jamais approché de la jetée.",
+          "mood": -20,
+          "sets": [
+            "ines_cleared"
+          ]
+        },
+        {
+          "piece": "B03",
+          "act": 2,
+          "requiresFlags": [
+            "ines_back"
+          ],
+          "a": "Une voiture claire avec un seul phare ? Ma Clio a ses deux phares. Regardez la caméra de l’hôtel.",
+          "mood": 0
+        }
+      ],
+      "tooEarly": "Inès pâlit, mais se reprend. « Je ne sais pas de quoi vous parlez. »",
+      "default": "« Je ne vois pas ce que vous voulez dire. »"
+    },
+    "raphael": {
+      "mood": 45,
+      "intro": "Raphaël Valcourt n’a pas dormi. Il tapote frénétiquement l’écran de son téléphone retourné sur la table.",
+      "nodes": [
+        {
+          "id": "r1",
+          "act": 2,
+          "q": "Où étiez-vous cette nuit-là ?",
+          "a": "Chez moi. Poker en ligne. Seul.",
+          "mood": 5
+        },
+        {
+          "id": "r2",
+          "act": 2,
+          "q": "Que s’est-il passé avec votre père ?",
+          "a": "Je lui ai demandé de l’aide. Il m’a répondu comme on répond à un chien. Comme toujours.",
+          "mood": 10
+        },
+        {
+          "id": "r3",
+          "act": 2,
+          "q": "À qui devez-vous de l’argent ?",
+          "a": "À des gens de Lanvic. Ils m’ont donné jusqu’à lundi. Maintenant, avec l’héritage… Oui, je sais comment ça sonne.",
+          "mood": 10
+        },
+        {
+          "id": "r4",
+          "act": 3,
+          "q": "Pourquoi avoir menti sur le casino ?",
+          "a": "Parce que j’ai juré à tout le monde que j’avais arrêté. À ma mère, à mon père, à moi. J’ai replongé ce soir-là, avec l’argent du loyer. J’ai même gagné, à 1 h 31. Ironique, non ?",
+          "mood": -10,
+          "requires": {
+            "flags": [
+              "raphael_casino"
+            ]
+          }
+        }
+      ],
+      "presents": [
+        {
+          "piece": "C07",
+          "act": 3,
+          "contradiction": true,
+          "sets": [
+            "raphael_casino"
+          ],
+          "mood": 15,
+          "confession": "partielle",
+          "a": "… D’accord. J’étais au casino des Sables. De 22 h 40 à deux heures passées. Ils scannent ta carte d’identité à chaque jeton. Je n’ai pas bougé de là."
+        },
+        {
+          "piece": "A14",
+          "act": 1,
+          "a": "« Tu le regretteras. » Je voulais dire qu’il regretterait de m’avoir laissé tomber. Je ne pensais pas qu’il mourrait cette nuit.",
+          "mood": 10
+        }
+      ],
+      "tooEarly": "Raphaël rit nerveusement. « Vous bluffez. Je connais le bluff. »",
+      "default": "« Rien à voir avec moi. »"
+    },
+    "solene": {
+      "mood": 40,
+      "intro": "Solène Duret allume une cigarette qu’elle ne fume pas. « Posez vos questions. Je choisirai mes réponses. »",
+      "nodes": [
+        {
+          "id": "s1",
+          "act": 2,
+          "q": "L’avez-vous vu vendredi ?",
+          "a": "Non. J’étais chez moi, j’écrivais.",
+          "mood": 5
+        },
+        {
+          "id": "s2",
+          "act": 2,
+          "q": "Sur quoi enquêtiez-vous ?",
+          "a": "Sur la façon dont un permis impossible devient possible à Ombreval. Je ne vous en dirai pas plus sans documents.",
+          "mood": 10
+        },
+        {
+          "id": "s3",
+          "act": 2,
+          "q": "Que s’est-il passé dans son bureau ?",
+          "a": "Il m’a quittée. Entre deux portes. Et il a refusé de me donner le dossier avant lundi. Il est parti à 23 h 18 en disant qu’il avait « deux affaires à régler au phare ». Deux. Je m’en souviens parce que j’ai trouvé ça grotesque.",
+          "mood": -5,
+          "requires": {
+            "flags": [
+              "solene_admits"
+            ]
+          },
+          "sets": [
+            "two_meetings"
+          ]
+        },
+        {
+          "id": "s4",
+          "act": 3,
+          "q": "Que contenait le dossier ?",
+          "a": "La preuve qu’un élu avait été payé. Il ne m’a jamais dit lequel. Il disait : « mon vieil ami ». Il n’en avait qu’un.",
+          "mood": -10,
+          "requires": {
+            "seen": [
+              "C01"
+            ]
+          }
+        }
+      ],
+      "presents": [
+        {
+          "piece": "B06",
+          "act": 2,
+          "contradiction": true,
+          "sets": [
+            "solene_admits"
+          ],
+          "mood": 20,
+          "confession": "partielle",
+          "a": "Le manteau clair… Bien vu. Oui, j’étais au Grand Large de 22 heures à 23 h 38. Nous étions amants depuis un an. J’ai menti pour protéger mon article, et un peu moi-même."
+        },
+        {
+          "piece": "A14",
+          "act": 1,
+          "a": "« Tu es un lâche. » Je l’ai écrit dans le taxi. Je le pensais. Ça ne fait pas de moi une meurtrière.",
+          "mood": 10
+        },
+        {
+          "piece": "B10",
+          "act": 2,
+          "a": "Il m’a écrit ça ? « Pardonne-moi pour ce soir »… Il savait que ça pouvait mal tourner. Il savait.",
+          "mood": -10
+        },
+        {
+          "piece": "C08",
+          "act": 3,
+          "a": "Le taxi, le serveur du journal. J’écrivais mon papier pendant qu’on le tuait. Vous avez de quoi m’écarter, maintenant.",
+          "mood": -15,
+          "sets": [
+            "solene_cleared"
+          ]
+        }
+      ],
+      "tooEarly": "Solène sourit. « Vous pêchez à l’aveugle, capitaine. »",
+      "default": "« Joli document. Et alors ? »"
+    },
+    "gaspard": {
+      "mood": 35,
+      "intro": "Gaspard Lefloch garde sa casquette. Ses mains crevassées tournent un vieux briquet tempête.",
+      "nodes": [
+        {
+          "id": "g1",
+          "act": 1,
+          "q": "Comment avez-vous trouvé le corps ?",
+          "a": "En allant à la pêche à pied, à marée basse. Je suis descendu par l’échelle. Il était froid, raide des bras. Je suis remonté appeler.",
+          "mood": 0
+        },
+        {
+          "id": "g2",
+          "act": 1,
+          "q": "Et votre nuit ?",
+          "a": "Couché à 22 heures. Je dors comme une pierre.",
+          "mood": 5
+        },
+        {
+          "id": "g3",
+          "act": 1,
+          "q": "Que savez-vous du phare ?",
+          "a": "Je l’ai allumé pendant vingt ans. Éteint en 87, quand ils ont mis le feu automatique sur la Roche Percée. Le petit Valcourt avait neuf ans, il pleurait sur la jetée. Comme quoi.",
+          "mood": -5
+        },
+        {
+          "id": "g4",
+          "act": 1,
+          "q": "Les rochers de la Vieille, à marée haute ?",
+          "a": "Sous l’eau. Par grande marée, ils sont recouverts de dix heures et quart jusqu’à une heure dix, à peu près. Côté port, la jetée les protège de la houle. Un corps tombé là à minuit, la mer l’aurait emporté ou roulé. Lui, il était bien sec, couché sur le dos.",
+          "mood": -5
+        },
+        {
+          "id": "g5",
+          "act": 3,
+          "q": "Qu’avez-vous vu depuis la mer ?",
+          "a": "Une voiture borgne, sur la route de la jetée, vers une heure vingt, une heure vingt-cinq. Un seul phare. Je l’ai montrée aux gars des Affaires maritimes. Je ne savais pas que c’était important… Je ne savais pas qu’il était là-bas, mort.",
+          "mood": -10,
+          "requires": {
+            "flags": [
+              "gaspard_sea"
+            ]
+          }
+        }
+      ],
+      "presents": [
+        {
+          "piece": "C05",
+          "act": 3,
+          "contradiction": true,
+          "sets": [
+            "gaspard_sea"
+          ],
+          "mood": 15,
+          "confession": "partielle",
+          "a": "… Les civelles. Oui. J’étais en mer. Ils m’ont pris mon tamis et ma pêche. Si je vous l’avais dit, je perdais le bateau. Je n’ai pas dormi, c’est vrai. Mais j’étais à trois milles du phare."
+        },
+        {
+          "piece": "A06",
+          "act": 1,
+          "a": "« Comme un chien. » Oui, je l’ai dit à la journaliste. Je le redirais.",
+          "mood": 10
+        },
+        {
+          "piece": "A05",
+          "act": 1,
+          "a": "Coefficient 98. La mer a couvert la Vieille jusqu’à une heure dix environ. Moi, je connais ces rochers comme ma main.",
+          "mood": -5
+        }
+      ],
+      "tooEarly": "Gaspard hausse les épaules. « Je suis vieux, pas idiot. Vous n’avez rien. »",
+      "default": "« Connais pas. »"
+    },
+    "serre": {
+      "mood": 15,
+      "intro": "Le Dr Serre vous serre la main, chaleureux, fatigué. « Je ferai tout pour vous aider. C’était mon plus vieil ami. »",
+      "nodes": [
+        {
+          "id": "m1",
+          "act": 1,
+          "q": "Comment avez-vous estimé l’heure du décès ?",
+          "a": "Rigidité complète, corps froid, nuit de tempête… Vers 23 h 30, avec une marge, évidemment. La montre l’a confirmé, d’ailleurs.",
+          "mood": 0
+        },
+        {
+          "id": "m2",
+          "act": 1,
+          "q": "Que faisiez-vous vendredi soir ?",
+          "a": "Commission d’urbanisme jusqu’à 23 h 45, toute la mairie peut en témoigner. Puis au lit.",
+          "mood": 0
+        },
+        {
+          "id": "m3",
+          "act": 1,
+          "q": "Que pensez-vous du projet des Terrasses ?",
+          "a": "J’y suis favorable. Ombreval meurt, il faut des emplois. Adrien et moi étions d’accord sur ce point.",
+          "mood": 0
+        },
+        {
+          "id": "m4",
+          "act": 2,
+          "q": "Le légiste conteste votre estimation.",
+          "a": "Le Dr Belhadj travaille dans un laboratoire chauffé. Moi, j’étais sur des rochers trempés, au vent. Les estimations de terrain sont… indicatives.",
+          "mood": 15,
+          "requires": {
+            "seen": [
+              "B01"
+            ]
+          }
+        },
+        {
+          "id": "m5",
+          "act": 3,
+          "q": "Que signifie « Albatros » pour vous ?",
+          "a": "La SCI d’Adrien. Tout le monde le sait.",
+          "mood": 15,
+          "requires": {
+            "seen": [
+              "C01"
+            ]
+          }
+        },
+        {
+          "id": "m6",
+          "act": 3,
+          "q": "Pourquoi avez-vous racheté une clé en croix samedi à 9 h 12 ?",
+          "a": "La mienne… avait disparu. On me l’a volée, sans doute. C’est une coïncidence.",
+          "mood": 25,
+          "requires": {
+            "seen": [
+              "C11"
+            ]
+          }
+        },
+        {
+          "id": "m7",
+          "act": 3,
+          "q": "Que s’est-il passé au phare à 1 h 15 ?",
+          "a": "… Il m’a montré la note. « Tout à Solène. » Il riait. Il disait que je lui appartenais. Je voulais seulement qu’il se taise. Juste qu’il se taise. Il est tombé… Je n’ai pas… Je veux mon avocat.",
+          "mood": 60,
+          "requires": {
+            "flags": [
+              "serre_car",
+              "serre_call",
+              "serre_money"
+            ]
+          },
+          "sets": [
+            "serre_confess"
+          ]
+        }
+      ],
+      "presents": [
+        {
+          "piece": "C03",
+          "act": 3,
+          "contradiction": true,
+          "sets": [
+            "serre_call"
+          ],
+          "mood": 20,
+          "confession": "partielle",
+          "a": "Le cabinet ? À 0 h 21 ? … Il m’arrive de passer au cabinet la nuit, pour des dossiers. Adrien voulait… me parler du vote. Oui, je l’ai appelé. C’est tout."
+        },
+        {
+          "piece": "C10",
+          "act": 3,
+          "contradiction": true,
+          "sets": [
+            "serre_car"
+          ],
+          "mood": 20,
+          "a": "Mon phare avant est cassé, oui, et alors ? Je ne suis pas le seul homme d’Ombreval à rouler avec un seul phare.",
+          "requiresFlags": []
+        },
+        {
+          "piece": "C12",
+          "act": 3,
+          "contradiction": true,
+          "sets": [
+            "serre_car"
+          ],
+          "mood": 20,
+          "a": "C’est ma voiture, à 7 h 36, quand vous m’avez appelé. Évidemment. Et ? … Celle de 1 h 04 ? Une voiture claire, dans le brouillard. Cela ne prouve rien."
+        },
+        {
+          "piece": "C01",
+          "act": 3,
+          "contradiction": true,
+          "sets": [
+            "serre_money"
+          ],
+          "mood": 25,
+          "confession": "partielle",
+          "a": "Ce sont des honoraires. Du conseil. Adrien me demandait des avis… médicaux, sur le spa. … Ne me regardez pas comme ça."
+        },
+        {
+          "piece": "C02",
+          "act": 3,
+          "contradiction": true,
+          "sets": [
+            "serre_money"
+          ],
+          "mood": 25,
+          "a": "Il bluffait. Adrien bluffait toujours. Il n’aurait jamais rien donné à cette journaliste."
+        },
+        {
+          "piece": "A02",
+          "act": 3,
+          "requiresFlags": [
+            "serre_call"
+          ],
+          "contradiction": true,
+          "mood": 20,
+          "a": "Rigidité complète… J’ai pu me tromper. Il faisait nuit, il faisait froid. Je ne suis pas légiste."
+        },
+        {
+          "piece": "A03",
+          "act": 2,
+          "requiresFlags": [],
+          "a": "La date ? Il a pu mal la régler. Adrien n’était pas si maniaque.",
+          "mood": 10
+        },
+        {
+          "piece": "B02",
+          "act": 2,
+          "a": "Une alerte annulée ? Peut-être a-t-il eu le temps de le faire lui-même avant de perdre connaissance. Cela arrive.",
+          "mood": 10
+        }
+      ],
+      "tooEarly": "Le Dr Serre sourit avec indulgence. « Capitaine, vous vous égarez. Je vous croyais plus rigoureux. »",
+      "default": "« Je ne vois pas le rapport, capitaine. »"
+    }
+  },
+  "accusation": {
+    "intro": "Le procureur vous reçoit à 18 h, une heure avant le conseil municipal. Une seule accusation sera retenue. Chaque réponse compte.",
+    "questions": [
+      {
+        "id": "qui",
+        "text": "Qui a tué Adrien Valcourt ?",
+        "points": 40,
+        "choices": [
+          [
+            "claire",
+            "Claire Valcourt"
+          ],
+          [
+            "thomas",
+            "Thomas Le Guen"
+          ],
+          [
+            "ines",
+            "Inès Morvan"
+          ],
+          [
+            "raphael",
+            "Raphaël Valcourt"
+          ],
+          [
+            "solene",
+            "Solène Duret"
+          ],
+          [
+            "gaspard",
+            "Gaspard Lefloch"
+          ],
+          [
+            "serre",
+            "Dr Mathieu Serre"
+          ]
+        ],
+        "answer": "serre"
+      },
+      {
+        "id": "arme",
+        "text": "Comment ?",
+        "points": 15,
+        "choices": [
+          [
+            "rocher",
+            "Une simple chute sur les rochers"
+          ],
+          [
+            "gaffe",
+            "Un coup de gaffe de bateau"
+          ],
+          [
+            "torche",
+            "Un coup de lampe-torche"
+          ],
+          [
+            "cle",
+            "Un coup de clé en croix (démonte-roue), puis une chute"
+          ],
+          [
+            "bombe",
+            "Un coup porté avec la bombe de peinture"
+          ]
+        ],
+        "answer": "cle"
+      },
+      {
+        "id": "mobile",
+        "text": "Pourquoi ?",
+        "points": 15,
+        "choices": [
+          [
+            "albatros",
+            "Pour empêcher la révélation du pot-de-vin de 80 000 € (affaire Albatros)"
+          ],
+          [
+            "detournement",
+            "Pour couvrir un détournement de fonds"
+          ],
+          [
+            "assurance",
+            "Pour toucher l’assurance avant le divorce"
+          ],
+          [
+            "dettes",
+            "Pour hériter et payer des dettes de jeu"
+          ],
+          [
+            "phare",
+            "Pour sauver le phare"
+          ],
+          [
+            "expulsion",
+            "Pour éviter une expulsion"
+          ],
+          [
+            "rupture",
+            "Par vengeance après une rupture"
+          ]
+        ],
+        "answer": "albatros"
+      },
+      {
+        "id": "quand",
+        "text": "Quand ?",
+        "points": 15,
+        "choices": [
+          [
+            "t2334",
+            "Vers 23 h 34"
+          ],
+          [
+            "t0021",
+            "Vers 0 h 20"
+          ],
+          [
+            "t0115",
+            "Vers 1 h 15"
+          ],
+          [
+            "t0200",
+            "Vers 2 h"
+          ],
+          [
+            "t0600",
+            "Vers 6 h"
+          ]
+        ],
+        "answer": "t0115"
+      },
+      {
+        "id": "mise",
+        "text": "Comment le coupable a-t-il brouillé les pistes ?",
+        "points": 15,
+        "choices": [
+          [
+            "montre",
+            "En reculant les aiguilles de la montre à 23 h 34 et en signant un faux certificat de décès"
+          ],
+          [
+            "graffiti",
+            "En peignant le graffiti pour accuser le militant"
+          ],
+          [
+            "sms",
+            "En envoyant de faux SMS depuis le téléphone de la victime"
+          ],
+          [
+            "transport",
+            "En transportant le corps en voiture depuis l’hôtel"
+          ]
+        ],
+        "answer": "montre"
+      }
+    ]
+  },
+  "solution": {
+    "summary": "Le Dr Mathieu Serre, adjoint à l’urbanisme, a tué Adrien Valcourt le samedi 15 novembre vers 1 h 15, au phare d’Ombreval. Il l’a frappé à la tête avec la clé en croix de sa Peugeot 3008, puis l’a fait basculer sur les rochers de la Vieille. Valcourt le faisait chanter : 80 000 € de pot-de-vin versés en mars par la SCI Albatros, qu’il menaçait de révéler à la journaliste Solène Duret si le permis n’était pas voté le lundi 17. Serre a reculé les aiguilles de la montre à 23 h 34 pour faire accuser Thomas Le Guen, dont il connaissait l’heure de rendez-vous. Puis, requis comme médecin de garde au petit matin, il a signé un certificat de décès qui fixait la mort vers 23 h 30.",
+    "how": "Coup unique à l’arrière gauche du crâne avec une clé en croix (empreinte cruciforme à embouts hexagonaux de 19 mm, graisse automobile et oxyde de fer, B01), puis chute de 2,60 m sur les rochers. La clé a été jetée à la mer ; une clé neuve a été achetée le matin même à 9 h 12 (C11).",
+    "why": "Corruption : virement de 80 000 € de la SCI Albatros le 14/03/2025 (C01). Chantage : « Vote lundi 17, sinon tout à Solène » (C01, C02). La SCI était au bord de la faillite (B04).",
+    "when": "Chute détectée par le téléphone à 1 h 15 min 40 s (B02), dans la fenêtre de l’autopsie (0 h 45 – 1 h 45, B01), après la découverte des rochers à 1 h 10 (A05) et pendant la présence de la voiture borgne sur la jetée (1 h 04 – 1 h 25, B03).",
+    "staging": "Les aiguilles de la montre ont été reculées à 23 h 34, mais le guichet de date affiche le 15 (A03). L’alerte de chute a été annulée, le téléphone déverrouillé avec le doigt du mort, le rendez-vous « Albatros » et l’appel du cabinet effacés (B02). Le certificat de décès a été falsifié : décès « vers 23 h 30 » et rigidité « complète » (A02, contredit par A01 et B01).",
+    "twist": "Le premier retournement (acte II) montre que la victime était vivante bien après 23 h 34 : la théorie de la brigade s’effondre et Thomas est disculpé. Le second (acte III) change la lecture de tout le dossier : l’heure de la mort qui fondait la première théorie a été fournie par l’assassin lui-même, le médecin requis. Son alibi solide (la commission jusqu’à 23 h 45) ne couvrait que l’heure qu’il avait lui-même fabriquée.",
+    "chain": [
+      "La chute a eu lieu à 1 h 15 (B02), après 1 h 10 (A05 : rochers découverts ; A01 et B01 : corps jamais submergé).",
+      "Dans cette fenêtre, le seul accès au phare est le quai filmé (A04, A05).",
+      "Un seul véhicule emprunte le quai : une voiture claire au feu avant gauche éteint, à 1 h 04 et 1 h 25 (B03), vue aussi depuis la mer vers 1 h 23 (C05).",
+      "Seule la Peugeot 3008 GH-418-KT du Dr Serre correspond à cette signature (C10), filmée identique à 7 h 36 (C12).",
+      "Le Dr Serre est « Albatros », qui avait rendez-vous à 1 h au phare (C03, A10), et son cabinet a appelé la victime à 0 h 21 (C03, A10).",
+      "Il avait un mobile (C01, C02), il disposait de l’arme (C11, B01) et il a menti sur l’heure du décès (A02 contre A01 et B01)."
+    ],
+    "eliminations": [
+      {
+        "suspect": "thomas",
+        "pieces": [
+          "B11",
+          "B03",
+          "B02"
+        ],
+        "reason": "À 1 h 04, il paie au Relais d’Argence à Lanvic, à 18 km et 28 min de scooter : il ne peut pas être au phare à 1 h 15. Son scooter ne repasse pas devant la caméra après 23 h 53."
+      },
+      {
+        "suspect": "ines",
+        "pieces": [
+          "C09",
+          "B06",
+          "C10"
+        ],
+        "reason": "Filmée dans le couloir administratif du Grand Large à 1 h 05, 1 h 21 et 1 h 36 ; badge de 1 h 02 à 1 h 38. Sa Clio a ses deux phares et ne passe pas devant CAM-02."
+      },
+      {
+        "suspect": "claire",
+        "pieces": [
+          "C06",
+          "B03"
+        ],
+        "reason": "Alarme de la villa en mode nuit de 1 h 03 à 7 h 35, sans aucune ouverture. Sa voiture sombre n’apparaît pas sur CAM-02."
+      },
+      {
+        "suspect": "raphael",
+        "pieces": [
+          "C07"
+        ],
+        "reason": "Contrôlé au guichet du casino de Lanvic à 1 h 12 et à 1 h 31, sans sortie entre 22 h 41 et 2 h 16. Il n’a pas de voiture."
+      },
+      {
+        "suspect": "solene",
+        "pieces": [
+          "C08"
+        ],
+        "reason": "Déposée à Lanvic à 0 h 04, sans véhicule (Twingo au garage), sans autre taxi vers Ombreval, active sur le serveur du journal depuis chez elle de 0 h 19 à 1 h 58 (enregistrements à 1 h 09, 1 h 14 et 1 h 21)."
+      },
+      {
+        "suspect": "gaspard",
+        "pieces": [
+          "C05",
+          "A05"
+        ],
+        "reason": "Contrôlé en mer à 3 milles du phare de 1 h 05 à 1 h 25, puis escorté jusqu’à Kerlouan (2 h 10). Aucun débarquement possible au pied du phare par force 6. Son fourgon est resté sur la cale de Kerlouan."
+      }
+    ],
+    "redHerrings": [
+      {
+        "what": "Thomas Le Guen : message vocal, graffiti, rendez-vous à 23 h 30, mensonge.",
+        "resolution": "Le rendez-vous de 23 h 30 est réel, mais la victime est vivante jusqu’à 1 h 15 (B02, B12). Thomas est à Lanvic à 1 h 04 (B11)."
+      },
+      {
+        "what": "Inès Morvan : détournement de 62 000 €, e-mail de menace, retour secret à l’hôtel à 0 h 59, voiture blanche.",
+        "resolution": "Elle détruisait des fichiers à l’hôtel pendant le meurtre (C09). Sa voiture a deux phares (B06)."
+      },
+      {
+        "what": "Claire Valcourt : assurance de 600 000 €, divorce, mensonge sur l’heure de retour.",
+        "resolution": "Elle cachait le détective privé (C06)."
+      },
+      {
+        "what": "Raphaël Valcourt : « Tu le regretteras », dettes, mensonge.",
+        "resolution": "Il cachait sa rechute au casino (C07)."
+      },
+      {
+        "what": "Solène Duret : rupture, SMS « Tu es un lâche », mensonge.",
+        "resolution": "Elle cachait sa liaison et sa source ; elle était à Lanvic (C08)."
+      },
+      {
+        "what": "Gaspard Lefloch : expulsion, découverte du corps, mensonge.",
+        "resolution": "Il braconnait la civelle, en mer (C05)."
+      }
+    ],
+    "epilogue": [
+      "Lundi 17 novembre, 18 h 40. Le conseil municipal d’Ombreval ne votera pas ce soir. Dans la salle des mariages, les chaises sont vides ; dans le bureau du procureur, le Dr Mathieu Serre a gardé son manteau.",
+      "Tout avait commencé en mars, par un virement de 80 000 €. « Des honoraires de conseil », disait l’ordre signé par la SCI Albatros. Adrien Valcourt achetait ce qu’il ne pouvait pas obtenir : un permis, une majorité, un avenir pour sa SCI au bord du gouffre. Mathieu Serre, son ami d’enfance, l’adjoint intègre, le médecin que tout Ombreval appelait la nuit, avait accepté. Et il l’avait regretté presque aussitôt.",
+      "En novembre, la banque serrait la corde. Valcourt a serré la sienne autour du cou de son ami. Le 12, il dictait dans son dictaphone : « Il croit que je bluffe. Il a tort. » Le 14 au soir, pendant la suspension de séance qu’il avait lui-même demandée, Serre recevait l’ultimatum : « 1 h au phare. Viens seul. Dernière chance avant lundi. » Il répondait : « J’y serai. »",
+      "Il a fait voter l’avis favorable à 23 h 25, signé le registre et quitté la mairie à 23 h 45. À 0 h 21, depuis le cabinet, il appelle Valcourt. Quarante-sept secondes. Valcourt lui raconte en riant que « le petit Le Guen » est venu brailler à 23 h 30. Serre raccroche. Il connaît désormais l’heure dont il aura besoin.",
+      "À 0 h 58, il sort sa 3008, ce phare gauche qu’il devait faire réparer le 18. La caméra du quai l’enregistre à 1 h 04, borgne dans la buée. Dans le coffre, la clé en croix. Il se dira plus tard qu’il voulait seulement discuter. Il l’a pourtant prise avec lui en marchant sur la jetée.",
+      "Au pied du phare, Valcourt lui récite la note chiffrée qui dort dans son coffre, un code d’enfant qu’ils pratiquaient tous les deux à dix ans, sur cette même jetée. Il rit. Il dit : « Tu m’appartiens. » À 1 h 15, la clé s’abat. Valcourt bascule par-dessus le parapet, sur les rochers que la mer vient de découvrir.",
+      "Le téléphone, tombé de la main de Valcourt sur la jetée, vibre aussitôt : « Vous semblez avoir fait une chute grave. » Serre le ramasse et appuie sur « Je vais bien ». Il descend l’échelle, pose l’index du mort sur le capteur, efface « Albatros », efface l’appel du cabinet. Il tire la couronne de la Nautilia, ramène les aiguilles sur 23 h 34, l’heure de Le Guen, et brise le verre contre la roche. Il oublie le petit guichet à 3 h, où la date a déjà basculé sur le 15. Il lance le téléphone vers la mer ; celui-ci tombe dans une flaque. La clé en croix, elle, coule au large.",
+      "Vers 1 h 23, de l’autre côté de la baie, un vieux braconnier pris la main dans le tamis montre aux agents une lumière borgne qui quitte la jetée. Personne n’y prête attention.",
+      "À 7 h 10, la brigade appelle le médecin de garde : c’est lui. Il descend sur les rochers, constate « rigidité complète », écrit « vers 23 h 30 », et l’enquête part dans la direction qu’il a choisie. À 9 h 12, il achète une clé neuve chez Brico-Lande, à 14,90 €, et oublie le ticket dans sa portière.",
+      "Mardi, les plongeurs de la gendarmerie remonteront une clé en croix par six mètres de fond, au pied du phare. Thomas Le Guen a été libéré. Inès Morvan répondra de son détournement, Gaspard Lefloch de ses civelles. Le permis des Terrasses du Phare a été retiré.",
+      "Le phare d’Ombreval, lui, est toujours éteint. Mais cette nuit-là, il a vu tout ce qu’il fallait."
+    ]
+  }
+}

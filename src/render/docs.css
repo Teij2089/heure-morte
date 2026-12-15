@@ -1,0 +1,155 @@
+/* Styles des pièces : communs à l'application (écran) et au dossier imprimé (A4). Lisibles en noir et blanc. */
+.piece { color: #141414; font-family: 'Inter', system-ui, sans-serif; }
+.piece .pc-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; font-family: 'Oswald', sans-serif; letter-spacing: .02em; margin-bottom: .6rem; }
+.piece .pc-id { background: #141414; color: #fff; padding: .1rem .45rem; font-weight: 600; }
+.piece .pc-title { font-size: 1.15rem; flex: 1 1 60%; }
+.piece .pc-prof { font-family: 'Inter'; font-size: .78rem; border: 1px solid #141414; padding: .05rem .4rem; border-radius: 3px; }
+.sheet { background: #fdfcf8; border: 1px solid #c9c4b8; padding: 1.2rem 1.3rem; box-shadow: 0 1px 0 #0001, 0 6px 18px #0003; position: relative; overflow-wrap: anywhere; }
+.sheet p { margin: .45rem 0; line-height: 1.5; }
+.small { font-size: .82rem; }
+.hand { font-family: 'Caveat', cursive; font-size: 1.35em; line-height: 1.25; color: #1d2a55; }
+.right { text-align: right; }
+strong { font-weight: 700; }
+
+/* Dactylographié */
+.typed { font-family: 'Special Elite', 'Courier Prime', monospace; font-size: .95rem; }
+.typed .lh { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 2px solid #222; padding-bottom: .4rem; margin-bottom: .8rem; flex-wrap: wrap; }
+.typed .lh-org { font-weight: 700; letter-spacing: .06em; }
+.typed .lh-ref { font-size: .8rem; }
+.doc-title { text-align: center; letter-spacing: .14em; font-size: 1.05rem; margin: .4rem 0 .9rem; text-decoration: underline; font-weight: 400; }
+.kv { border-collapse: collapse; width: 100%; margin: .4rem 0 .8rem; }
+.kv th { text-align: left; vertical-align: top; padding: .2rem .6rem .2rem 0; white-space: nowrap; font-weight: 400; text-decoration: underline; }
+.kv td { padding: .2rem 0; }
+.qa .q { margin-top: .8rem; }
+.qa .a { padding-left: 1.2rem; }
+.note { border: 1px dashed #333; padding: .4rem .6rem; }
+.sign { margin-top: 1.2rem; display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+.sig { font-size: 1.6rem; }
+.report section h4 { margin: 1rem 0 .3rem; font-size: .95rem; letter-spacing: .05em; text-transform: uppercase; }
+
+/* Tableaux */
+.grid { border-collapse: collapse; width: 100%; font-size: .86rem; margin: .5rem 0; }
+.grid th, .grid td { border: 1px solid #555; padding: .3rem .4rem; text-align: left; vertical-align: top; }
+.grid thead th { background: #e4e1d8; font-weight: 700; }
+.grid.mono, .grid.reg { font-family: 'Courier Prime', monospace; }
+.grid .num, .inv .num { text-align: right; white-space: nowrap; }
+.notes { padding-left: 1.1rem; font-size: .86rem; }
+.notes li { margin: .25rem 0; }
+
+/* Formulaires */
+.form { font-family: 'Inter'; }
+.form-head { border: 2px solid #222; padding: .5rem; display: flex; flex-direction: column; gap: .2rem; margin-bottom: .6rem; }
+.form-org { font-weight: 700; letter-spacing: .05em; }
+.form-ref { font-size: .8rem; }
+.form-grid { width: 100%; border-collapse: collapse; }
+.form-grid th { width: 34%; text-align: left; font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; border: 1px solid #555; padding: .35rem; background: #efece4; vertical-align: top; }
+.form-grid td { border: 1px solid #555; padding: .3rem .5rem; }
+.stamp { display: inline-block; border: 3px double #333; padding: .2rem .5rem; transform: rotate(-4deg); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; opacity: .85; }
+.ordo { margin-top: 1.1rem; border: 1px solid #999; padding: .8rem 1rem; background: #fff; }
+.ordo-head { font-family: 'Libre Baskerville', serif; font-weight: 700; }
+.ordo-line { font-size: .82rem; }
+.ordo-date { margin: .5rem 0 .2rem; }
+.rx { padding-left: 1rem; }
+.att-label { font-size: .72rem; text-transform: uppercase; margin-top: .5rem; border-top: 1px solid #aaa; padding-top: .3rem; }
+
+/* Photos */
+.photoboard { background: #f2f2ee; }
+.pb-ref { font-family: 'Courier Prime', monospace; font-size: .8rem; margin-bottom: .6rem; }
+.plates { display: grid; gap: .8rem; grid-template-columns: 1fr; }
+.plate { margin: 0; background: #fff; padding: .5rem; border: 1px solid #bbb; }
+.plate figcaption, .frame figcaption, .press-photo figcaption { font-size: .8rem; margin-top: .3rem; }
+.ill svg { width: 100%; height: auto; display: block; }
+.map .ill, .ill.map { border: 1px solid #999; }
+
+/* Presse */
+.press { font-family: 'Libre Baskerville', Georgia, serif; background: #f7f5ee; }
+.press.old { background: #efe6cf; filter: sepia(.2); }
+.mast { font-family: 'Libre Baskerville'; font-weight: 700; font-size: 2rem; text-align: center; border-bottom: 3px double #222; letter-spacing: .02em; }
+.mast-sub { display: flex; justify-content: space-between; font-size: .75rem; border-bottom: 1px solid #222; padding: .2rem 0; margin-bottom: .6rem; }
+.kicker { font-family: 'Oswald'; letter-spacing: .1em; font-size: .8rem; }
+.headline { font-size: 1.55rem; line-height: 1.15; margin: .2rem 0 .4rem; }
+.standfirst { font-style: italic; font-size: 1rem; }
+.byline { font-size: .8rem; font-weight: 700; margin: .4rem 0; }
+.cols { column-gap: 1.4rem; text-align: justify; hyphens: auto; font-size: .9rem; }
+.press-photo { margin: .5rem 0; }
+.sidebar { border: 1px solid #333; padding: .5rem .8rem; margin-top: .6rem; font-size: .85rem; }
+.sidebar h4 { margin: 0 0 .2rem; font-family: 'Oswald'; letter-spacing: .08em; }
+
+/* Audio */
+.audio { font-family: 'Courier Prime', monospace; }
+.audio-head { font-weight: 700; letter-spacing: .08em; border-bottom: 2px solid #222; padding-bottom: .3rem; }
+.audio-ref { font-size: .8rem; margin: .3rem 0 .6rem; }
+.transcript p { margin: .5rem 0; }
+.sp { text-transform: uppercase; }
+
+/* Tickets */
+.ticket { background: #fff; width: min(100%, 300px); margin: 0 auto; padding: 1rem .9rem 1.4rem; font-family: 'Courier Prime', monospace; font-size: .86rem; box-shadow: 0 6px 18px #0003; border: 1px solid #ddd;
+  -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, radial-gradient(circle 6px at 8px 100%, #0000 98%, #000) bottom/16px 10px repeat-x;
+  mask: linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, radial-gradient(circle 6px at 8px 100%, #0000 98%, #000) bottom/16px 10px repeat-x; }
+.t-shop { text-align: center; font-weight: 700; font-size: 1.1rem; letter-spacing: .08em; }
+.t-c { text-align: center; }
+.t-sep { border-top: 1px dashed #444; margin: .4rem 0; }
+.t-line { display: flex; justify-content: space-between; gap: .6rem; }
+.t-total { font-weight: 700; font-size: 1rem; }
+.t-barcode { height: 34px; margin-top: .6rem; background: repeating-linear-gradient(90deg, #111 0 2px, #fff 2px 4px, #111 4px 5px, #fff 5px 8px, #111 8px 11px, #fff 11px 12px); }
+.clip-note { font-size: .82rem; font-style: italic; margin-top: .7rem; border-left: 3px solid #444; padding-left: .5rem; }
+
+/* Lettre manuscrite */
+.letter { background: #fbf8ef; }
+.lt-ref { font-family: 'Courier Prime'; font-size: .78rem; margin-bottom: .5rem; }
+.lined { background-image: repeating-linear-gradient(transparent 0 1.85em, #9db0c6 1.85em calc(1.85em + 1px)); line-height: 1.85em; padding: .2em .4rem; }
+.lined p { margin: 0; }
+.burnt-paper { background: radial-gradient(ellipse at 100% 100%, #1b120a 0 9%, #5a3a1c 14%, #c79a62 20%, #fbf8ef 30%) , radial-gradient(ellipse at 0% 100%, #2a1b0e 0 6%, #c79a62 13%, transparent 20%) , #fbf8ef; background-blend-mode: normal; }
+.redact { display: inline-block; width: var(--w); height: 1.05em; background: #000; vertical-align: -.15em; margin: 0 .1em; }
+.burnt { display: inline-block; width: var(--w); height: 1.15em; vertical-align: -.2em; background: radial-gradient(ellipse at center, #120b05 0 45%, #4a2d14 70%, #9b7040 100%); border-radius: 40% 55% 45% 60%; margin: 0 .05em; }
+
+/* Banque */
+.bank { font-family: 'Inter'; }
+.bk-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #222; padding-bottom: .3rem; flex-wrap: wrap; gap: .4rem; }
+.bk-name { font-weight: 700; font-size: 1.1rem; letter-spacing: .04em; }
+.bk-title { font-size: .85rem; }
+.bk-holder { font-size: .82rem; margin: .5rem 0; }
+.grid.bk td:nth-child(3), .grid.bk td:nth-child(4) { text-align: right; white-space: nowrap; font-family: 'Courier Prime'; }
+.margin-note { transform: rotate(-3deg); margin: .6rem 0 0 1rem; font-size: 1.5rem; color: #8b1a1a; }
+
+/* Facture */
+.inv-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 2px solid #222; padding-bottom: .4rem; }
+.inv-co { font-family: 'Oswald'; font-size: 1.3rem; letter-spacing: .05em; }
+.inv-title { font-weight: 700; }
+.inv-client { margin: .6rem 0; font-size: .9rem; }
+.inv tfoot td { font-weight: 700; border-top: 2px solid #222; }
+
+/* Vidéosurveillance */
+.cctvlog { background: #f4f4f4; }
+.cc-head { font-family: 'Courier Prime'; font-weight: 700; }
+.cc-period { font-family: 'Courier Prime'; font-size: .82rem; margin-bottom: .4rem; }
+.frames { display: grid; gap: .6rem; grid-template-columns: 1fr; margin-top: .6rem; }
+.frame { margin: 0; }
+
+/* Dossier Albatros */
+.folder { background: #c8b48a; height: 46px; border-radius: 4px 4px 0 0; position: relative; margin-bottom: .6rem; border: 1px solid #8a7650; }
+.folder-tab { position: absolute; left: 12px; top: 8px; font-family: 'Special Elite'; font-size: 1.3rem; letter-spacing: .25em; }
+.cipher-note { background: #fffdf3; border: 1px solid #ccc; padding: .5rem .8rem; transform: rotate(-.6deg); }
+.cipher-note .hand { font-size: 1.6rem; letter-spacing: .08em; }
+.transfer { margin-top: .9rem; border: 1px solid #444; padding: .6rem; background: #fff; font-size: .88rem; }
+.tr-head { font-weight: 700; border-bottom: 1px solid #444; margin-bottom: .3rem; padding-bottom: .2rem; }
+
+/* Accès numérique */
+.access-card { text-align: center; border: 2px dashed #444; padding: 1rem; background: #fff; }
+.access-card h3 { font-family: 'Oswald'; letter-spacing: .08em; margin: .2rem 0; }
+.ac-ico { font-size: 2.4rem; }
+.postit { background: #fff27a; width: min(100%, 260px); padding: .8rem 1rem; transform: rotate(-2deg); box-shadow: 0 6px 12px #0003; margin: 0 auto 1rem; color: #222; }
+.mailcard { background: #ecebe6; }
+.sealed-transcript h4 { margin: .8rem 0 .2rem; }
+.sealed-transcript ul { padding-left: 1.1rem; margin: .2rem 0; }
+.mail-print { border-top: 1px solid #999; padding: .4rem 0; }
+.btn { display: inline-block; }
+
+@media (min-width: 640px) {
+  .plates { grid-template-columns: 1fr 1fr; }
+  .plates .plate:first-child { grid-column: 1 / -1; }
+  .frames { grid-template-columns: 1fr 1fr; }
+  .cols { columns: 2; }
+}
+/* Journaux vidéo : heure et sens jamais coupés */
+.cctvlog .grid td:first-child, .cctvlog .grid th:first-child, .cctvlog .grid td:last-child, .cctvlog .grid th:last-child { white-space: nowrap; width: 1%; }
