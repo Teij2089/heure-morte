@@ -16,10 +16,10 @@
 //  assurée par les « règles » Firestore (voir le guide).
 
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyCrqLB6FhRK38giwd6cuojrqZ_-dNsmnOM",
+  authDomain: "liste-courses-867a9.firebaseapp.com",
+  projectId: "liste-courses-867a9",
+  storageBucket: "liste-courses-867a9.firebasestorage.app",
+  messagingSenderId: "144664971219",
+  appId: "1:144664971219:web:af2af77ae39be39bd59126"
 };
