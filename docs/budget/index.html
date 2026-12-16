@@ -2,7 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Budget">
 <title>Mon Budget Mensuel</title>
 <style>
 /* =========================================================
@@ -96,6 +101,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .selecteur-mois select { padding: 7px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
 @media (max-width: 640px) {
   .selecteur-mois { order: 3; width: 100%; }
+  .pastille-sync { padding: 6px 10px; }
   .selecteur-mois select { flex: 1; min-width: 0; }
 }
 .onglets {
@@ -346,6 +352,57 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 .segment input:checked + span { color: var(--text); }
 .segment label:has(input:checked) { background: var(--surface); box-shadow: var(--ombre); color: var(--text); }
 
+/* =========================================================
+   COMPTES (Anthony / Léa / Commun) ET SYNCHRONISATION
+   ========================================================= */
+.entete { padding-top: env(safe-area-inset-top); }
+.barre-comptes { max-width: 1200px; margin: 0 auto; padding: 0 16px 8px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.compte-btn {
+  flex: 1 1 0; min-width: 104px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+  cursor: pointer; font-weight: 600; color: var(--text-2); white-space: nowrap; font-size: .9rem;
+}
+.compte-btn:hover { color: var(--text); }
+.compte-btn.actif { background: var(--primary); border-color: var(--primary); color: #fff; }
+:root[data-theme="dark"] .compte-btn.actif { color: #11132a; }
+.compte-btn small { font-weight: 500; opacity: .85; }
+.pastille-sync {
+  border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 12px;
+  font-weight: 600; font-size: .82rem; cursor: pointer; white-space: nowrap; color: var(--text-2);
+}
+.pastille-sync.ok { color: var(--vert); }
+.pastille-sync.attente { color: var(--orange); }
+.pastille-sync.erreur { color: var(--rouge); border-color: var(--rouge); }
+/* Compte en lecture seule : on masque tout ce qui permet d'écrire */
+body.lecture-seule [data-action^="ajouter-"],
+body.lecture-seule [data-action^="modifier-"],
+body.lecture-seule [data-action^="supprimer-"],
+body.lecture-seule [data-action="charger-exemple"],
+body.lecture-seule [data-action="reinitialiser"],
+body.lecture-seule [data-action="import-json"] { display: none !important; }
+/* Écran d'accueil : choix de l'identité puis du code familial */
+.ecran-accueil {
+  position: fixed; inset: 0; z-index: 55; background: var(--bg); display: flex; align-items: center; justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 20px 20px; overflow-y: auto;
+}
+.ecran-boite { width: 100%; max-width: 440px; text-align: center; }
+.ecran-boite .grand { font-size: 52px; }
+.ecran-boite h1 { font-size: 1.5rem; margin: 8px 0; }
+.ecran-boite p { color: var(--text-2); }
+.choix-identite { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+.choix-identite button {
+  padding: 22px 10px; border-radius: 16px; border: 2px solid var(--border); background: var(--surface); cursor: pointer;
+  font-size: 1.15rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text);
+}
+.choix-identite button span { font-size: 42px; }
+.choix-identite button:hover { border-color: var(--primary); }
+.ecran-boite input {
+  width: 100%; padding: 14px; font-size: 1.15rem; text-align: center; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); margin: 12px 0 6px; letter-spacing: .03em;
+}
+.ecran-boite .btn { width: 100%; padding: 12px; margin-top: 10px; }
+.ecran-boite .alerte { text-align: left; margin-top: 12px; }
+
 /* Notification (toast) */
 .toast {
   position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 90;
@@ -367,8 +424,10 @@ tfoot td { font-weight: 700; border-bottom: 0; }
       <button class="btn-icone bordure" data-action="mois-suivant" title="Mois suivant" aria-label="Mois suivant">›</button>
       <button class="btn btn-petit" data-action="mois-actuel" title="Revenir au mois en cours">Aujourd'hui</button>
     </div>
+    <button class="pastille-sync" id="pastille-sync" data-action="ouvrir-sync" title="Synchronisation familiale">📱 Local</button>
     <button class="btn-icone bordure" data-action="basculer-theme" id="btn-theme" title="Mode sombre / clair" aria-label="Changer de thème">🌙</button>
   </div>
+  <div class="barre-comptes" id="barre-comptes" aria-label="Choix du compte"></div>
   <nav class="onglets" role="tablist">
     <button class="onglet actif" data-action="onglet" data-onglet="mois">📅 Mois</button>
     <button class="onglet" data-action="onglet" data-onglet="epargne">🐷 Épargne</button>
@@ -379,6 +438,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 </header>
 
 <main id="contenu"></main>
+
+<!-- Écran d'accueil : « Qui utilise ce téléphone ? » puis code familial -->
+<div id="ecran-accueil" class="ecran-accueil cache"><div class="ecran-boite" id="ecran-boite"></div></div>
 
 <!-- Fenêtre modale principale (formulaires) -->
 <div id="modal-fond" class="modal-fond cache">
@@ -415,7 +477,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 /* =========================================================
    1. UTILITAIRES (formats, dates, identifiants)
    ========================================================= */
-const CLE_STOCKAGE = 'budget-mensuel-v1';
+const CLE_STOCKAGE = 'budget-mensuel-v2';      // budgets des trois comptes
+const CLE_ANCIEN = 'budget-mensuel-v1';         // ancienne version (un seul budget)
+const CLE_APPAREIL = 'budget-appareil';         // identité de l'appareil, thème, compte affiché
 const formatEuro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 const formatEuroCompact = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 1 });
 const eur = n => formatEuro.format(n || 0);
@@ -498,7 +562,7 @@ const CATEGORIES_DEFAUT = [
 function etatParDefaut() {
   return {
     version: 1,
-    reglages: { theme: 'auto', seuilAlerte: 100, objectifEpargne: 5000, epargneInitiale: 0 },
+    reglages: { seuilAlerte: 100, objectifEpargne: 5000, epargneInitiale: 0 },
     categories: structuredClone(CATEGORIES_DEFAUT),
     /* Séries récurrentes : entrées récurrentes (nature 'entree') et dépenses obligatoires (nature 'fixe').
        { id, nature, libelle, categorieId, jour, debut:'AAAA-MM', fin:null|'AAAA-MM',
@@ -512,18 +576,60 @@ function etatParDefaut() {
   };
 }
 
-let etat = charger();
+/* Les trois comptes. Sur un téléphone, on peut écrire dans son propre compte et dans le compte commun ;
+   le compte de l'autre personne est visible en lecture seule. */
+const COMPTES = {
+  anthony: { nom: 'Anthony', icone: '👨', seul: 'Seul' },
+  lea: { nom: 'Léa', icone: '👩', seul: 'Seule' },
+  commun: { nom: 'Commun', icone: '👨‍👩‍👧', seul: '' },
+};
+const IDS_COMPTES = Object.keys(COMPTES);
+
+let appareil = chargerAppareil();             // { identite: 'anthony'|'lea'|null, theme, compteActif }
+let etats = chargerEtats();                   // { anthony: {...}, lea: {...}, commun: {...} }
+let etat = etats[appareil.compteActif];       // budget du compte affiché
 let moisSel = moisActuel();     // mois affiché
 let ongletActif = 'mois';
 const filtre = { texte: '', categorie: '' }; // recherche des dépenses
 
-function charger() {
+/** Peut-on écrire dans ce compte depuis cet appareil ? (son propre compte + le compte commun) */
+const peutEcrire = (c = appareil.compteActif) => c === 'commun' || (!!appareil.identite && c === appareil.identite);
+const libelleCompte = (c = appareil.compteActif) => c === 'commun' ? 'compte commun'
+  : /^[aeiouyéèêàâîïôû]/i.test(COMPTES[c].nom) ? `compte d'${COMPTES[c].nom}` : `compte de ${COMPTES[c].nom}`;
+const aDesDonnees = e => !!(e.series.length || e.entrees.length || e.variables.length || e.mouvements.length);
+
+function chargerAppareil() {
+  const base = { identite: null, theme: 'auto', compteActif: 'commun' };
+  try {
+    const a = JSON.parse(localStorage.getItem(CLE_APPAREIL));
+    if (a) {
+      const res = { ...base, ...a };
+      if (!COMPTES[res.compteActif]) res.compteActif = 'commun';
+      return res;
+    }
+    // Reprise du thème choisi dans l'ancienne version
+    const ancien = JSON.parse(localStorage.getItem(CLE_ANCIEN) || 'null');
+    if (ancien?.reglages?.theme) base.theme = ancien.reglages.theme;
+  } catch (e) { /* valeurs par défaut */ }
+  return base;
+}
+function sauverAppareil() { localStorage.setItem(CLE_APPAREIL, JSON.stringify(appareil)); }
+
+function chargerEtats() {
+  const res = {};
   try {
     const brut = localStorage.getItem(CLE_STOCKAGE);
-    if (brut) return normaliser(JSON.parse(brut));
+    if (brut) {
+      const d = JSON.parse(brut);
+      for (const c of IDS_COMPTES) res[c] = normaliser(d[c] || {});
+      return res;
+    }
   } catch (e) { console.warn('Lecture impossible, données réinitialisées', e); }
-  return etatParDefaut();
+  for (const c of IDS_COMPTES) res[c] = etatParDefaut();
+  return res;
 }
+/** Remplace le budget du compte affiché */
+function remplacerEtat(nouveau) { etats[appareil.compteActif] = etat = nouveau; }
 /** Complète un état importé/ancien avec les champs manquants */
 function normaliser(d) {
   const base = etatParDefaut();
@@ -532,12 +638,19 @@ function normaliser(d) {
   if (!res.categories.length) res.categories = base.categories;
   if (typeof res.paiements !== 'object' || !res.paiements) res.paiements = {};
   res.series.forEach(s => { s.exceptions ||= {}; s.historique ||= []; });
+  delete res.reglages.theme; // le thème est propre à chaque appareil
   return res;
 }
-/** Sauvegarde automatique dans le navigateur */
+/** Sauvegarde automatique : copie locale + envoi des changements à la famille */
 function sauver() {
-  try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etat)); }
-  catch (e) { toast('⚠️ Sauvegarde locale impossible'); }
+  sauverLocal();
+  envoyerModifications();
+}
+function sauverLocal() {
+  try {
+    localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etats));
+    if (sync.code) localStorage.setItem(CLE_DISTANT, JSON.stringify({ code: sync.code, docs: [...sync.distant] }));
+  } catch (e) { toast('⚠️ Sauvegarde locale impossible'); }
 }
 
 /* =========================================================
@@ -672,7 +785,9 @@ function ouvrirFormulaire({ titre, html, valider, texteBouton = 'Enregistrer', a
   validationModal = valider;
   $('#modal-fond').classList.remove('cache');
   apresOuverture?.();
-  setTimeout(() => $('#modal-corps').querySelector('input:not([type=hidden]):not([type=radio]), select')?.focus(), 50);
+  setTimeout(() => { // focus sur le premier champ, sauf si l'utilisateur a déjà touché un autre champ
+    if (!$('#modal-corps').contains(document.activeElement)) $('#modal-corps').querySelector('input:not([type=hidden]):not([type=radio]), select')?.focus();
+  }, 50);
 }
 function fermerModal() {
   $('#modal-fond').classList.add('cache');
@@ -696,6 +811,7 @@ function choisir({ titre, message, boutons }) {
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'btn ' + (b.style || '');
+      if (b.valeur === null || b.valeur === false) el.dataset.annuler = '1';
       el.textContent = b.libelle;
       el.onclick = () => { $('#dialogue-fond').classList.add('cache'); resoudre(b.valeur); };
       zone.appendChild(el);
@@ -864,7 +980,7 @@ function ligneMouvement(x, genre) {
   }
   const sous = genre === 'fixe' ? `${esc(cat.nom)} · échéance le ${x.jour}` : `${esc(cat.nom)} · ${dateFr(x.date)}`;
   const caseP = genre === 'fixe'
-    ? `<input type="checkbox" class="case-payee" data-change="payer" data-id="${x.id}" ${x.payee ? 'checked' : ''} title="Marquer comme payée" aria-label="Payée">`
+    ? `<input type="checkbox" class="case-payee" data-change="payer" data-id="${x.id}" ${x.payee ? 'checked' : ''} ${peutEcrire() ? '' : 'disabled'} title="Marquer comme payée" aria-label="Payée">`
     : '';
   return `<li class="ligne ${x.payee ? 'payee' : ''}">
     ${caseP}${pastille(cat)}
@@ -928,10 +1044,11 @@ function vueMois() {
 
   return `
   <div class="titre-page">
-    <div><h1>${nomMois(moisSel)}</h1><p>Vue d'ensemble de votre budget du mois</p></div>
+    <div><h1>${nomMois(moisSel)}</h1><p>${COMPTES[appareil.compteActif].icone} ${majuscule(libelleCompte())} · vue d'ensemble du mois</p></div>
   </div>
 
-  ${aucuneDonnee ? `<div class="carte bienvenue" style="margin-bottom:16px">
+  ${aucuneDonnee && !peutEcrire() ? `<div class="carte bienvenue" style="margin-bottom:16px"><div class="grand">🕊️</div><h2>Ce compte est encore vide</h2><p>${COMPTES[appareil.compteActif].nom} n'a encore rien saisi dans son compte.</p></div>` : ''}
+  ${aucuneDonnee && peutEcrire() ? `<div class="carte bienvenue" style="margin-bottom:16px">
       <div class="grand">👋</div><h2>Bienvenue dans votre gestionnaire de budget</h2>
       <p>Commencez par ajouter vos entrées d'argent et vos dépenses obligatoires : elles seront reportées automatiquement chaque mois. Vous pouvez aussi charger un exemple pour découvrir l'application.</p>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
@@ -1002,7 +1119,7 @@ function vueEpargne() {
 
   return `
   <div class="titre-page">
-    <div><h1>Épargne</h1><p>Le reste de chaque mois s'ajoute automatiquement à votre épargne cumulée.</p></div>
+    <div><h1>Épargne · ${COMPTES[appareil.compteActif].nom}</h1><p>Le reste de chaque mois s'ajoute automatiquement à votre épargne cumulée.</p></div>
     <button class="btn btn-primaire" data-action="ajouter-mouvement">＋ Versement / retrait</button>
   </div>
 
@@ -1065,7 +1182,7 @@ function vueHistorique() {
   const tot = k => somme(hist, h => h[k]);
   return `
   <div class="titre-page">
-    <div><h1>Historique</h1><p>Tous vos mois en un coup d'œil. Cliquez sur un mois pour l'ouvrir.</p></div>
+    <div><h1>Historique · ${COMPTES[appareil.compteActif].nom}</h1><p>Tous vos mois en un coup d'œil. Cliquez sur un mois pour l'ouvrir.</p></div>
     <button class="btn" data-action="export-csv">⬇️ Exporter en CSV</button>
   </div>
   <section class="carte" style="margin-bottom:16px">
@@ -1102,22 +1219,32 @@ function vueCategories() {
             <button class="btn-icone" data-action="supprimer-categorie" data-id="${c.id}" aria-label="Supprimer">🗑️</button>
           </div></div>`).join('')}</div>
     </section>`;
-  return `<div class="titre-page"><div><h1>Catégories</h1><p>Personnalisez noms, icônes, couleurs et budgets mensuels prévisionnels.</p></div></div>
+  return `<div class="titre-page"><div><h1>Catégories · ${COMPTES[appareil.compteActif].nom}</h1><p>Personnalisez noms, icônes, couleurs et budgets mensuels prévisionnels.</p></div></div>
     ${bloc('entree', '💰 Catégories d\'entrées')}${bloc('depense', '💸 Catégories de dépenses')}`;
 }
 
 /* ---------- Onglet « Réglages » ---------- */
 function vueReglages() {
   const r = etat.reglages;
-  return `<div class="titre-page"><div><h1>Réglages</h1><p>Apparence, alertes et gestion de vos données.</p></div></div>
+  const moi = appareil.identite ? COMPTES[appareil.identite] : null;
+  return `<div class="titre-page"><div><h1>Réglages</h1><p>Appareil, synchronisation, apparence et données.</p></div></div>
+  <section class="carte" style="margin-bottom:16px">
+    <div class="carte-entete"><h2>👨‍👩‍👧 Appareil et synchronisation familiale</h2></div>
+    <div class="reglage"><div><b>Ce téléphone appartient à</b><div class="sous-texte">Vous pouvez modifier votre compte et le compte commun ; l'autre compte est en lecture seule.</div></div>
+      <div class="btns"><span class="badge recurrent" style="font-size:.9rem;padding:6px 12px">${moi ? `${moi.icone} ${moi.nom}` : 'Non choisi'}</span><button class="btn" data-action="changer-identite">Changer</button></div></div>
+    <div class="reglage"><div><b>Code familial</b><div class="sous-texte">${sync.code ? `<b class="num">${esc(sync.code)}</b> · collection familles/${esc(sync.code)}/budget` : 'Aucun : les données restent uniquement sur ce téléphone'}</div></div>
+      <div class="btns"><button class="btn" data-action="ouvrir-code">${sync.code ? 'Changer de code' : 'Saisir le code'}</button>${sync.code ? '<button class="btn" data-action="quitter-synchro">Arrêter la synchro</button>' : ''}</div></div>
+    <div class="reglage"><div><b>État de la synchronisation</b><div class="sous-texte">${STATUTS[sync.statut][0]} ${STATUTS[sync.statut][2]}${sync.message ? ` — ${esc(sync.message)}` : ''}</div></div>
+      ${sync.code && ['erreur', 'hors-ligne'].includes(sync.statut) ? '<button class="btn" data-action="relancer-synchro">Réessayer</button>' : ''}</div>
+  </section>
   <div class="grille grille-2-egal">
     <section class="carte">
       <div class="carte-entete"><h2>🎨 Apparence et alertes</h2></div>
       <div class="reglage"><div><b>Thème</b><div class="sous-texte">Clair, sombre ou selon votre appareil</div></div>
         <select id="reglage-theme" class="btn">
-          <option value="auto" ${r.theme === 'auto' ? 'selected' : ''}>Automatique</option>
-          <option value="light" ${r.theme === 'light' ? 'selected' : ''}>Clair</option>
-          <option value="dark" ${r.theme === 'dark' ? 'selected' : ''}>Sombre</option>
+          <option value="auto" ${appareil.theme === 'auto' ? 'selected' : ''}>Automatique</option>
+          <option value="light" ${appareil.theme === 'light' ? 'selected' : ''}>Clair</option>
+          <option value="dark" ${appareil.theme === 'dark' ? 'selected' : ''}>Sombre</option>
         </select></div>
       <div class="reglage"><div><b>Seuil d'alerte du reste</b><div class="sous-texte">Alerte si le reste du mois passe sous ce montant (actuellement ${eur(r.seuilAlerte)})</div></div>
         <button class="btn" data-action="modifier-seuil">Modifier</button></div>
@@ -1126,7 +1253,7 @@ function vueReglages() {
     </section>
     <section class="carte">
       <div class="carte-entete"><h2>💾 Données</h2></div>
-      <p class="sous-texte" style="margin-top:0">Vos données sont enregistrées automatiquement dans ce navigateur (stockage local). Pensez à faire une sauvegarde JSON régulièrement.</p>
+      <p class="sous-texte" style="margin-top:0">Ces actions concernent le <b>${libelleCompte()}</b>. Une copie de tout est gardée sur ce téléphone, ce qui permet de travailler hors ligne ; avec un code familial, les changements sont envoyés à la famille.</p>
       <div class="reglage"><div><b>Export CSV</b><div class="sous-texte">Toutes les opérations, lisible dans Excel / LibreOffice</div></div><button class="btn" data-action="export-csv">⬇️ CSV</button></div>
       <div class="reglage"><div><b>Sauvegarde complète</b><div class="sous-texte">Fichier JSON à conserver</div></div><button class="btn" data-action="export-json">⬇️ Sauvegarder</button></div>
       <div class="reglage"><div><b>Restauration</b><div class="sous-texte">Remplace les données actuelles par un fichier JSON</div></div><button class="btn" data-action="import-json">⬆️ Restaurer</button></div>
@@ -1144,7 +1271,11 @@ const VUES = { mois: vueMois, epargne: vueEpargne, historique: vueHistorique, ca
 function render() {
   // Conserve le focus/curseur de la recherche pendant la saisie
   const focusRecherche = document.activeElement?.id === 'recherche' ? document.activeElement.selectionStart : null;
-  $('#contenu').innerHTML = VUES[ongletActif]();
+  document.body.classList.toggle('lecture-seule', !peutEcrire());
+  const banniere = peutEcrire() ? '' : `<div class="alerte info" style="margin-bottom:14px">🔒 <div>Vous consultez le <b>${libelleCompte()}</b> en lecture seule. ${COMPTES[appareil.compteActif].seul} ${COMPTES[appareil.compteActif].nom} peut le modifier, depuis son téléphone.</div></div>`;
+  $('#contenu').innerHTML = banniere + VUES[ongletActif]();
+  majBarreComptes();
+  majPastilleSync();
   document.querySelectorAll('.onglet').forEach(o => o.classList.toggle('actif', o.dataset.onglet === ongletActif));
   majSelecteurMois();
   if (focusRecherche !== null) { const el = $('#recherche'); el.focus(); el.setSelectionRange(focusRecherche, focusRecherche); }
@@ -1169,7 +1300,7 @@ function majSelecteurMois() {
 /* ---------- Thème ---------- */
 const requeteSombre = matchMedia('(prefers-color-scheme: dark)');
 function appliquerTheme() {
-  const t = etat.reglages.theme === 'auto' ? (requeteSombre.matches ? 'dark' : 'light') : etat.reglages.theme;
+  const t = appareil.theme === 'auto' ? (requeteSombre.matches ? 'dark' : 'light') : appareil.theme;
   document.documentElement.dataset.theme = t;
   $('#btn-theme').textContent = t === 'dark' ? '☀️' : '🌙';
 }
@@ -1222,6 +1353,7 @@ function formulaireEntree(item) {
         signalerAutreMois(v.date);
       } else if (estSerie) {
         const s = trouverSerie(item.id);
+        if (!s) return introuvable();
         if (v.montant !== item.montant) {
           const portee = await demanderPortee('modif', v.libelle);
           if (!portee) return false;
@@ -1230,6 +1362,7 @@ function formulaireEntree(item) {
         Object.assign(s, { libelle: v.libelle, categorieId: v.categorieId, jour });
       } else {
         const e = etat.entrees.find(x => x.id === item.id);
+        if (!e) return introuvable();
         if (fd.get('recurrente')) { // transformation en entrée récurrente
           etat.entrees = etat.entrees.filter(x => x !== e);
           creerSerie('entree', { ...v, jour, debut: moisDe(v.date) });
@@ -1258,6 +1391,7 @@ function formulaireFixe(item) {
       if (!item) creerSerie('fixe', { ...v, jour, debut: moisSel });
       else {
         const s = trouverSerie(item.id);
+        if (!s) return introuvable();
         if (v.montant !== item.montant) {
           const portee = await demanderPortee('modif', v.libelle);
           if (!portee) return false;
@@ -1280,7 +1414,11 @@ function formulaireVariable(item) {
     valider: fd => {
       const v = lireChamps(fd);
       if (!v) return false;
-      if (item) Object.assign(etat.variables.find(x => x.id === item.id), v);
+      if (item) {
+        const cible = etat.variables.find(x => x.id === item.id);
+        if (!cible) return introuvable();
+        Object.assign(cible, v);
+      }
       else etat.variables.push({ id: uid(), ...v });
       signalerAutreMois(v.date);
       sauver(); render(); toast('✅ Dépense enregistrée');
@@ -1302,7 +1440,11 @@ function formulaireMouvement(item) {
       const v = lireChamps(fd);
       if (!v) return false;
       const m = { libelle: v.libelle, montant: v.montant, date: v.date, type: fd.get('type') };
-      if (item) Object.assign(etat.mouvements.find(x => x.id === item.id), m);
+      if (item) {
+        const cible = etat.mouvements.find(x => x.id === item.id);
+        if (!cible) return introuvable();
+        Object.assign(cible, m);
+      }
       else etat.mouvements.push({ id: uid(), ...m });
       sauver(); render(); toast('✅ Mouvement enregistré');
     },
@@ -1336,7 +1478,11 @@ function formulaireCategorie(cat, type) {
       if (!nom) { toast('Veuillez saisir un nom'); return false; }
       const budget = lireMontant(fd.get('budget'));
       const donnees = { nom, icone: String(fd.get('icone') || '📦').trim() || '📦', couleur: fd.get('couleur'), budget: budget > 0 ? budget : null };
-      if (cat) Object.assign(cat, donnees);
+      if (cat) {
+        const cible = etat.categories.find(x => x.id === cat.id);
+        if (!cible) return introuvable();
+        Object.assign(cible, donnees);
+      }
       else etat.categories.push({ id: 'c-' + uid(), type, ...donnees });
       sauver(); render(); toast('✅ Catégorie enregistrée');
     },
@@ -1345,13 +1491,14 @@ function formulaireCategorie(cat, type) {
 
 /* ---------- Réglages simples ---------- */
 function formulaireObjectif() {
-  const r = etat.reglages;
+  let r = etat.reglages;
   ouvrirFormulaire({
     titre: 'Objectif et solde de départ',
     html: `<div class="champ"><label for="f-obj">Objectif d'épargne (€)</label><input type="number" id="f-obj" name="objectif" step="0.01" min="0" value="${r.objectifEpargne || ''}"></div>
       <div class="champ"><label for="f-init">Épargne de départ (€)</label><input type="number" id="f-init" name="initiale" step="0.01" value="${r.epargneInitiale || 0}">
       <span class="aide">Montant déjà épargné avant le premier mois suivi dans l'application.</span></div>`,
     valider: fd => {
+      r = etat.reglages; // relu au moment de valider (peut avoir changé sur l'autre téléphone)
       r.objectifEpargne = Math.max(0, lireMontant(fd.get('objectif')) || 0);
       r.epargneInitiale = lireMontant(fd.get('initiale')) || 0;
       sauver(); render(); toast('✅ Objectif mis à jour');
@@ -1392,11 +1539,11 @@ function exporterCSV() {
   }
   etat.mouvements.forEach(x => lignes.push([moisDe(x.date), x.type === 'retrait' ? 'Retrait épargne' : 'Versement épargne', dateFr(x.date), x.libelle, '', nombre(x.type === 'retrait' ? -x.montant : x.montant), '', '']));
   // BOM UTF-8 + séparateur « ; » pour une ouverture directe dans Excel en français
-  telecharger(`budget-${aujourdhui()}.csv`, '\uFEFF' + lignes.map(l => l.map(cel).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+  telecharger(`budget-${appareil.compteActif}-${aujourdhui()}.csv`, '\uFEFF' + lignes.map(l => l.map(cel).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
   toast('📄 Export CSV téléchargé');
 }
 function exporterJSON() {
-  telecharger(`budget-sauvegarde-${aujourdhui()}.json`, JSON.stringify(etat, null, 2), 'application/json');
+  telecharger(`budget-${appareil.compteActif}-sauvegarde-${aujourdhui()}.json`, JSON.stringify(etat, null, 2), 'application/json');
   toast('💾 Sauvegarde téléchargée');
 }
 $('#fichier-import').addEventListener('change', async e => {
@@ -1406,9 +1553,9 @@ $('#fichier-import').addEventListener('change', async e => {
   try {
     const d = JSON.parse(await fichier.text());
     if (!d || typeof d !== 'object' || !Array.isArray(d.categories)) throw new Error('format');
-    if (!await confirmer('Les données actuelles seront remplacées par celles du fichier. Continuer ?', 'Restaurer une sauvegarde', 'Restaurer')) return;
-    etat = normaliser(d);
-    sauver(); appliquerTheme(); render(); toast('✅ Données restaurées');
+    if (!await confirmer(`Les données du ${libelleCompte()} seront remplacées par celles du fichier${sync.code ? ', sur tous les appareils de la famille' : ''}. Continuer ?`, 'Restaurer une sauvegarde', 'Restaurer')) return;
+    remplacerEtat(normaliser(d));
+    sauver(); render(); toast(`✅ Données restaurées dans le ${libelleCompte()}`);
   } catch { toast('⚠️ Fichier invalide'); }
 });
 
@@ -1416,9 +1563,7 @@ $('#fichier-import').addEventListener('change', async e => {
    12. DONNÉES D'EXEMPLE
    ========================================================= */
 function chargerExemple() {
-  const e = etatParDefaut();
-  e.reglages.theme = etat.reglages.theme;
-  etat = e;
+  remplacerEtat(etatParDefaut());
   const debut = decalerMois(moisActuel(), -5);
   creerSerie('entree', { libelle: 'Salaire', montant: 2150, categorieId: 'c-salaire', jour: 28, debut });
   creerSerie('entree', { libelle: 'Allocation CAF', montant: 145, categorieId: 'c-aides', jour: 5, debut });
@@ -1464,8 +1609,8 @@ const ACTIONS = {
   'mois-actuel': () => { moisSel = moisActuel(); render(); },
   'aller-mois': d => { moisSel = d.mois; ongletActif = 'mois'; render(); scrollTo({ top: 0 }); },
   'basculer-theme': () => {
-    etat.reglages.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    appliquerTheme(); sauver(); if (ongletActif === 'reglages') render();
+    appareil.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    appliquerTheme(); sauverAppareil(); if (ongletActif === 'reglages') render();
   },
   'fermer-modal': fermerModal,
 
@@ -1476,6 +1621,7 @@ const ACTIONS = {
     if (d.serie === '1') {
       const portee = await demanderPortee('suppr', x.libelle);
       if (!portee) return;
+      if (!trouverSerie(d.id)) return introuvable();
       supprimerSerie(trouverSerie(d.id), moisSel, portee);
     } else {
       if (!await confirmer(`Supprimer l'entrée « ${esc(x.libelle)} » (${eur(x.montant)}) ?`)) return;
@@ -1490,7 +1636,8 @@ const ACTIONS = {
     const s = trouverSerie(d.id);
     const portee = await demanderPortee('suppr', s.libelle);
     if (!portee) return;
-    supprimerSerie(s, moisSel, portee);
+    if (!trouverSerie(d.id)) return introuvable();
+    supprimerSerie(trouverSerie(d.id), moisSel, portee);
     sauver(); render(); toast('🗑️ Dépense supprimée');
   },
 
@@ -1524,10 +1671,27 @@ const ACTIONS = {
     const msg = `Supprimer la catégorie « ${esc(c.nom)} » ?` + (utilisee ? `<br><br>${utilisee} élément(s) l'utilisent : ils seront déplacés vers « ${esc(remplacement.nom)} ».` : '');
     if (!await confirmer(msg)) return;
     [...etat.series, ...etat.entrees, ...etat.variables].forEach(x => { if (x.categorieId === c.id) x.categorieId = remplacement.id; });
-    etat.categories = etat.categories.filter(x => x !== c);
+    etat.categories = etat.categories.filter(x => x.id !== c.id);
     if (filtre.categorie === c.id) filtre.categorie = '';
     sauver(); render(); toast('🗑️ Catégorie supprimée');
   },
+
+  /* Comptes, identité et synchronisation */
+  'changer-compte': d => { appareil.compteActif = d.compte; etat = etats[d.compte]; filtre.texte = ''; filtre.categorie = ''; sauverAppareil(); render(); },
+  'choisir-identite': d => choisirIdentite(d.compte),
+  'changer-identite': async () => {
+    if (!await choisir({ titre: 'Changer l\'utilisateur du téléphone', message: 'Ce téléphone ne pourra plus modifier le compte actuel, seulement le nouveau compte choisi et le compte commun.', boutons: [{ libelle: 'Changer', valeur: true, style: 'btn-primaire' }, { libelle: 'Annuler', valeur: false }] })) return;
+    afficherEcranAccueil('identite');
+  },
+  'ouvrir-sync': () => { ongletActif = 'reglages'; render(); scrollTo({ top: 0 }); },
+  'ouvrir-code': () => afficherEcranAccueil('code'),
+  'fermer-accueil': () => $('#ecran-accueil').classList.add('cache'),
+  'sans-synchro': () => { localStorage.setItem(CLE_SANS_SYNC, '1'); quitterSynchro(); $('#ecran-accueil').classList.add('cache'); render(); },
+  'quitter-synchro': async () => {
+    if (!await confirmer('Ce téléphone ne recevra plus les changements de la famille et n\'enverra plus les siens. Les données déjà présentes restent sur le téléphone.', 'Arrêter la synchronisation', 'Arrêter')) return;
+    localStorage.setItem(CLE_SANS_SYNC, '1'); quitterSynchro(); render();
+  },
+  'relancer-synchro': () => demarrerSync(),
 
   'modifier-objectif': formulaireObjectif,
   'modifier-seuil': formulaireSeuil,
@@ -1536,13 +1700,12 @@ const ACTIONS = {
   'import-json': () => $('#fichier-import').click(),
   'charger-exemple': async () => {
     const vide = !etat.series.length && !etat.entrees.length && !etat.variables.length && !etat.mouvements.length;
-    if (!vide && !await confirmer('Toutes vos données actuelles seront remplacées par un exemple. Continuer ?', 'Charger un exemple', 'Remplacer')) return;
+    if (!vide && !await confirmer(`Toutes les données du ${libelleCompte()} seront remplacées par un exemple${sync.code ? ', sur tous les appareils de la famille' : ''}. Continuer ?`, 'Charger un exemple', 'Remplacer')) return;
     chargerExemple();
   },
   'reinitialiser': async () => {
-    if (!await confirmer('Toutes vos données (entrées, dépenses, épargne, catégories) seront définitivement effacées. Pensez à faire une sauvegarde avant.', 'Tout effacer', 'Tout effacer')) return;
-    const theme = etat.reglages.theme;
-    etat = etatParDefaut(); etat.reglages.theme = theme;
+    if (!await confirmer(`Toutes les données du ${libelleCompte()} (entrées, dépenses, épargne, catégories) seront définitivement effacées${sync.code ? ', sur tous les appareils de la famille' : ''}. Pensez à faire une sauvegarde avant.`, 'Tout effacer', 'Tout effacer')) return;
+    remplacerEtat(etatParDefaut());
     sauver(); render(); toast('Données réinitialisées');
   },
 };
@@ -1551,6 +1714,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-action]');
   if (!el || !ACTIONS[el.dataset.action]) return;
   if (el.closest('#modal-fond') && el.dataset.action !== 'fermer-modal') return;
+  if (ACTIONS_ECRITURE.test(el.dataset.action) && !peutEcrire()) return avertirLectureSeule();
   ACTIONS[el.dataset.action](el.dataset, el, e);
 });
 
@@ -1558,11 +1722,12 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.change === 'payer') {
+    if (!peutEcrire()) { t.checked = !t.checked; return avertirLectureSeule(); }
     const p = (etat.paiements[moisSel] ||= {});
     if (t.checked) p[t.dataset.id] = true; else delete p[t.dataset.id];
     sauver(); render();
   } else if (t.id === 'reglage-theme') {
-    etat.reglages.theme = t.value; appliquerTheme(); sauver();
+    appareil.theme = t.value; appliquerTheme(); sauverAppareil();
   } else if (t.id === 'choix-mois' || t.id === 'choix-annee') {
     moisSel = `${$('#choix-annee').value}-${$('#choix-mois').value}`; render();
   } else if (t.id === 'filtre-cat') {
@@ -1579,22 +1744,402 @@ $('#modal-fond').addEventListener('mousedown', e => { if (e.target.id === 'modal
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('#dialogue-fond').classList.contains('cache')) {
-    [...$('#dialogue-boutons').children].pop()?.click(); // dernier bouton = Annuler
+    $('#dialogue-boutons [data-annuler]')?.click(); // seulement s'il existe un bouton « Annuler »
   } else if (!$('#modal-fond').classList.contains('cache')) fermerModal();
 });
 /* Raccourcis clavier : ← / → pour changer de mois (hors saisie) */
 document.addEventListener('keydown', e => {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
-  if (!$('#modal-fond').classList.contains('cache') || !$('#dialogue-fond').classList.contains('cache')) return;
+  if (!$('#modal-fond').classList.contains('cache') || !$('#dialogue-fond').classList.contains('cache') || !$('#ecran-accueil').classList.contains('cache')) return;
   if (e.key === 'ArrowLeft') ACTIONS['mois-precedent']();
   if (e.key === 'ArrowRight') ACTIONS['mois-suivant']();
 });
 
 /* =========================================================
-   14. DÉMARRAGE
+   14. SYNCHRONISATION FAMILIALE EN TEMPS RÉEL (Firebase Firestore)
+   ---------------------------------------------------------
+   Chemin : familles/{code}/budget/{document}
+   Chaque élément est un document séparé, préfixé par son compte, par exemple :
+     anthony__variable_abc123, lea__serie_xyz, commun__categorie_c-courses, commun__reglages,
+     commun__paiement_2026-12_xyz (case « payée »).
+   Chaque document porte aussi les champs « compte » et « genre ».
+   Grâce à ce découpage, deux personnes peuvent modifier le compte commun en même temps sans
+   écraser le travail de l'autre. Seuls les changements réels sont envoyés.
+   ========================================================= */
+
+/* Configuration du projet Firebase familial « liste-courses-867a9 » (la même que docs/courses/firebase-config.js).
+   Ces clés ne sont pas des mots de passe : la protection est assurée par les règles Firestore
+   (connexion anonyme obligatoire + code familial d'au moins 6 caractères). */
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyCrqLB6FhRK38giwd6cuojrqZ_-dNsmnOM',
+  authDomain: 'liste-courses-867a9.firebaseapp.com',
+  projectId: 'liste-courses-867a9',
+  storageBucket: 'liste-courses-867a9.firebasestorage.app',
+  messagingSenderId: '144664971219',
+  appId: '1:144664971219:web:af2af77ae39be39bd59126',
+};
+const FIREBASE_VERSION = '10.14.1';
+const CLE_CODE = 'budget.famille';              // même logique de nom que courses.famille, garage.famille, bebe.famille
+const CLE_INIT = 'budget-code-initialise';   // code déjà synchronisé au moins une fois sur ce téléphone
+const CLE_SANS_SYNC = 'budget-sans-synchro';
+const CLE_DISTANT = 'budget-dernier-distant'; // dernier état connu du serveur (pour les changements hors ligne)
+/* Pour les tests uniquement : ?emulateur=127.0.0.1:8080 branche l'application sur l'émulateur Firestore local */
+const EMULATEUR = new URLSearchParams(location.search).get('emulateur');
+
+/** Même format de code que les autres applications familiales : majuscules, tirets, au moins 6 caractères */
+const normaliserCode = c => String(c || '').toUpperCase().trim().replace(/\s+/g, '-').replace(/[^A-Z0-9-]/g, '');
+/** Code déjà utilisé sur ce téléphone par une autre application familiale (même site) */
+const codeDesAutresApps = () => ['courses.famille', 'garage.famille', 'bebe.famille']
+  .map(k => normaliserCode(localStorage.getItem(k))).find(c => c.length >= 6) || '';
+
+const sync = {
+  code: normaliserCode(localStorage.getItem(CLE_CODE)),
+  statut: 'local', message: '',
+  fs: null, db: null, desabonner: null,
+  distant: new Map(),       // id du document → contenu (JSON stable) tel que connu sur le serveur
+  pret: false, choixEnCours: false, dernierSnap: null,
+};
+const firebaseConfigure = () => !!EMULATEUR || (!!FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith('À_'));
+
+/* Libellés de l'indicateur de synchronisation : [icône, texte court, texte long, classe] */
+const STATUTS = {
+  'local': ['📱', 'Local', 'Données uniquement sur ce téléphone', ''],
+  'non-configure': ['⚙️', 'À configurer', 'Code enregistré, mais la configuration Firebase manque dans le fichier', 'attente'],
+  'connexion': ['⏳', 'Connexion…', 'Connexion à la famille en cours', 'attente'],
+  'synchro': ['☁️', 'Synchronisé', 'Synchronisé en temps réel avec la famille', 'ok'],
+  'envoi': ['🔄', 'Envoi…', 'Envoi des derniers changements', 'attente'],
+  'hors-ligne': ['📴', 'Hors ligne', 'Hors ligne : les changements seront envoyés au retour du réseau', 'attente'],
+  'erreur': ['⚠️', 'Erreur', 'La synchronisation ne fonctionne pas', 'erreur'],
+};
+function majPastilleSync() {
+  const [icone, court, long, classe] = STATUTS[sync.statut];
+  const b = $('#pastille-sync');
+  b.textContent = `${icone} ${court}`;
+  b.className = 'pastille-sync ' + classe;
+  b.title = sync.message || long;
+}
+function majStatut(statut, message = '') {
+  const change = statut !== sync.statut || message !== sync.message;
+  sync.statut = statut; sync.message = message;
+  majPastilleSync();
+  if (change && ongletActif === 'reglages') render();
+}
+
+/* ---------- Comptes et lecture seule ---------- */
+const ACTIONS_ECRITURE = /^(ajouter-|modifier-|supprimer-)|^(charger-exemple|reinitialiser|import-json)$/;
+function avertirLectureSeule() {
+  toast(`🔒 Le ${libelleCompte()} est en lecture seule sur ce téléphone`);
+}
+function introuvable() {
+  toast('⚠️ Cet élément vient d\'être modifié ou supprimé sur l\'autre téléphone');
+  render();
+}
+function majBarreComptes() {
+  $('#barre-comptes').innerHTML = IDS_COMPTES.map(c => {
+    const C = COMPTES[c];
+    return `<button class="compte-btn ${c === appareil.compteActif ? 'actif' : ''}" data-action="changer-compte" data-compte="${c}" title="${peutEcrire(c) ? 'Modifiable' : 'Lecture seule'}">
+      ${C.icone} ${C.nom}${c === appareil.identite ? ' <small>(moi)</small>' : ''}${peutEcrire(c) ? '' : ' 🔒'}</button>`;
+  }).join('');
+}
+
+/* ---------- Conversion budget ⇄ documents Firestore ---------- */
+/** JSON aux clés triées : permet de comparer deux versions d'un document */
+function jsonStable(v) {
+  const tri = x => Array.isArray(x) ? x.map(tri)
+    : (x && typeof x === 'object') ? Object.fromEntries(Object.keys(x).sort().filter(k => x[k] !== undefined).map(k => [k, tri(x[k])]))
+    : x;
+  return JSON.stringify(tri(v));
+}
+const propre = d => JSON.parse(JSON.stringify(d)); // retire les valeurs « undefined » refusées par Firestore
+
+function etatVersDocs(e, compte) {
+  const docs = new Map();
+  const ajout = (id, genre, d) => docs.set(`${compte}__${id}`, propre({ ...d, genre, compte }));
+  ajout('reglages', 'reglages', e.reglages);
+  e.categories.forEach((c, i) => ajout('categorie_' + c.id, 'categorie', { ...c, ordre: i }));
+  e.series.forEach(x => ajout('serie_' + x.id, 'serie', x));
+  e.entrees.forEach(x => ajout('entree_' + x.id, 'entree', x));
+  e.variables.forEach(x => ajout('variable_' + x.id, 'variable', x));
+  e.mouvements.forEach(x => ajout('mouvement_' + x.id, 'mouvement', x));
+  for (const [mois, p] of Object.entries(e.paiements))
+    for (const serieId of Object.keys(p)) if (p[serieId]) ajout(`paiement_${mois}_${serieId}`, 'paiement', { mois, serieId });
+  return docs;
+}
+function docsVersEtat(liste) {
+  const e = etatParDefaut();
+  e.categories = [];
+  for (const brut of liste) {
+    const { genre, compte, ...d } = structuredClone(brut);
+    if (genre === 'reglages') Object.assign(e.reglages, d);
+    else if (genre === 'categorie') e.categories.push(d);
+    else if (genre === 'serie') e.series.push(d);
+    else if (genre === 'entree') e.entrees.push(d);
+    else if (genre === 'variable') e.variables.push(d);
+    else if (genre === 'mouvement') e.mouvements.push(d);
+    else if (genre === 'paiement') (e.paiements[d.mois] ||= {})[d.serieId] = true;
+  }
+  e.categories.sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0)).forEach(c => delete c.ordre);
+  e.series.forEach(x => x.historique?.sort((a, b) => a.depuis.localeCompare(b.depuis)));
+  return normaliser(e);
+}
+const compteDuDoc = id => id.split('__')[0];
+function docsDuSnap(snap) {
+  const m = new Map();
+  snap.docs.forEach(d => m.set(d.id, d.data()));
+  return m;
+}
+/** Reconstruit les trois comptes à partir des documents */
+function reconstruireEtats(docs) {
+  const groupes = Object.fromEntries(IDS_COMPTES.map(c => [c, []]));
+  for (const [id, d] of docs) groupes[compteDuDoc(id)]?.push(d);
+  for (const c of IDS_COMPTES) etats[c] = docsVersEtat(groupes[c]);
+  etat = etats[appareil.compteActif];
+}
+
+/** Réception des données du serveur (appelé à chaque changement, en temps réel) */
+function appliquerDistant(docs) {
+  const nouveau = new Map([...docs].map(([id, d]) => [id, jsonStable(d)]));
+  const identique = nouveau.size === sync.distant.size && [...nouveau].every(([id, j]) => sync.distant.get(id) === j);
+  sync.distant = nouveau;
+  if (identique) return;
+  reconstruireEtats(docs);
+  sauverLocal();
+  render();
+}
+
+/** Envoie uniquement ce qui a changé, et uniquement pour les comptes modifiables depuis ce téléphone */
+function envoyerModifications() {
+  if (!sync.pret || !sync.fs) return;
+  const ops = [];
+  for (const c of IDS_COMPTES.filter(c => peutEcrire(c))) {
+    const docs = etatVersDocs(etats[c], c);
+    for (const [id, d] of docs) if (sync.distant.get(id) !== jsonStable(d)) ops.push([id, d]);
+    for (const id of sync.distant.keys()) if (compteDuDoc(id) === c && !docs.has(id)) ops.push([id, null]);
+  }
+  if (!ops.length) return;
+  const { writeBatch, doc } = sync.fs;
+  for (let i = 0; i < ops.length; i += 400) { // Firestore : 500 opérations maximum par lot
+    const lot = writeBatch(sync.db);
+    for (const [id, d] of ops.slice(i, i + 400)) {
+      const ref = doc(sync.db, 'familles', sync.code, 'budget', id);
+      if (d) lot.set(ref, d); else lot.delete(ref);
+    }
+    lot.commit().then(() => { if (sync.statut === 'envoi') majStatut('synchro'); }, erreurSync); // hors ligne, la promesse attend le retour du réseau : on ne l'attend pas
+  }
+  majStatut(navigator.onLine ? 'envoi' : 'hors-ligne');
+}
+
+function erreurSync(e) {
+  console.error('Synchronisation :', e);
+  const refus = e?.code === 'permission-denied';
+  majStatut('erreur', refus
+    ? `Accès refusé par Firebase : les règles de sécurité n'autorisent pas familles/${sync.code}/budget`
+    : (e?.message || String(e)));
+  if (refus) toast('⚠️ Synchronisation refusée par Firebase (règles de sécurité)');
+}
+
+/** Charge Firebase (une seule fois) */
+async function chargerFirebase() {
+  if (sync.fs) return;
+  const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
+  const [app, fs, auth] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-firestore.js'), import(base + 'firebase-auth.js')]);
+  const config = EMULATEUR ? { apiKey: 'test', projectId: 'demo-budget' } : FIREBASE_CONFIG;
+  const appli = app.initializeApp(config, 'budget-familial');
+  let db;
+  try { // cache hors ligne persistant (IndexedDB), partagé entre onglets
+    db = fs.initializeFirestore(appli, { localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }) });
+  } catch (e) {
+    console.warn('Cache hors ligne indisponible, cache mémoire utilisé', e);
+    db = fs.getFirestore(appli);
+  }
+  const authFb = auth.getAuth(appli);
+  if (EMULATEUR) {
+    const [h, port] = EMULATEUR.split(':');
+    fs.connectFirestoreEmulator(db, h, +port);
+    auth.connectAuthEmulator(authFb, `http://${h}:9099`, { disableWarnings: true });
+  }
+  // Connexion anonyme : invisible pour l'utilisateur, exigée par les règles de sécurité (comme les autres applications).
+  await new Promise((ok, echec) => {
+    let essaye = false;
+    const fin = auth.onAuthStateChanged(authFb, user => {
+      if (user) { fin(); ok(user); return; }
+      if (essaye) return;
+      essaye = true;
+      auth.signInAnonymously(authFb).catch(e => { fin(); echec(e); });
+    });
+  });
+  sync.fs = fs; sync.db = db;
+}
+
+function arreterSync() {
+  sync.desabonner?.();
+  sync.desabonner = null; sync.pret = false; sync.choixEnCours = false; sync.dernierSnap = null;
+  sync.distant = new Map();
+}
+function quitterSynchro() {
+  arreterSync();
+  sync.code = '';
+  localStorage.removeItem(CLE_CODE);
+  majStatut('local');
+}
+
+/** Démarre (ou redémarre) l'écoute en temps réel de familles/{code}/budget */
+async function demarrerSync() {
+  arreterSync();
+  if (!sync.code) return majStatut('local');
+  if (!firebaseConfigure()) return majStatut('non-configure');
+  majStatut('connexion');
+  try { await chargerFirebase(); }
+  catch (e) {
+    console.error(e);
+    return majStatut('erreur', 'Connexion à Firebase impossible : vérifiez la connexion internet puis touchez « Réessayer ».');
+  }
+  const code = sync.code;
+  if (code !== sync.code || sync.desabonner) return;
+  const dejaInit = localStorage.getItem(CLE_INIT) === code;
+  if (dejaInit) { // dernier état connu du serveur : permet d'envoyer ce qui a été fait hors ligne
+    try {
+      const d = JSON.parse(localStorage.getItem(CLE_DISTANT) || 'null');
+      if (d?.code === code) sync.distant = new Map(d.docs);
+    } catch (e) { /* ignoré */ }
+  }
+  const { collection, onSnapshot } = sync.fs;
+  sync.desabonner = onSnapshot(collection(sync.db, 'familles', code, 'budget'), { includeMetadataChanges: true }, snap => {
+    if (code !== sync.code) return;
+    sync.dernierSnap = snap;
+    if (!sync.pret) {
+      if (sync.choixEnCours) return;
+      if (!dejaInit) {
+        if (snap.metadata.fromCache) return; // première fois : on attend la vraie réponse du serveur
+        premiereSynchro(code);
+        return;
+      }
+      sync.pret = true;
+      envoyerModifications(); // changements faits avant la connexion
+    }
+    appliquerDistant(docsDuSnap(snap));
+    majStatut(snap.metadata.hasPendingWrites ? 'envoi' : snap.metadata.fromCache ? 'hors-ligne' : 'synchro');
+  }, erreurSync);
+}
+
+/** Première connexion de ce téléphone à ce code : on réunit les données locales et celles de la famille */
+async function premiereSynchro(code) {
+  sync.choixEnCours = true;
+  const ecrivables = IDS_COMPTES.filter(c => peutEcrire(c));
+  const aDistant = (docs, c) => [...docs.keys()].some(id => compteDuDoc(id) === c);
+  let docs = docsDuSnap(sync.dernierSnap);
+  let choix = 'fusionner';
+  if (ecrivables.some(c => aDesDonnees(etats[c]) && aDistant(docs, c))) {
+    choix = await choisir({
+      titre: 'Budget familial déjà existant',
+      message: `Le code « ${esc(code)} » contient déjà des données, et ce téléphone a aussi les siennes. Que faire ?`,
+      boutons: [
+        { libelle: 'Réunir les deux (recommandé)', valeur: 'fusionner', style: 'btn-primaire' },
+        { libelle: 'Garder seulement les données de la famille', valeur: 'famille' },
+        { libelle: 'Remplacer par les données de ce téléphone', valeur: 'remplacer', style: 'btn-danger' },
+      ],
+    });
+  }
+  if (code !== sync.code) { sync.choixEnCours = false; return; }
+  docs = docsDuSnap(sync.dernierSnap); // l'état le plus récent (il a pu changer pendant le choix)
+  sync.distant = new Map([...docs].map(([id, d]) => [id, jsonStable(d)]));
+  const final = new Map(docs);
+  for (const c of ecrivables) {
+    if (!aDesDonnees(etats[c]) && aDistant(docs, c)) continue; // rien de personnel ici : on prend la famille
+    if (choix === 'famille' && aDistant(docs, c)) continue;
+    if (choix === 'remplacer') for (const id of [...final.keys()]) if (compteDuDoc(id) === c) final.delete(id);
+    for (const [id, d] of etatVersDocs(etats[c], c)) if (!final.has(id)) final.set(id, d);
+  }
+  reconstruireEtats(final);
+  sync.pret = true; sync.choixEnCours = false;
+  localStorage.setItem(CLE_INIT, code);
+  sauverLocal();
+  envoyerModifications();
+  render();
+  majStatut(sync.dernierSnap.metadata.fromCache ? 'hors-ligne' : 'synchro');
+  toast('☁️ Synchronisation familiale activée');
+}
+
+addEventListener('offline', () => { if (sync.pret) majStatut('hors-ligne'); });
+addEventListener('online', () => { if (sync.code && sync.statut === 'erreur') demarrerSync(); });
+
+/* ---------- Écran d'accueil : identité du téléphone puis code familial ---------- */
+function afficherEcranAccueil(etape) {
+  const boite = $('#ecran-boite');
+  if (etape === 'identite') {
+    boite.innerHTML = `<div class="grand">👋</div>
+      <h1>Qui utilise ce téléphone ?</h1>
+      <p>Ce choix est enregistré sur ce téléphone. Vous pourrez modifier <b>votre compte</b> et le <b>compte commun</b>, et consulter le compte de l'autre en lecture seule.</p>
+      <div class="choix-identite">
+        <button data-action="choisir-identite" data-compte="anthony"><span>${COMPTES.anthony.icone}</span>${COMPTES.anthony.nom}</button>
+        <button data-action="choisir-identite" data-compte="lea"><span>${COMPTES.lea.icone}</span>${COMPTES.lea.nom}</button>
+      </div>
+      ${appareil.identite ? '<button class="btn" data-action="fermer-accueil">Annuler</button>' : ''}`;
+  } else {
+    boite.innerHTML = `<div class="grand">👨‍👩‍👧</div>
+      <h1>Code familial</h1>
+      <p>Saisissez le même code familial que dans vos autres applications familiales. Les comptes Anthony, Léa et Commun seront synchronisés en temps réel entre vos téléphones.</p>
+      ${firebaseConfigure() ? '' : '<div class="alerte attention">⚙️ <div>La configuration Firebase n\'est pas encore dans le fichier : le code sera gardé, et la synchronisation démarrera dès qu\'elle sera ajoutée.</div></div>'}
+      <form id="form-code" autocomplete="off">
+        <input id="saisie-code" value="${esc(sync.code)}" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="100" placeholder="Votre code familial" aria-label="Code familial">
+        <div class="sous-texte" id="aide-code"></div>
+        <button class="btn btn-primaire" type="submit">Rejoindre la famille</button>
+      </form>
+      <button class="btn" data-action="sans-synchro">Continuer sans synchronisation</button>
+      ${sync.code || localStorage.getItem(CLE_SANS_SYNC) ? '<button class="btn" data-action="fermer-accueil">Annuler</button>' : ''}`;
+    const trouve = !sync.code && codeDesAutresApps();
+    if (trouve) $('#saisie-code').value = trouve;
+    $('#aide-code').textContent = trouve ? `Code trouvé sur ce téléphone (autres applications familiales) : ${trouve}` : 'Le même code que pour la liste de courses (au moins 6 caractères, ex. FRAISE-7K3P).';
+    setTimeout(() => $('#saisie-code')?.focus(), 50);
+  }
+  $('#ecran-accueil').classList.remove('cache');
+}
+
+function choisirIdentite(id) {
+  const premiereFois = !appareil.identite;
+  appareil.identite = id;
+  appareil.compteActif = id;
+  // Reprise des données de l'ancienne version (un seul budget) dans le compte de la personne
+  const ancien = localStorage.getItem(CLE_ANCIEN);
+  if (ancien) {
+    try {
+      const d = normaliser(JSON.parse(ancien));
+      if (aDesDonnees(d) && !aDesDonnees(etats[id])) { etats[id] = d; toast(`Vos données existantes ont été placées dans le compte ${COMPTES[id].nom}`); }
+    } catch (e) { /* ignoré */ }
+    localStorage.setItem(CLE_ANCIEN + '-archive', ancien);
+    localStorage.removeItem(CLE_ANCIEN);
+  }
+  etat = etats[id];
+  sauverAppareil(); sauverLocal();
+  $('#ecran-accueil').classList.add('cache');
+  render();
+  if (premiereFois && !sync.code && !localStorage.getItem(CLE_SANS_SYNC)) afficherEcranAccueil('code');
+  else envoyerModifications();
+}
+
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'form-code') return;
+  e.preventDefault();
+  const code = normaliserCode($('#saisie-code').value);
+  if (code.length < 6) return toast('Le code doit faire au moins 6 caractères (ex. FRAISE-7K3P)');
+  localStorage.removeItem(CLE_SANS_SYNC);
+  $('#ecran-accueil').classList.add('cache');
+  if (code !== sync.code || !sync.desabonner) {
+    sync.code = code;
+    localStorage.setItem(CLE_CODE, code);
+    demarrerSync();
+  }
+  render();
+});
+
+/* =========================================================
+   15. DÉMARRAGE
    ========================================================= */
 appliquerTheme();
 render();
+if (!appareil.identite) afficherEcranAccueil('identite');
+else if (!sync.code && !localStorage.getItem(CLE_SANS_SYNC)) afficherEcranAccueil('code');
+demarrerSync();
 </script>
 </body>
 </html>
