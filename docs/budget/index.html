@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon Budget Mensuel</title>
+<style>
+/* =========================================================
+   THÈME : variables de couleurs (clair par défaut, sombre via data-theme)
+   ========================================================= */
+:root {
+  color-scheme: light;
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --surface-2: #f2f4f9;
+  --border: #e2e6ef;
+  --text: #191d28;
+  --text-2: #5e6577;
+  --text-3: #8b92a3;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eceefe;
+  --vert: #0b8a43;
+  --vert-soft: #e3f6eb;
+  --rouge: #d42f25;
+  --rouge-soft: #fdeceb;
+  --orange: #c26a00;
+  --orange-soft: #fff3e0;
+  --serie-entrees: #00a383;
+  --serie-depenses: #f47230;
+  --serie-epargne: #257de0;
+  --ombre: 0 1px 2px rgba(20, 25, 40, .05), 0 4px 16px rgba(20, 25, 40, .06);
+  --rayon: 14px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1117;
+  --surface: #181b24;
+  --surface-2: #20242f;
+  --border: #2b3040;
+  --text: #eceef4;
+  --text-2: #a0a7b8;
+  --text-3: #6f7689;
+  --primary: #8b8cf8;
+  --primary-hover: #a5a6fb;
+  --primary-soft: #262a48;
+  --vert: #3ccf7e;
+  --vert-soft: #15301f;
+  --rouge: #ff6b61;
+  --rouge-soft: #3a1b1a;
+  --orange: #f3a43b;
+  --orange-soft: #36280f;
+  --serie-entrees: #00b894;
+  --serie-depenses: #e76624;
+  --serie-epargne: #338ced;
+  --ombre: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+.cache { display: none !important; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* =========================================================
+   EN-TÊTE ET NAVIGATION
+   ========================================================= */
+.entete {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.entete-haut {
+  max-width: 1200px; margin: 0 auto; padding: 10px 16px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.1rem; margin-right: auto; }
+.logo span:first-child {
+  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px;
+  background: var(--primary); color: #fff; font-size: 18px;
+}
+.selecteur-mois { display: flex; align-items: center; gap: 6px; }
+.selecteur-mois select { padding: 7px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+@media (max-width: 640px) {
+  .selecteur-mois { order: 3; width: 100%; }
+  .selecteur-mois select { flex: 1; min-width: 0; }
+}
+.onglets {
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+}
+.onglets::-webkit-scrollbar { display: none; }
+.onglet {
+  border: 0; background: none; padding: 10px 14px; cursor: pointer; white-space: nowrap;
+  color: var(--text-2); font-weight: 600; border-bottom: 3px solid transparent;
+}
+.onglet:hover { color: var(--text); }
+.onglet.actif { color: var(--primary); border-bottom-color: var(--primary); }
+
+/* =========================================================
+   BOUTONS
+   ========================================================= */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: .92rem;
+  transition: background .15s, border-color .15s, transform .05s;
+}
+.btn:hover { background: var(--surface-2); }
+.btn:active { transform: translateY(1px); }
+.btn-primaire { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-primaire:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+:root[data-theme="dark"] .btn-primaire { color: #11132a; }
+.btn-danger { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.btn-danger:hover { filter: brightness(.95); background: var(--rouge); }
+.btn-petit { padding: 5px 10px; font-size: .85rem; }
+.btn-icone {
+  width: 34px; height: 34px; padding: 0; border-radius: 10px; border: 1px solid transparent;
+  background: none; cursor: pointer; display: inline-grid; place-items: center; color: var(--text-2);
+}
+.btn-icone:hover { background: var(--surface-2); color: var(--text); }
+.btn-icone.bordure { border-color: var(--border); background: var(--surface); }
+
+/* =========================================================
+   MISE EN PAGE
+   ========================================================= */
+main { max-width: 1200px; margin: 0 auto; padding: 18px 16px 60px; }
+.titre-page { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.titre-page h1 { font-size: 1.45rem; }
+.titre-page p { margin: 2px 0 0; color: var(--text-2); }
+.grille { display: grid; gap: 16px; }
+.grille-2 { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.grille-2-egal { grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px) {
+  .grille-2, .grille-2-egal { grid-template-columns: 1fr; }
+}
+.carte {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--rayon);
+  box-shadow: var(--ombre); padding: 16px;
+}
+.carte-entete { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.carte-entete h2 { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.carte-entete .total { color: var(--text-2); font-weight: 600; }
+.sous-texte { color: var(--text-2); font-size: .88rem; }
+.pile { display: flex; flex-direction: column; gap: 16px; }
+
+/* Cartes de synthèse */
+.synthese { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 900px) { .synthese { grid-template-columns: repeat(2, 1fr); } }
+.kpi { padding: 14px 16px; }
+.kpi .etiquette { color: var(--text-2); font-size: .85rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.kpi .valeur { font-size: 1.45rem; font-weight: 750; margin-top: 4px; }
+.kpi .detail { color: var(--text-3); font-size: .8rem; margin-top: 2px; }
+.kpi-reste { border-width: 2px; }
+.kpi-reste.positif { border-color: var(--vert); background: var(--vert-soft); }
+.kpi-reste.negatif { border-color: var(--rouge); background: var(--rouge-soft); }
+.kpi-reste.positif .valeur { color: var(--vert); }
+.kpi-reste.negatif .valeur { color: var(--rouge); }
+.kpi-reste .valeur { font-size: 1.75rem; }
+@media (max-width: 900px) { .kpi-reste { grid-column: 1 / -1; order: -1; } }
+
+/* Alertes */
+.alertes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.alerte {
+  display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: 12px;
+  border: 1px solid; font-size: .92rem;
+}
+.alerte.danger { background: var(--rouge-soft); border-color: color-mix(in srgb, var(--rouge) 40%, transparent); }
+.alerte.attention { background: var(--orange-soft); border-color: color-mix(in srgb, var(--orange) 40%, transparent); }
+.alerte.info { background: var(--primary-soft); border-color: color-mix(in srgb, var(--primary) 35%, transparent); }
+
+/* =========================================================
+   LISTES DE MOUVEMENTS
+   ========================================================= */
+.liste { list-style: none; margin: 0; padding: 0; }
+.ligne {
+  display: flex; align-items: center; gap: 10px; padding: 9px 4px;
+  border-top: 1px solid var(--border);
+}
+.ligne:first-child { border-top: 0; }
+.pastille {
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 18px;
+}
+.ligne-info { flex: 1; min-width: 0; }
+.ligne-titre { font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ligne-titre .texte { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.ligne-sous { color: var(--text-2); font-size: .82rem; }
+.ligne-montant { font-weight: 700; text-align: right; }
+.ligne-montant.plus { color: var(--vert); }
+.ligne-actions { display: flex; gap: 2px; }
+.ligne.payee .ligne-titre .texte { text-decoration: line-through; text-decoration-color: var(--text-3); color: var(--text-2); }
+.badge {
+  display: inline-flex; align-items: center; gap: 3px; font-size: .7rem; font-weight: 700; padding: 2px 7px;
+  border-radius: 999px; background: var(--surface-2); color: var(--text-2); white-space: nowrap;
+}
+.badge.retard { background: var(--rouge-soft); color: var(--rouge); }
+.badge.ajuste { background: var(--orange-soft); color: var(--orange); }
+.badge.recurrent { background: var(--primary-soft); color: var(--primary); }
+.case-payee { width: 20px; height: 20px; accent-color: var(--vert); cursor: pointer; flex: 0 0 auto; }
+.vide { text-align: center; color: var(--text-3); padding: 18px 8px; font-size: .92rem; }
+@media (max-width: 520px) {
+  .ligne { flex-wrap: wrap; }
+  .ligne-info { flex-basis: calc(100% - 100px); }
+  .ligne-montant { margin-left: auto; }
+  .pastille { width: 32px; height: 32px; font-size: 16px; }
+}
+
+/* Barre de recherche/filtre */
+.filtres { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.filtres input, .filtres select {
+  flex: 1 1 180px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+}
+
+/* =========================================================
+   BUDGETS / PROGRESSION
+   ========================================================= */
+.progression { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.progression > div { height: 100%; border-radius: 999px; background: var(--vert); transition: width .3s; }
+.progression.attention > div { background: var(--orange); }
+.progression.danger > div { background: var(--rouge); }
+.budget-ligne { padding: 8px 0; border-top: 1px solid var(--border); }
+.budget-ligne:first-child { border-top: 0; }
+.budget-ligne .haut { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: .9rem; }
+.budget-ligne .haut b { font-weight: 600; }
+
+/* =========================================================
+   GRAPHIQUES (SVG faits main)
+   ========================================================= */
+.graphique svg { width: 100%; height: auto; display: block; overflow: visible; }
+.graphique text { fill: var(--text-2); font-size: 10px; font-family: inherit; }
+.graphique .grille-ligne { stroke: var(--border); stroke-width: 1; }
+.graphique .axe-zero { stroke: var(--text-3); stroke-width: 1; }
+.graphique .zone-survol { fill: transparent; cursor: pointer; }
+.graphique .zone-survol:hover { fill: color-mix(in srgb, var(--text) 5%, transparent); }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .85rem; color: var(--text-2); }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.donut-bloc { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.donut-bloc .graphique { flex: 0 0 170px; }
+.donut-legende { flex: 1; min-width: 180px; list-style: none; padding: 0; margin: 0; font-size: .88rem; }
+.donut-legende li { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.donut-legende li i { width: 10px; height: 10px; border-radius: 3px; flex: 0 0 auto; }
+.donut-legende .nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.donut-legende .pct { color: var(--text-3); width: 42px; text-align: right; }
+.infobulle {
+  position: fixed; z-index: 100; pointer-events: none; background: var(--text); color: var(--surface);
+  padding: 7px 10px; border-radius: 8px; font-size: .8rem; line-height: 1.4; max-width: 240px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.2); white-space: pre-line;
+}
+
+/* =========================================================
+   TABLEAUX
+   ========================================================= */
+.tableau-conteneur { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-2); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface-2); }
+tr.selection { background: var(--primary-soft); }
+tfoot td { font-weight: 700; border-bottom: 0; }
+.pos { color: var(--vert); font-weight: 600; }
+.neg { color: var(--rouge); font-weight: 600; }
+
+/* Épargne */
+.epargne-total { font-size: 2.2rem; font-weight: 800; margin: 4px 0 2px; }
+.objectif-info { display: flex; justify-content: space-between; font-size: .88rem; color: var(--text-2); margin: 10px 0 6px; }
+.progression.grande { height: 14px; }
+
+/* Catégories */
+.cat-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.cat-item { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.cat-item .ligne-info { min-width: 0; }
+
+/* Réglages */
+.reglage { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.reglage:first-of-type { border-top: 0; }
+.reglage .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Accueil vide */
+.bienvenue { text-align: center; padding: 28px 16px; }
+.bienvenue .grand { font-size: 44px; }
+.bienvenue p { color: var(--text-2); max-width: 520px; margin: 8px auto 16px; }
+
+/* =========================================================
+   FENÊTRES MODALES
+   ========================================================= */
+.modal-fond {
+  position: fixed; inset: 0; z-index: 50; background: rgba(10, 12, 20, .5);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  animation: apparition .15s ease-out;
+}
+.modal-fond.dialogue { z-index: 60; }
+.modal {
+  background: var(--surface); border-radius: 18px; width: 100%; max-width: 480px; max-height: calc(100vh - 32px);
+  overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,.3); border: 1px solid var(--border);
+  animation: montee .18s ease-out;
+}
+.modal-entete { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 6px; }
+.modal-entete h2 { font-size: 1.15rem; }
+.modal-corps { padding: 8px 18px 4px; }
+.modal-pied { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 18px 18px; flex-wrap: wrap; }
+.modal-pied.vertical { flex-direction: column; }
+.modal-pied.vertical .btn { width: 100%; padding: 11px; }
+@keyframes apparition { from { opacity: 0; } }
+@keyframes montee { from { transform: translateY(14px); opacity: 0; } }
+@media (max-width: 520px) {
+  .modal-fond { align-items: flex-end; padding: 0; }
+  .modal { border-radius: 18px 18px 0 0; max-height: 92vh; }
+}
+.champ { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.champ label { font-weight: 600; font-size: .88rem; }
+.champ input[type="text"], .champ input[type="number"], .champ input[type="date"], .champ select {
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); width: 100%;
+}
+.champ input:focus, .champ select:focus, .filtres input:focus, .filtres select:focus {
+  outline: 2px solid color-mix(in srgb, var(--primary) 55%, transparent); outline-offset: 1px; border-color: var(--primary);
+}
+.champ .aide { font-size: .8rem; color: var(--text-3); }
+.champs-ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.case { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); cursor: pointer; margin-bottom: 12px; }
+.case input { width: 18px; height: 18px; accent-color: var(--primary); }
+.choix-emoji { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.choix-emoji button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-size: 17px; }
+.choix-emoji button:hover { background: var(--surface-2); }
+.couleur-ligne { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.couleur-ligne input[type="color"] { width: 46px; height: 38px; border: 1px solid var(--border); border-radius: 10px; padding: 3px; background: var(--surface); cursor: pointer; }
+.couleur-ligne button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--border); cursor: pointer; }
+.segment { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); padding: 4px; border-radius: 12px; gap: 4px; margin-bottom: 12px; }
+.segment label { text-align: center; padding: 8px; border-radius: 9px; cursor: pointer; font-weight: 600; color: var(--text-2); }
+.segment input { display: none; }
+.segment input:checked + span { color: var(--text); }
+.segment label:has(input:checked) { background: var(--surface); box-shadow: var(--ombre); color: var(--text); }
+
+/* Notification (toast) */
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 90;
+  background: var(--text); color: var(--surface); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .9rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25); animation: montee .2s ease-out;
+}
+</style>
+</head>
+<body>
+
+<!-- ============ EN-TÊTE ============ -->
+<header class="entete">
+  <div class="entete-haut">
+    <div class="logo"><span>€</span><span>Mon Budget</span></div>
+    <div class="selecteur-mois" aria-label="Sélection du mois">
+      <button class="btn-icone bordure" data-action="mois-precedent" title="Mois précédent" aria-label="Mois précédent">‹</button>
+      <select id="choix-mois" aria-label="Mois"></select>
+      <select id="choix-annee" aria-label="Année"></select>
+      <button class="btn-icone bordure" data-action="mois-suivant" title="Mois suivant" aria-label="Mois suivant">›</button>
+      <button class="btn btn-petit" data-action="mois-actuel" title="Revenir au mois en cours">Aujourd'hui</button>
+    </div>
+    <button class="btn-icone bordure" data-action="basculer-theme" id="btn-theme" title="Mode sombre / clair" aria-label="Changer de thème">🌙</button>
+  </div>
+  <nav class="onglets" role="tablist">
+    <button class="onglet actif" data-action="onglet" data-onglet="mois">📅 Mois</button>
+    <button class="onglet" data-action="onglet" data-onglet="epargne">🐷 Épargne</button>
+    <button class="onglet" data-action="onglet" data-onglet="historique">📊 Historique</button>
+    <button class="onglet" data-action="onglet" data-onglet="categories">🏷️ Catégories</button>
+    <button class="onglet" data-action="onglet" data-onglet="reglages">⚙️ Réglages</button>
+  </nav>
+</header>
+
+<main id="contenu"></main>
+
+<!-- Fenêtre modale principale (formulaires) -->
+<div id="modal-fond" class="modal-fond cache">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titre">
+    <div class="modal-entete">
+      <h2 id="modal-titre"></h2>
+      <button class="btn-icone" data-action="fermer-modal" aria-label="Fermer">✕</button>
+    </div>
+    <form id="modal-form" novalidate>
+      <div class="modal-corps" id="modal-corps"></div>
+      <div class="modal-pied">
+        <button type="button" class="btn" data-action="fermer-modal">Annuler</button>
+        <button type="submit" class="btn btn-primaire" id="modal-valider">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Boîte de dialogue (confirmations / choix) – s'affiche au-dessus des formulaires -->
+<div id="dialogue-fond" class="modal-fond dialogue cache">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dialogue-titre" style="max-width:400px">
+    <div class="modal-entete"><h2 id="dialogue-titre"></h2></div>
+    <div class="modal-corps" id="dialogue-message"></div>
+    <div class="modal-pied vertical" id="dialogue-boutons"></div>
+  </div>
+</div>
+
+<input type="file" id="fichier-import" accept=".json,application/json" class="cache">
+<div id="infobulle" class="infobulle cache"></div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   1. UTILITAIRES (formats, dates, identifiants)
+   ========================================================= */
+const CLE_STOCKAGE = 'budget-mensuel-v1';
+const formatEuro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+const formatEuroCompact = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 1 });
+const eur = n => formatEuro.format(n || 0);
+const eurCompact = n => formatEuroCompact.format(n || 0);
+const pad = n => String(n).padStart(2, '0');
+const arrondi = n => Math.round(n * 100) / 100;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+/** Échappe le texte saisi par l'utilisateur avant de l'insérer dans le HTML */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/** Date du jour au format AAAA-MM-JJ (heure locale) */
+function aujourdhui() {
+  const d = new Date();
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+/** Clé de mois « AAAA-MM » d'une date */
+const moisDe = date => date.slice(0, 7);
+const moisActuel = () => moisDe(aujourdhui());
+
+/** Décale un mois « AAAA-MM » de n mois (positif ou négatif) */
+function decalerMois(m, n) {
+  const [a, mo] = m.split('-').map(Number);
+  const t = a * 12 + (mo - 1) + n;
+  return `${Math.floor(t / 12)}-${pad((t % 12) + 1)}`;
+}
+function joursDansMois(m) {
+  const [a, mo] = m.split('-').map(Number);
+  return new Date(a, mo, 0).getDate();
+}
+const majuscule = s => s.charAt(0).toUpperCase() + s.slice(1);
+/** « décembre 2026 » ou « déc. 26 » */
+function nomMois(m, court = false) {
+  const [a, mo] = m.split('-').map(Number);
+  const opts = court ? { month: 'short', year: '2-digit' } : { month: 'long', year: 'numeric' };
+  return majuscule(new Date(a, mo - 1, 1).toLocaleDateString('fr-FR', opts));
+}
+/** « 16/12/2026 » */
+function dateFr(s) {
+  const [a, m, j] = s.split('-').map(Number);
+  return new Date(a, m - 1, j).toLocaleDateString('fr-FR');
+}
+/** Convertit une saisie (« 12,50 » ou « 12.5 ») en nombre */
+function lireMontant(v) {
+  const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.'));
+  return isNaN(n) ? NaN : arrondi(n);
+}
+/** Liste des mois de debut à fin inclus */
+function listeMois(debut, fin) {
+  const res = [];
+  for (let m = debut; m <= fin; m = decalerMois(m, 1)) res.push(m);
+  return res;
+}
+
+/* =========================================================
+   2. DONNÉES : état par défaut, chargement, sauvegarde
+   ========================================================= */
+const CATEGORIES_DEFAUT = [
+  // Entrées
+  { id: 'c-salaire', nom: 'Salaire', icone: '💼', couleur: '#008a17', type: 'entree' },
+  { id: 'c-aides', nom: 'Aides', icone: '🤝', couleur: '#257de0', type: 'entree' },
+  { id: 'c-ventes', nom: 'Ventes', icone: '🏷️', couleur: '#f2a600', type: 'entree' },
+  { id: 'c-rembours', nom: 'Remboursements', icone: '↩️', couleur: '#6a4ce2', type: 'entree' },
+  { id: 'c-autre-entree', nom: 'Autre entrée', icone: '➕', couleur: '#7a8194', type: 'entree' },
+  // Dépenses
+  { id: 'c-logement', nom: 'Logement', icone: '🏠', couleur: '#257de0', type: 'depense', budget: null },
+  { id: 'c-credits', nom: 'Crédits', icone: '💳', couleur: '#6a4ce2', type: 'depense', budget: null },
+  { id: 'c-assurances', nom: 'Assurances', icone: '🛡️', couleur: '#00b894', type: 'depense', budget: null },
+  { id: 'c-abonnements', nom: 'Abonnements', icone: '📺', couleur: '#ee7fac', type: 'depense', budget: null },
+  { id: 'c-energie', nom: 'Énergie', icone: '⚡', couleur: '#f2a600', type: 'depense', budget: null },
+  { id: 'c-courses', nom: 'Courses', icone: '🛒', couleur: '#f47230', type: 'depense', budget: 400 },
+  { id: 'c-transport', nom: 'Transport', icone: '⛽', couleur: '#008a17', type: 'depense', budget: 150 },
+  { id: 'c-loisirs', nom: 'Loisirs', icone: '🎉', couleur: '#d6336c', type: 'depense', budget: 120 },
+  { id: 'c-restaurant', nom: 'Restaurants', icone: '🍽️', couleur: '#b8860b', type: 'depense', budget: 80 },
+  { id: 'c-sante', nom: 'Santé', icone: '💊', couleur: '#1098ad', type: 'depense', budget: null },
+  { id: 'c-shopping', nom: 'Shopping', icone: '👕', couleur: '#9c36b5', type: 'depense', budget: null },
+  { id: 'c-autre-depense', nom: 'Autre dépense', icone: '📦', couleur: '#7a8194', type: 'depense', budget: null },
+];
+
+function etatParDefaut() {
+  return {
+    version: 1,
+    reglages: { theme: 'auto', seuilAlerte: 100, objectifEpargne: 5000, epargneInitiale: 0 },
+    categories: structuredClone(CATEGORIES_DEFAUT),
+    /* Séries récurrentes : entrées récurrentes (nature 'entree') et dépenses obligatoires (nature 'fixe').
+       { id, nature, libelle, categorieId, jour, debut:'AAAA-MM', fin:null|'AAAA-MM',
+         historique:[{depuis:'AAAA-MM', montant}],   // changements de montant « ce mois et les suivants »
+         exceptions:{'AAAA-MM': {montant} | {supprime:true}} }  // ajustements « ce mois seulement » */
+    series: [],
+    entrees: [],      // entrées ponctuelles { id, libelle, montant, date, categorieId }
+    variables: [],    // dépenses variables  { id, libelle, montant, date, categorieId }
+    paiements: {},    // { 'AAAA-MM': { idSerie: true } } – cases « payée »
+    mouvements: [],   // épargne manuelle { id, type:'versement'|'retrait', libelle, montant, date }
+  };
+}
+
+let etat = charger();
+let moisSel = moisActuel();     // mois affiché
+let ongletActif = 'mois';
+const filtre = { texte: '', categorie: '' }; // recherche des dépenses
+
+function charger() {
+  try {
+    const brut = localStorage.getItem(CLE_STOCKAGE);
+    if (brut) return normaliser(JSON.parse(brut));
+  } catch (e) { console.warn('Lecture impossible, données réinitialisées', e); }
+  return etatParDefaut();
+}
+/** Complète un état importé/ancien avec les champs manquants */
+function normaliser(d) {
+  const base = etatParDefaut();
+  const res = { ...base, ...d, reglages: { ...base.reglages, ...(d.reglages || {}) } };
+  for (const k of ['categories', 'series', 'entrees', 'variables', 'mouvements']) if (!Array.isArray(res[k])) res[k] = base[k];
+  if (!res.categories.length) res.categories = base.categories;
+  if (typeof res.paiements !== 'object' || !res.paiements) res.paiements = {};
+  res.series.forEach(s => { s.exceptions ||= {}; s.historique ||= []; });
+  return res;
+}
+/** Sauvegarde automatique dans le navigateur */
+function sauver() {
+  try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etat)); }
+  catch (e) { toast('⚠️ Sauvegarde locale impossible'); }
+}
+
+/* =========================================================
+   3. CALCULS (séries récurrentes, totaux, épargne)
+   ========================================================= */
+const categorie = id => etat.categories.find(c => c.id === id) || { nom: 'Sans catégorie', icone: '❔', couleur: '#7a8194', type: 'depense' };
+const categoriesDe = type => etat.categories.filter(c => c.type === type);
+const trouverSerie = id => etat.series.find(s => s.id === id);
+
+/** Montant de base d'une série pour un mois (hors exception ponctuelle) */
+function montantBase(s, m) {
+  let montant = 0;
+  for (const h of s.historique) if (h.depuis <= m) montant = h.montant; // historique trié par date
+  return montant;
+}
+
+/** Occurrence d'une série récurrente pour un mois donné (ou null si absente) */
+function occurrence(s, m) {
+  if (m < s.debut || (s.fin && m > s.fin)) return null;
+  const ex = s.exceptions[m];
+  if (ex && ex.supprime) return null;
+  const ajuste = !!(ex && ex.montant != null);
+  const jour = Math.min(s.jour, joursDansMois(m));
+  return {
+    id: s.id, serie: true, nature: s.nature, libelle: s.libelle, categorieId: s.categorieId,
+    montant: ajuste ? ex.montant : montantBase(s, m), jour, date: `${m}-${pad(jour)}`, ajuste,
+    payee: !!(etat.paiements[m] && etat.paiements[m][s.id]),
+  };
+}
+
+const somme = (liste, f = x => x.montant) => arrondi(liste.reduce((t, x) => t + f(x), 0));
+
+/** Toutes les données calculées d'un mois */
+function donneesMois(m) {
+  const entrees = [
+    ...etat.entrees.filter(e => moisDe(e.date) === m).map(e => ({ ...e, serie: false })),
+    ...etat.series.filter(s => s.nature === 'entree').map(s => occurrence(s, m)).filter(Boolean),
+  ].sort((a, b) => a.date.localeCompare(b.date));
+  const fixes = etat.series.filter(s => s.nature === 'fixe').map(s => occurrence(s, m)).filter(Boolean)
+    .sort((a, b) => a.jour - b.jour || a.libelle.localeCompare(b.libelle));
+  const variables = etat.variables.filter(v => moisDe(v.date) === m).sort((a, b) => b.date.localeCompare(a.date));
+  const totalEntrees = somme(entrees), totalFixes = somme(fixes), totalVariables = somme(variables);
+  return {
+    entrees, fixes, variables, totalEntrees, totalFixes, totalVariables,
+    reste: arrondi(totalEntrees - totalFixes - totalVariables),
+    fixesPayes: somme(fixes.filter(f => f.payee)),
+  };
+}
+
+/** Plage de mois prise en compte pour l'épargne et l'historique */
+function plageMois() {
+  let min = moisActuel(), max = moisActuel();
+  for (const s of etat.series) if (s.debut < min) min = s.debut;
+  for (const x of [...etat.entrees, ...etat.variables, ...etat.mouvements]) {
+    const m = moisDe(x.date);
+    if (m < min) min = m;
+    if (m > max) max = m;
+  }
+  return listeMois(min, max);
+}
+
+/** Évolution de l'épargne : reste de chaque mois + mouvements manuels, cumulés */
+function historiqueEpargne() {
+  let cumul = etat.reglages.epargneInitiale || 0;
+  return plageMois().map(m => {
+    const d = donneesMois(m);
+    const manuel = somme(etat.mouvements.filter(x => moisDe(x.date) === m), x => x.type === 'retrait' ? -x.montant : x.montant);
+    cumul = arrondi(cumul + d.reste + manuel);
+    return { mois: m, ...d, manuel, cumul };
+  });
+}
+
+/** Dépenses (fixes + variables) d'un mois regroupées par catégorie */
+function depensesParCategorie(d) {
+  const tot = {};
+  for (const x of [...d.fixes, ...d.variables]) tot[x.categorieId] = (tot[x.categorieId] || 0) + x.montant;
+  return Object.entries(tot).map(([id, v]) => ({ id, valeur: arrondi(v), cat: categorie(id) })).sort((a, b) => b.valeur - a.valeur);
+}
+
+/* =========================================================
+   4. OPÉRATIONS SUR LES SÉRIES RÉCURRENTES
+   ========================================================= */
+function creerSerie(nature, { libelle, montant, categorieId, jour, debut }) {
+  etat.series.push({ id: uid(), nature, libelle, categorieId, jour, debut, fin: null, historique: [{ depuis: debut, montant }], exceptions: {} });
+}
+
+/** Applique un nouveau montant : 'mois' = ce mois seul, 'suivants' = ce mois et tous les suivants */
+function appliquerMontant(s, m, montant, portee) {
+  if (portee === 'mois') {
+    s.exceptions[m] = { montant };
+  } else {
+    s.historique = s.historique.filter(h => h.depuis < m);
+    s.historique.push({ depuis: m, montant });
+    // Les ajustements ponctuels à partir de ce mois sont remplacés par le nouveau montant
+    for (const k of Object.keys(s.exceptions)) if (k >= m && s.exceptions[k].montant != null) delete s.exceptions[k];
+  }
+}
+
+/** Supprime une série : 'mois' = ce mois seul, 'suivants' = ce mois et les suivants */
+function supprimerSerie(s, m, portee) {
+  if (portee === 'mois') { s.exceptions[m] = { supprime: true }; return; }
+  if (m <= s.debut) etat.series = etat.series.filter(x => x !== s);
+  else s.fin = decalerMois(m, -1);
+}
+
+/** Demande la portée d'une modification / suppression */
+function demanderPortee(action, nomElement) {
+  return choisir({
+    titre: action === 'suppr' ? 'Supprimer l\'élément récurrent' : 'Appliquer le nouveau montant',
+    message: action === 'suppr'
+      ? `« ${esc(nomElement)} » se répète chaque mois. Que voulez-vous supprimer ?`
+      : `« ${esc(nomElement)} » se répète chaque mois. À quels mois appliquer ce nouveau montant ?`,
+    boutons: [
+      { libelle: `${nomMois(moisSel)} uniquement`, valeur: 'mois', style: action === 'suppr' ? 'btn-danger' : 'btn-primaire' },
+      { libelle: `${nomMois(moisSel)} et tous les mois suivants`, valeur: 'suivants', style: action === 'suppr' ? 'btn-danger' : 'btn-primaire' },
+      { libelle: 'Annuler', valeur: null },
+    ],
+  });
+}
+
+/* =========================================================
+   5. MODALES, DIALOGUES, NOTIFICATIONS, INFOBULLES
+   ========================================================= */
+const $ = sel => document.querySelector(sel);
+let validationModal = null;
+
+/** Ouvre un formulaire modal ; valider(FormData) renvoie false pour garder la fenêtre ouverte */
+function ouvrirFormulaire({ titre, html, valider, texteBouton = 'Enregistrer', apresOuverture }) {
+  $('#modal-titre').textContent = titre;
+  $('#modal-corps').innerHTML = html;
+  $('#modal-valider').textContent = texteBouton;
+  validationModal = valider;
+  $('#modal-fond').classList.remove('cache');
+  apresOuverture?.();
+  setTimeout(() => $('#modal-corps').querySelector('input:not([type=hidden]):not([type=radio]), select')?.focus(), 50);
+}
+function fermerModal() {
+  $('#modal-fond').classList.add('cache');
+  validationModal = null;
+}
+$('#modal-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validationModal) return;
+  const resultat = await validationModal(new FormData(e.target));
+  if (resultat !== false) fermerModal();
+});
+
+/** Boîte de choix renvoyant une promesse (valeur du bouton cliqué) */
+function choisir({ titre, message, boutons }) {
+  return new Promise(resoudre => {
+    $('#dialogue-titre').textContent = titre;
+    $('#dialogue-message').innerHTML = `<p style="margin:0;color:var(--text-2)">${message}</p>`;
+    const zone = $('#dialogue-boutons');
+    zone.innerHTML = '';
+    boutons.forEach(b => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'btn ' + (b.style || '');
+      el.textContent = b.libelle;
+      el.onclick = () => { $('#dialogue-fond').classList.add('cache'); resoudre(b.valeur); };
+      zone.appendChild(el);
+    });
+    $('#dialogue-fond').classList.remove('cache');
+    zone.querySelector('button')?.focus();
+  });
+}
+/** Confirmation avant suppression */
+const confirmer = (message, titre = 'Confirmer la suppression', libelle = 'Supprimer') =>
+  choisir({ titre, message, boutons: [{ libelle, valeur: true, style: 'btn-danger' }, { libelle: 'Annuler', valeur: false }] });
+
+let minuteurToast;
+function toast(texte) {
+  document.querySelector('.toast')?.remove();
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = texte;
+  document.body.appendChild(el);
+  clearTimeout(minuteurToast);
+  minuteurToast = setTimeout(() => el.remove(), 2400);
+}
+
+/* Infobulles des graphiques : tout élément portant data-tip */
+const bulle = $('#infobulle');
+function placerBulle(x, y) {
+  const r = bulle.getBoundingClientRect();
+  let gauche = x + 14, haut = y + 14;
+  if (gauche + r.width > innerWidth - 8) gauche = x - r.width - 14;
+  if (haut + r.height > innerHeight - 8) haut = y - r.height - 14;
+  bulle.style.left = Math.max(8, gauche) + 'px';
+  bulle.style.top = Math.max(8, haut) + 'px';
+}
+document.addEventListener('pointermove', e => {
+  const cible = e.target.closest?.('[data-tip]');
+  if (!cible) { bulle.classList.add('cache'); return; }
+  bulle.textContent = cible.dataset.tip;
+  bulle.classList.remove('cache');
+  placerBulle(e.clientX, e.clientY);
+});
+document.addEventListener('pointerleave', () => bulle.classList.add('cache'));
+
+/* =========================================================
+   6. GRAPHIQUES SVG (sans bibliothèque)
+   ========================================================= */
+/** Arrondit un maximum à une valeur « ronde » pour les axes */
+function pasRond(v) {
+  if (v <= 0) return 1;
+  const p = 10 ** Math.floor(Math.log10(v));
+  const n = v / p;
+  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+}
+/** Barre aux coins supérieurs arrondis */
+function cheminBarre(x, y, l, h, r = 4) {
+  if (h <= 0) return '';
+  r = Math.min(r, h, l / 2);
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + l - r}Q${x + l},${y} ${x + l},${y + r}V${y + h}Z`;
+}
+
+/** Camembert (anneau) des dépenses par catégorie */
+function graphiqueAnneau(parts) {
+  const total = parts.reduce((t, p) => t + p.valeur, 0);
+  const T = 170, cx = T / 2, cy = T / 2, R = 80, r = 52;
+  const point = (a, rayon) => `${(cx + rayon * Math.cos(a)).toFixed(2)},${(cy + rayon * Math.sin(a)).toFixed(2)}`;
+  const arc = (a0, a1) => {
+    const grand = a1 - a0 > Math.PI ? 1 : 0;
+    return `M${point(a0, R)}A${R},${R} 0 ${grand} 1 ${point(a1, R)}L${point(a1, r)}A${r},${r} 0 ${grand} 0 ${point(a0, r)}Z`;
+  };
+  let a = -Math.PI / 2, chemins = '';
+  for (const p of parts) {
+    const da = (p.valeur / total) * Math.PI * 2;
+    const tip = `${p.cat.icone} ${p.cat.nom}\n${eur(p.valeur)} · ${(p.valeur / total * 100).toFixed(1).replace('.', ',')} %`;
+    const d = da >= Math.PI * 2 - 1e-6 ? arc(a, a + Math.PI) + arc(a + Math.PI, a + Math.PI * 2 - 1e-4) : arc(a, a + da);
+    chemins += `<path d="${d}" fill="${esc(p.cat.couleur)}" stroke="var(--surface)" stroke-width="2" data-tip="${esc(tip)}" style="cursor:pointer"/>`;
+    a += da;
+  }
+  return `<div class="graphique"><svg viewBox="0 0 ${T} ${T}" role="img" aria-label="Répartition des dépenses par catégorie">
+    ${chemins}
+    <text x="${cx}" y="${cy - 4}" text-anchor="middle" style="font-size:10px">Total</text>
+    <text x="${cx}" y="${cy + 13}" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--text)">${esc(eurCompact(total))}</text>
+  </svg></div>`;
+}
+
+/** Barres groupées : entrées vs dépenses */
+function graphiqueBarres(donnees) {
+  const L = 680, H = 260, m = { g: 58, d: 10, h: 12, b: 30 };
+  const pl = L - m.g - m.d, ph = H - m.h - m.b;
+  const pas = pasRond(Math.max(1, ...donnees.flatMap(x => [x.entrees, x.depenses])) / 4);
+  const max = pas * 4;
+  const y = v => m.h + ph - (v / max) * ph;
+  const col = pl / donnees.length;
+  const lb = Math.max(4, Math.min(18, (col - 10) / 2));
+  let svg = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = pas * i;
+    svg += `<line class="${i === 0 ? 'axe-zero' : 'grille-ligne'}" x1="${m.g}" x2="${L - m.d}" y1="${y(v)}" y2="${y(v)}"/>
+            <text x="${m.g - 8}" y="${y(v) + 4}" text-anchor="end">${esc(eurCompact(v))}</text>`;
+  }
+  donnees.forEach((x, i) => {
+    const cx = m.g + col * i + col / 2;
+    svg += `<path d="${cheminBarre(cx - lb - 1, y(x.entrees), lb, y(0) - y(x.entrees))}" fill="var(--serie-entrees)"/>
+            <path d="${cheminBarre(cx + 1, y(x.depenses), lb, y(0) - y(x.depenses))}" fill="var(--serie-depenses)"/>
+            <text x="${cx}" y="${H - 10}" text-anchor="middle">${esc(nomMois(x.mois, true))}</text>`;
+    const solde = arrondi(x.entrees - x.depenses);
+    const tip = `${nomMois(x.mois)}\nEntrées : ${eur(x.entrees)}\nDépenses : ${eur(x.depenses)}\nReste : ${eur(solde)}`;
+    svg += `<rect class="zone-survol" x="${m.g + col * i}" y="${m.h}" width="${col}" height="${ph}" rx="6" data-tip="${esc(tip)}" data-action="aller-mois" data-mois="${x.mois}"/>`;
+  });
+  return `<div class="graphique"><svg viewBox="0 0 ${L} ${H}" role="img" aria-label="Entrées et dépenses par mois">${svg}</svg></div>
+    <div class="legende"><span><i style="background:var(--serie-entrees)"></i>Entrées</span><span><i style="background:var(--serie-depenses)"></i>Dépenses</span></div>`;
+}
+
+/** Courbe d'évolution de l'épargne cumulée */
+function graphiqueCourbe(points) {
+  const L = 680, H = 240, m = { g: 62, d: 14, h: 14, b: 30 };
+  const pl = L - m.g - m.d, ph = H - m.h - m.b;
+  const valeurs = points.map(p => p.cumul);
+  let mini = Math.min(0, ...valeurs), maxi = Math.max(0, ...valeurs);
+  const pas = pasRond((maxi - mini || 1) / 4);
+  mini = Math.floor(mini / pas) * pas; maxi = Math.ceil(maxi / pas) * pas;
+  if (maxi === mini) maxi = mini + pas;
+  const y = v => m.h + ph - ((v - mini) / (maxi - mini)) * ph;
+  const n = points.length;
+  const x = i => n === 1 ? m.g + pl / 2 : m.g + (i / (n - 1)) * pl;
+  let svg = '';
+  for (let v = mini; v <= maxi + 1e-9; v += pas) {
+    svg += `<line class="${Math.abs(v) < 1e-9 ? 'axe-zero' : 'grille-ligne'}" x1="${m.g}" x2="${L - m.d}" y1="${y(v)}" y2="${y(v)}"/>
+            <text x="${m.g - 8}" y="${y(v) + 4}" text-anchor="end">${esc(eurCompact(v))}</text>`;
+  }
+  const ligne = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.cumul).toFixed(1)}`).join('');
+  if (n > 1) {
+    svg += `<path d="${ligne}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z" fill="var(--serie-epargne)" opacity=".12"/>`;
+    svg += `<path d="${ligne}" fill="none" stroke="var(--serie-epargne)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  const etiquetteTous = Math.ceil(n / 12); // évite les chevauchements d'étiquettes
+  points.forEach((p, i) => {
+    svg += `<circle cx="${x(i)}" cy="${y(p.cumul)}" r="4" fill="var(--serie-epargne)" stroke="var(--surface)" stroke-width="2"/>`;
+    if (i % etiquetteTous === 0 || i === n - 1) svg += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${esc(nomMois(p.mois, true))}</text>`;
+    const largeur = n === 1 ? pl : pl / (n - 1);
+    const tip = `${nomMois(p.mois)}\nReste du mois : ${eur(p.reste)}${p.manuel ? `\nMouvements manuels : ${eur(p.manuel)}` : ''}\nÉpargne cumulée : ${eur(p.cumul)}`;
+    svg += `<rect class="zone-survol" x="${x(i) - largeur / 2}" y="${m.h}" width="${largeur}" height="${ph}" data-tip="${esc(tip)}"/>`;
+  });
+  return `<div class="graphique"><svg viewBox="0 0 ${L} ${H}" role="img" aria-label="Évolution de l'épargne cumulée">${svg}</svg></div>`;
+}
+
+/* =========================================================
+   7. FRAGMENTS D'INTERFACE RÉUTILISABLES
+   ========================================================= */
+function pastille(cat) {
+  return `<span class="pastille" style="background:${esc(cat.couleur)}22;color:${esc(cat.couleur)}">${esc(cat.icone)}</span>`;
+}
+function optionsCategories(type, selection) {
+  return categoriesDe(type).map(c => `<option value="${c.id}" ${c.id === selection ? 'selected' : ''}>${esc(c.icone)} ${esc(c.nom)}</option>`).join('');
+}
+/** Date proposée par défaut dans les formulaires : aujourd'hui si on est sur le mois en cours, sinon le 1er du mois */
+const dateParDefaut = () => moisDe(aujourdhui()) === moisSel ? aujourdhui() : `${moisSel}-01`;
+
+/** Une ligne de liste (entrée, dépense fixe ou variable) */
+function ligneMouvement(x, genre) {
+  const cat = categorie(x.categorieId);
+  const badges = [];
+  if (x.serie && genre === 'entree') badges.push('<span class="badge recurrent">🔁 récurrente</span>');
+  if (x.ajuste) badges.push('<span class="badge ajuste">montant ajusté ce mois</span>');
+  if (genre === 'fixe' && !x.payee) {
+    const auj = aujourdhui();
+    if (x.date < auj) badges.push('<span class="badge retard">⚠ non payée</span>');
+  }
+  const sous = genre === 'fixe' ? `${esc(cat.nom)} · échéance le ${x.jour}` : `${esc(cat.nom)} · ${dateFr(x.date)}`;
+  const caseP = genre === 'fixe'
+    ? `<input type="checkbox" class="case-payee" data-change="payer" data-id="${x.id}" ${x.payee ? 'checked' : ''} title="Marquer comme payée" aria-label="Payée">`
+    : '';
+  return `<li class="ligne ${x.payee ? 'payee' : ''}">
+    ${caseP}${pastille(cat)}
+    <div class="ligne-info">
+      <div class="ligne-titre"><span class="texte">${esc(x.libelle)}</span>${badges.join('')}</div>
+      <div class="ligne-sous">${sous}</div>
+    </div>
+    <div class="ligne-montant num ${genre === 'entree' ? 'plus' : ''}">${genre === 'entree' ? '+' : '−'} ${eur(x.montant)}</div>
+    <div class="ligne-actions">
+      <button class="btn-icone" data-action="modifier-${genre}" data-id="${x.id}" data-serie="${x.serie ? 1 : 0}" title="Modifier" aria-label="Modifier">✏️</button>
+      <button class="btn-icone" data-action="supprimer-${genre}" data-id="${x.id}" data-serie="${x.serie ? 1 : 0}" title="Supprimer" aria-label="Supprimer">🗑️</button>
+    </div>
+  </li>`;
+}
+
+/** Applique la recherche et le filtre par catégorie aux dépenses */
+function filtrer(liste) {
+  const t = filtre.texte.trim().toLowerCase();
+  return liste.filter(x =>
+    (!filtre.categorie || x.categorieId === filtre.categorie) &&
+    (!t || x.libelle.toLowerCase().includes(t) || categorie(x.categorieId).nom.toLowerCase().includes(t) || String(x.montant).includes(t.replace(',', '.'))));
+}
+
+/* =========================================================
+   8. VUES (une fonction par onglet)
+   ========================================================= */
+
+/* ---------- Onglet « Mois » ---------- */
+function vueMois() {
+  const d = donneesMois(moisSel);
+  const r = etat.reglages;
+  const aucuneDonnee = !etat.series.length && !etat.entrees.length && !etat.variables.length;
+  const parCat = depensesParCategorie(d);
+
+  // Alertes : reste sous le seuil + budgets dépassés
+  const alertes = [];
+  if ((d.totalEntrees || d.totalFixes || d.totalVariables) && d.reste < (r.seuilAlerte ?? 0)) {
+    alertes.push(`<div class="alerte danger">🚨 <div><b>Attention :</b> le reste du mois (${eur(d.reste)}) est inférieur à votre seuil d'alerte de ${eur(r.seuilAlerte)}.</div></div>`);
+  }
+  for (const c of categoriesDe('depense')) {
+    if (!c.budget) continue;
+    const dep = parCat.find(p => p.id === c.id)?.valeur || 0;
+    if (dep > c.budget) alertes.push(`<div class="alerte attention">${esc(c.icone)} <div>Budget <b>${esc(c.nom)}</b> dépassé : ${eur(dep)} dépensés pour ${eur(c.budget)} prévus (+${eur(dep - c.budget)}).</div></div>`);
+  }
+
+  const fixesF = filtrer(d.fixes), variablesF = filtrer(d.variables);
+  const filtreActif = filtre.texte || filtre.categorie;
+  const nbPayees = d.fixes.filter(f => f.payee).length;
+
+  // Budgets prévisionnels
+  const budgets = categoriesDe('depense').filter(c => c.budget > 0).map(c => {
+    const dep = parCat.find(p => p.id === c.id)?.valeur || 0;
+    const pct = dep / c.budget * 100;
+    const classe = pct > 100 ? 'danger' : pct >= 85 ? 'attention' : '';
+    return `<div class="budget-ligne">
+      <div class="haut"><b>${esc(c.icone)} ${esc(c.nom)}</b><span class="num">${eur(dep)} / ${eur(c.budget)}</span></div>
+      <div class="progression ${classe}" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><div style="width:${Math.min(100, pct)}%"></div></div>
+      <div class="sous-texte" style="margin-top:4px;font-size:.8rem">${pct > 100 ? `Dépassement de ${eur(dep - c.budget)}` : `Reste ${eur(c.budget - dep)} (${Math.round(pct)} % utilisé)`}</div>
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="titre-page">
+    <div><h1>${nomMois(moisSel)}</h1><p>Vue d'ensemble de votre budget du mois</p></div>
+  </div>
+
+  ${aucuneDonnee ? `<div class="carte bienvenue" style="margin-bottom:16px">
+      <div class="grand">👋</div><h2>Bienvenue dans votre gestionnaire de budget</h2>
+      <p>Commencez par ajouter vos entrées d'argent et vos dépenses obligatoires : elles seront reportées automatiquement chaque mois. Vous pouvez aussi charger un exemple pour découvrir l'application.</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primaire" data-action="ajouter-entree">＋ Ajouter une entrée</button>
+        <button class="btn" data-action="charger-exemple">✨ Charger un exemple</button>
+      </div></div>` : ''}
+
+  <section class="synthese">
+    <div class="carte kpi"><div class="etiquette">💰 Entrées</div><div class="valeur num" style="color:var(--vert)">${eur(d.totalEntrees)}</div><div class="detail">${d.entrees.length} entrée(s)</div></div>
+    <div class="carte kpi"><div class="etiquette">📌 Dépenses obligatoires</div><div class="valeur num">${eur(d.totalFixes)}</div><div class="detail">${nbPayees}/${d.fixes.length} payée(s) · reste à payer ${eur(d.totalFixes - d.fixesPayes)}</div></div>
+    <div class="carte kpi"><div class="etiquette">🛍️ Dépenses variables</div><div class="valeur num">${eur(d.totalVariables)}</div><div class="detail">${d.variables.length} dépense(s)</div></div>
+    <div class="carte kpi kpi-reste ${d.reste >= 0 ? 'positif' : 'negatif'}"><div class="etiquette">${d.reste >= 0 ? '✅' : '⛔'} Reste du mois</div><div class="valeur num">${eur(d.reste)}</div><div class="detail">Entrées − obligatoires − variables</div></div>
+  </section>
+
+  ${alertes.length ? `<div class="alertes">${alertes.join('')}</div>` : ''}
+
+  <div class="grille grille-2">
+    <div class="pile">
+      <section class="carte">
+        <div class="carte-entete"><h2>💰 Entrées d'argent</h2><button class="btn btn-primaire btn-petit" data-action="ajouter-entree">＋ Ajouter</button></div>
+        ${d.entrees.length ? `<ul class="liste">${d.entrees.map(x => ligneMouvement(x, 'entree')).join('')}</ul>` : '<div class="vide">Aucune entrée ce mois-ci.</div>'}
+      </section>
+
+      <div class="filtres" role="search">
+        <input type="search" id="recherche" placeholder="🔍 Rechercher une dépense (libellé, catégorie, montant)…" value="${esc(filtre.texte)}">
+        <select id="filtre-cat"><option value="">Toutes les catégories</option>${optionsCategories('depense', filtre.categorie)}</select>
+      </div>
+
+      <section class="carte">
+        <div class="carte-entete"><h2>📌 Dépenses obligatoires</h2><button class="btn btn-primaire btn-petit" data-action="ajouter-fixe">＋ Ajouter</button></div>
+        <p class="sous-texte" style="margin:-4px 0 8px">Reportées automatiquement chaque mois. Cochez la case une fois payée.</p>
+        ${fixesF.length ? `<ul class="liste">${fixesF.map(x => ligneMouvement(x, 'fixe')).join('')}</ul>` : `<div class="vide">${filtreActif && d.fixes.length ? 'Aucun résultat pour ce filtre.' : 'Aucune dépense obligatoire.'}</div>`}
+      </section>
+
+      <section class="carte">
+        <div class="carte-entete"><h2>🛍️ Dépenses variables</h2><button class="btn btn-primaire btn-petit" data-action="ajouter-variable">＋ Ajouter</button></div>
+        ${variablesF.length ? `<ul class="liste">${variablesF.map(x => ligneMouvement(x, 'variable')).join('')}</ul>` : `<div class="vide">${filtreActif && d.variables.length ? 'Aucun résultat pour ce filtre.' : 'Aucune dépense variable ce mois-ci.'}</div>`}
+        ${filtreActif ? `<p class="sous-texte" style="margin:8px 0 0">Total filtré (obligatoires + variables) : <b class="num">${eur(somme(fixesF) + somme(variablesF))}</b></p>` : ''}
+      </section>
+    </div>
+
+    <div class="pile">
+      <section class="carte">
+        <div class="carte-entete"><h2>🥧 Dépenses par catégorie</h2></div>
+        ${parCat.length ? `<div class="donut-bloc">${graphiqueAnneau(parCat)}
+          <ul class="donut-legende">${parCat.map(p => `<li><i style="background:${esc(p.cat.couleur)}"></i><span class="nom">${esc(p.cat.icone)} ${esc(p.cat.nom)}</span><span class="num">${eur(p.valeur)}</span><span class="pct num">${Math.round(p.valeur / (d.totalFixes + d.totalVariables) * 100)} %</span></li>`).join('')}</ul>
+        </div>` : '<div class="vide">Aucune dépense à afficher.</div>'}
+      </section>
+
+      <section class="carte">
+        <div class="carte-entete"><h2>🎯 Budgets prévisionnels</h2><button class="btn btn-petit" data-action="onglet" data-onglet="categories">Gérer</button></div>
+        ${budgets || '<div class="vide">Aucun budget défini. Ajoutez un budget mensuel à vos catégories de dépenses dans l\'onglet « Catégories ».</div>'}
+      </section>
+    </div>
+  </div>`;
+}
+
+/* ---------- Onglet « Épargne » ---------- */
+function vueEpargne() {
+  const hist = historiqueEpargne();
+  const r = etat.reglages;
+  const total = hist.length ? hist[hist.length - 1].cumul : r.epargneInitiale;
+  const objectif = r.objectifEpargne || 0;
+  const pct = objectif > 0 ? Math.max(0, total / objectif * 100) : 0;
+  const mouvements = [...etat.mouvements].sort((a, b) => b.date.localeCompare(a.date));
+  const totalRestes = somme(hist, h => h.reste);
+  const totalManuel = somme(hist, h => h.manuel);
+
+  return `
+  <div class="titre-page">
+    <div><h1>Épargne</h1><p>Le reste de chaque mois s'ajoute automatiquement à votre épargne cumulée.</p></div>
+    <button class="btn btn-primaire" data-action="ajouter-mouvement">＋ Versement / retrait</button>
+  </div>
+
+  <div class="grille grille-2-egal" style="margin-bottom:16px">
+    <section class="carte">
+      <div class="etiquette sous-texte" style="font-weight:600">🐷 Épargne cumulée totale</div>
+      <div class="epargne-total num" style="color:${total >= 0 ? 'var(--vert)' : 'var(--rouge)'}">${eur(total)}</div>
+      <div class="sous-texte">Solde de départ ${eur(r.epargneInitiale)} · restes mensuels ${eur(totalRestes)} · mouvements manuels ${eur(totalManuel)}</div>
+      <div class="sous-texte" style="margin-top:4px">Calculée sur ${hist.length} mois, de ${nomMois(hist[0]?.mois || moisActuel())} à ${nomMois(hist[hist.length - 1]?.mois || moisActuel())}.</div>
+    </section>
+    <section class="carte">
+      <div class="carte-entete"><h2>🎯 Objectif d'épargne</h2><button class="btn btn-petit" data-action="modifier-objectif">Modifier</button></div>
+      ${objectif > 0 ? `
+        <div class="objectif-info"><span class="num">${eur(total)}</span><span class="num">${eur(objectif)}</span></div>
+        <div class="progression grande ${pct >= 100 ? '' : pct < 25 ? 'attention' : ''}" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><div style="width:${Math.min(100, pct)}%"></div></div>
+        <p class="sous-texte" style="margin:8px 0 0">${pct >= 100 ? '🎉 Objectif atteint, bravo !' : `${Math.round(pct)} % atteint · il manque <b class="num">${eur(objectif - total)}</b>`}</p>`
+      : '<div class="vide">Aucun objectif défini.</div>'}
+    </section>
+  </div>
+
+  <section class="carte" style="margin-bottom:16px">
+    <div class="carte-entete"><h2>📈 Évolution de l'épargne cumulée</h2></div>
+    ${graphiqueCourbe(hist)}
+  </section>
+
+  <div class="grille grille-2-egal">
+    <section class="carte">
+      <div class="carte-entete"><h2>🗓️ Historique mois par mois</h2></div>
+      <div class="tableau-conteneur"><table>
+        <thead><tr><th>Mois</th><th>Reste</th><th>Manuel</th><th>Cumul</th></tr></thead>
+        <tbody>${[...hist].reverse().map(h => `<tr data-action="aller-mois" data-mois="${h.mois}" class="${h.mois === moisSel ? 'selection' : ''}">
+          <td>${nomMois(h.mois)}</td>
+          <td class="num ${h.reste >= 0 ? 'pos' : 'neg'}">${eur(h.reste)}</td>
+          <td class="num">${h.manuel ? eur(h.manuel) : '—'}</td>
+          <td class="num"><b>${eur(h.cumul)}</b></td></tr>`).join('')}</tbody>
+      </table></div>
+    </section>
+    <section class="carte">
+      <div class="carte-entete"><h2>✍️ Versements et retraits manuels</h2><button class="btn btn-primaire btn-petit" data-action="ajouter-mouvement">＋ Ajouter</button></div>
+      ${mouvements.length ? `<ul class="liste">${mouvements.map(x => `<li class="ligne">
+        <span class="pastille" style="background:${x.type === 'retrait' ? 'var(--rouge-soft)' : 'var(--vert-soft)'}">${x.type === 'retrait' ? '📤' : '📥'}</span>
+        <div class="ligne-info"><div class="ligne-titre"><span class="texte">${esc(x.libelle)}</span></div><div class="ligne-sous">${x.type === 'retrait' ? 'Retrait' : 'Versement'} · ${dateFr(x.date)}</div></div>
+        <div class="ligne-montant num ${x.type === 'retrait' ? '' : 'plus'}" style="${x.type === 'retrait' ? 'color:var(--rouge)' : ''}">${x.type === 'retrait' ? '−' : '+'} ${eur(x.montant)}</div>
+        <div class="ligne-actions">
+          <button class="btn-icone" data-action="modifier-mouvement" data-id="${x.id}" aria-label="Modifier">✏️</button>
+          <button class="btn-icone" data-action="supprimer-mouvement" data-id="${x.id}" aria-label="Supprimer">🗑️</button>
+        </div></li>`).join('')}</ul>` : '<div class="vide">Aucun mouvement manuel. Utilisez-les pour un versement exceptionnel, des intérêts ou un retrait.</div>'}
+    </section>
+  </div>`;
+}
+
+/* ---------- Onglet « Historique » ---------- */
+function vueHistorique() {
+  const hist = historiqueEpargne();
+  // 12 mois se terminant au mois sélectionné
+  const douze = listeMois(decalerMois(moisSel, -11), moisSel).map(m => {
+    const d = donneesMois(m);
+    return { mois: m, entrees: d.totalEntrees, depenses: arrondi(d.totalFixes + d.totalVariables) };
+  });
+  const tot = k => somme(hist, h => h[k]);
+  return `
+  <div class="titre-page">
+    <div><h1>Historique</h1><p>Tous vos mois en un coup d'œil. Cliquez sur un mois pour l'ouvrir.</p></div>
+    <button class="btn" data-action="export-csv">⬇️ Exporter en CSV</button>
+  </div>
+  <section class="carte" style="margin-bottom:16px">
+    <div class="carte-entete"><h2>📊 Entrées vs dépenses sur 12 mois</h2><span class="sous-texte">${nomMois(douze[0].mois)} → ${nomMois(moisSel)}</span></div>
+    ${graphiqueBarres(douze)}
+  </section>
+  <section class="carte">
+    <div class="tableau-conteneur"><table>
+      <thead><tr><th>Mois</th><th>Entrées</th><th>Obligatoires</th><th>Variables</th><th>Reste</th><th>Épargne cumulée</th></tr></thead>
+      <tbody>${[...hist].reverse().map(h => `<tr data-action="aller-mois" data-mois="${h.mois}" class="${h.mois === moisSel ? 'selection' : ''}">
+        <td>${nomMois(h.mois)}${h.mois === moisActuel() ? ' <span class="badge recurrent">en cours</span>' : ''}</td>
+        <td class="num">${eur(h.totalEntrees)}</td>
+        <td class="num">${eur(h.totalFixes)}</td>
+        <td class="num">${eur(h.totalVariables)}</td>
+        <td class="num ${h.reste >= 0 ? 'pos' : 'neg'}">${eur(h.reste)}</td>
+        <td class="num"><b>${eur(h.cumul)}</b></td></tr>`).join('')}</tbody>
+      <tfoot><tr><td>Total</td><td class="num">${eur(tot('totalEntrees'))}</td><td class="num">${eur(tot('totalFixes'))}</td><td class="num">${eur(tot('totalVariables'))}</td>
+        <td class="num ${tot('reste') >= 0 ? 'pos' : 'neg'}">${eur(tot('reste'))}</td><td class="num">${eur(hist[hist.length - 1]?.cumul)}</td></tr></tfoot>
+    </table></div>
+  </section>`;
+}
+
+/* ---------- Onglet « Catégories » ---------- */
+function vueCategories() {
+  const bloc = (type, titre) => `
+    <section class="carte" style="margin-bottom:16px">
+      <div class="carte-entete"><h2>${titre}</h2><button class="btn btn-primaire btn-petit" data-action="ajouter-categorie" data-type="${type}">＋ Nouvelle catégorie</button></div>
+      <div class="cat-grille">${categoriesDe(type).map(c => `
+        <div class="cat-item">${pastille(c)}
+          <div class="ligne-info"><div class="ligne-titre"><span class="texte">${esc(c.nom)}</span></div>
+            <div class="ligne-sous">${type === 'depense' ? (c.budget ? `Budget : ${eur(c.budget)} / mois` : 'Pas de budget') : '&nbsp;'}</div></div>
+          <div class="ligne-actions">
+            <button class="btn-icone" data-action="modifier-categorie" data-id="${c.id}" aria-label="Modifier">✏️</button>
+            <button class="btn-icone" data-action="supprimer-categorie" data-id="${c.id}" aria-label="Supprimer">🗑️</button>
+          </div></div>`).join('')}</div>
+    </section>`;
+  return `<div class="titre-page"><div><h1>Catégories</h1><p>Personnalisez noms, icônes, couleurs et budgets mensuels prévisionnels.</p></div></div>
+    ${bloc('entree', '💰 Catégories d\'entrées')}${bloc('depense', '💸 Catégories de dépenses')}`;
+}
+
+/* ---------- Onglet « Réglages » ---------- */
+function vueReglages() {
+  const r = etat.reglages;
+  return `<div class="titre-page"><div><h1>Réglages</h1><p>Apparence, alertes et gestion de vos données.</p></div></div>
+  <div class="grille grille-2-egal">
+    <section class="carte">
+      <div class="carte-entete"><h2>🎨 Apparence et alertes</h2></div>
+      <div class="reglage"><div><b>Thème</b><div class="sous-texte">Clair, sombre ou selon votre appareil</div></div>
+        <select id="reglage-theme" class="btn">
+          <option value="auto" ${r.theme === 'auto' ? 'selected' : ''}>Automatique</option>
+          <option value="light" ${r.theme === 'light' ? 'selected' : ''}>Clair</option>
+          <option value="dark" ${r.theme === 'dark' ? 'selected' : ''}>Sombre</option>
+        </select></div>
+      <div class="reglage"><div><b>Seuil d'alerte du reste</b><div class="sous-texte">Alerte si le reste du mois passe sous ce montant (actuellement ${eur(r.seuilAlerte)})</div></div>
+        <button class="btn" data-action="modifier-seuil">Modifier</button></div>
+      <div class="reglage"><div><b>Objectif et solde d'épargne de départ</b><div class="sous-texte">Objectif ${eur(r.objectifEpargne)} · départ ${eur(r.epargneInitiale)}</div></div>
+        <button class="btn" data-action="modifier-objectif">Modifier</button></div>
+    </section>
+    <section class="carte">
+      <div class="carte-entete"><h2>💾 Données</h2></div>
+      <p class="sous-texte" style="margin-top:0">Vos données sont enregistrées automatiquement dans ce navigateur (stockage local). Pensez à faire une sauvegarde JSON régulièrement.</p>
+      <div class="reglage"><div><b>Export CSV</b><div class="sous-texte">Toutes les opérations, lisible dans Excel / LibreOffice</div></div><button class="btn" data-action="export-csv">⬇️ CSV</button></div>
+      <div class="reglage"><div><b>Sauvegarde complète</b><div class="sous-texte">Fichier JSON à conserver</div></div><button class="btn" data-action="export-json">⬇️ Sauvegarder</button></div>
+      <div class="reglage"><div><b>Restauration</b><div class="sous-texte">Remplace les données actuelles par un fichier JSON</div></div><button class="btn" data-action="import-json">⬆️ Restaurer</button></div>
+      <div class="reglage"><div><b>Données d'exemple</b><div class="sous-texte">Remplace tout par un jeu de démonstration</div></div><button class="btn" data-action="charger-exemple">✨ Charger</button></div>
+      <div class="reglage"><div><b>Tout effacer</b><div class="sous-texte">Supprime définitivement toutes les données</div></div><button class="btn btn-danger" data-action="reinitialiser">Réinitialiser</button></div>
+    </section>
+  </div>`;
+}
+
+/* =========================================================
+   9. RENDU GLOBAL
+   ========================================================= */
+const VUES = { mois: vueMois, epargne: vueEpargne, historique: vueHistorique, categories: vueCategories, reglages: vueReglages };
+
+function render() {
+  // Conserve le focus/curseur de la recherche pendant la saisie
+  const focusRecherche = document.activeElement?.id === 'recherche' ? document.activeElement.selectionStart : null;
+  $('#contenu').innerHTML = VUES[ongletActif]();
+  document.querySelectorAll('.onglet').forEach(o => o.classList.toggle('actif', o.dataset.onglet === ongletActif));
+  majSelecteurMois();
+  if (focusRecherche !== null) { const el = $('#recherche'); el.focus(); el.setSelectionRange(focusRecherche, focusRecherche); }
+  bulle.classList.add('cache');
+}
+
+/** Remplit les listes déroulantes de mois / année */
+function majSelecteurMois() {
+  const [a, m] = moisSel.split('-').map(Number);
+  const selM = $('#choix-mois'), selA = $('#choix-annee');
+  if (!selM.options.length) {
+    for (let i = 1; i <= 12; i++) selM.add(new Option(majuscule(new Date(2000, i - 1, 1).toLocaleDateString('fr-FR', { month: 'long' })), pad(i)));
+  }
+  const plage = plageMois();
+  const aMin = Math.min(+plage[0].slice(0, 4), a) - 1, aMax = Math.max(+plage[plage.length - 1].slice(0, 4), a) + 2;
+  selA.innerHTML = '';
+  for (let y = aMin; y <= aMax; y++) selA.add(new Option(y, y));
+  selM.value = pad(m);
+  selA.value = a;
+}
+
+/* ---------- Thème ---------- */
+const requeteSombre = matchMedia('(prefers-color-scheme: dark)');
+function appliquerTheme() {
+  const t = etat.reglages.theme === 'auto' ? (requeteSombre.matches ? 'dark' : 'light') : etat.reglages.theme;
+  document.documentElement.dataset.theme = t;
+  $('#btn-theme').textContent = t === 'dark' ? '☀️' : '🌙';
+}
+requeteSombre.addEventListener('change', appliquerTheme);
+
+/* =========================================================
+   10. FORMULAIRES (ajout / modification)
+   ========================================================= */
+const champTexte = (nom, label, valeur = '', attrs = '') =>
+  `<div class="champ"><label for="f-${nom}">${label}</label><input type="text" id="f-${nom}" name="${nom}" value="${esc(valeur)}" ${attrs}></div>`;
+const champMontant = (valeur = '') =>
+  `<div class="champ"><label for="f-montant">Montant (€)</label><input type="text" id="f-montant" name="montant" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${valeur === '' ? '' : String(valeur).replace('.', ',')}" required></div>`;
+const champDate = (valeur, attrs = '') =>
+  `<div class="champ"><label for="f-date">Date</label><input type="date" id="f-date" name="date" value="${valeur}" required ${attrs}></div>`;
+const champCategorie = (type, sel) =>
+  `<div class="champ"><label for="f-cat">Catégorie</label><select id="f-cat" name="categorieId">${optionsCategories(type, sel)}</select></div>`;
+
+/** Vérifie les champs communs ; renvoie null si invalide */
+function lireChamps(fd, avecDate = true) {
+  const libelle = String(fd.get('libelle') || '').trim();
+  const montant = lireMontant(fd.get('montant'));
+  const date = fd.get('date');
+  if (!libelle) { toast('Veuillez saisir un libellé'); return null; }
+  if (!(montant > 0)) { toast('Veuillez saisir un montant supérieur à 0'); return null; }
+  if (avecDate && !date) { toast('Veuillez choisir une date'); return null; }
+  return { libelle, montant, date, categorieId: fd.get('categorieId') };
+}
+function signalerAutreMois(date) {
+  if (date && moisDe(date) !== moisSel) toast(`Enregistré dans ${nomMois(moisDe(date))}`);
+}
+
+/* ---------- Entrées d'argent ---------- */
+function formulaireEntree(item) {
+  const estSerie = item?.serie;
+  const bornes = estSerie ? `min="${moisSel}-01" max="${moisSel}-${pad(joursDansMois(moisSel))}"` : '';
+  ouvrirFormulaire({
+    titre: item ? 'Modifier l\'entrée' : 'Nouvelle entrée d\'argent',
+    html: `${champTexte('libelle', 'Libellé', item?.libelle, 'placeholder="Ex. : Salaire, CAF, vente Leboncoin…" maxlength="80" required')}
+      <div class="champs-ligne">${champMontant(item?.montant ?? '')}${champDate(item?.date || dateParDefaut(), bornes)}</div>
+      ${champCategorie('entree', item?.categorieId)}
+      <label class="case"><input type="checkbox" name="recurrente" ${estSerie ? 'checked disabled' : ''}>
+        <span><b>🔁 Récurrente</b><br><span class="sous-texte">${estSerie ? 'Reportée chaque mois. Pour l\'arrêter, supprimez-la « ce mois et les suivants ».' : 'Reporter automatiquement sur les mois suivants (même jour, montant modifiable mois par mois).'}</span></span></label>`,
+    valider: async fd => {
+      const v = lireChamps(fd);
+      if (!v) return false;
+      const jour = +v.date.slice(8);
+      if (!item) {
+        if (fd.get('recurrente')) creerSerie('entree', { ...v, jour, debut: moisDe(v.date) });
+        else etat.entrees.push({ id: uid(), ...v });
+        signalerAutreMois(v.date);
+      } else if (estSerie) {
+        const s = trouverSerie(item.id);
+        if (v.montant !== item.montant) {
+          const portee = await demanderPortee('modif', v.libelle);
+          if (!portee) return false;
+          appliquerMontant(s, moisSel, v.montant, portee);
+        }
+        Object.assign(s, { libelle: v.libelle, categorieId: v.categorieId, jour });
+      } else {
+        const e = etat.entrees.find(x => x.id === item.id);
+        if (fd.get('recurrente')) { // transformation en entrée récurrente
+          etat.entrees = etat.entrees.filter(x => x !== e);
+          creerSerie('entree', { ...v, jour, debut: moisDe(v.date) });
+        } else Object.assign(e, v);
+        signalerAutreMois(v.date);
+      }
+      sauver(); render(); toast('✅ Entrée enregistrée');
+    },
+  });
+}
+
+/* ---------- Dépenses obligatoires ---------- */
+function formulaireFixe(item) {
+  ouvrirFormulaire({
+    titre: item ? 'Modifier la dépense obligatoire' : 'Nouvelle dépense obligatoire',
+    html: `${champTexte('libelle', 'Libellé', item?.libelle, 'placeholder="Ex. : Loyer, crédit auto, assurance…" maxlength="80" required')}
+      <div class="champs-ligne">${champMontant(item?.montant ?? '')}
+        <div class="champ"><label for="f-jour">Jour d'échéance</label><input type="number" id="f-jour" name="jour" min="1" max="31" value="${item ? trouverSerie(item.id).jour : 5}" required></div></div>
+      ${champCategorie('depense', item?.categorieId)}
+      <p class="sous-texte" style="margin:0 0 8px">${item ? 'Le libellé, la catégorie et le jour s\'appliquent à tous les mois. Pour le montant, vous choisirez la période.' : `Elle sera reportée automatiquement à partir de ${nomMois(moisSel)}.`}</p>`,
+    valider: async fd => {
+      const v = lireChamps(fd, false);
+      if (!v) return false;
+      const jour = Math.round(+fd.get('jour'));
+      if (!(jour >= 1 && jour <= 31)) { toast('Le jour doit être compris entre 1 et 31'); return false; }
+      if (!item) creerSerie('fixe', { ...v, jour, debut: moisSel });
+      else {
+        const s = trouverSerie(item.id);
+        if (v.montant !== item.montant) {
+          const portee = await demanderPortee('modif', v.libelle);
+          if (!portee) return false;
+          appliquerMontant(s, moisSel, v.montant, portee);
+        }
+        Object.assign(s, { libelle: v.libelle, categorieId: v.categorieId, jour });
+      }
+      sauver(); render(); toast('✅ Dépense obligatoire enregistrée');
+    },
+  });
+}
+
+/* ---------- Dépenses variables ---------- */
+function formulaireVariable(item) {
+  ouvrirFormulaire({
+    titre: item ? 'Modifier la dépense' : 'Nouvelle dépense variable',
+    html: `${champTexte('libelle', 'Libellé', item?.libelle, 'placeholder="Ex. : Courses Carrefour, plein d\'essence…" maxlength="80" required')}
+      <div class="champs-ligne">${champMontant(item?.montant ?? '')}${champDate(item?.date || dateParDefaut())}</div>
+      ${champCategorie('depense', item?.categorieId || 'c-courses')}`,
+    valider: fd => {
+      const v = lireChamps(fd);
+      if (!v) return false;
+      if (item) Object.assign(etat.variables.find(x => x.id === item.id), v);
+      else etat.variables.push({ id: uid(), ...v });
+      signalerAutreMois(v.date);
+      sauver(); render(); toast('✅ Dépense enregistrée');
+    },
+  });
+}
+
+/* ---------- Mouvements d'épargne ---------- */
+function formulaireMouvement(item) {
+  const type = item?.type || 'versement';
+  ouvrirFormulaire({
+    titre: item ? 'Modifier le mouvement' : 'Versement ou retrait d\'épargne',
+    html: `<div class="segment">
+        <label><input type="radio" name="type" value="versement" ${type === 'versement' ? 'checked' : ''}><span>📥 Versement</span></label>
+        <label><input type="radio" name="type" value="retrait" ${type === 'retrait' ? 'checked' : ''}><span>📤 Retrait</span></label></div>
+      ${champTexte('libelle', 'Libellé', item?.libelle, 'placeholder="Ex. : Prime, intérêts, achat voiture…" maxlength="80" required')}
+      <div class="champs-ligne">${champMontant(item?.montant ?? '')}${champDate(item?.date || aujourdhui())}</div>`,
+    valider: fd => {
+      const v = lireChamps(fd);
+      if (!v) return false;
+      const m = { libelle: v.libelle, montant: v.montant, date: v.date, type: fd.get('type') };
+      if (item) Object.assign(etat.mouvements.find(x => x.id === item.id), m);
+      else etat.mouvements.push({ id: uid(), ...m });
+      sauver(); render(); toast('✅ Mouvement enregistré');
+    },
+  });
+}
+
+/* ---------- Catégories ---------- */
+const EMOJIS = ['💼','💶','🤝','🏷️','↩️','🎁','🏠','💳','🛡️','📺','⚡','💧','📱','🛒','⛽','🚗','🚆','🎉','🍽️','☕','💊','👕','👶','🐾','📚','🎓','✈️','🏋️','🎮','🔧','🧾','💡','📦','💰','❤️','➕'];
+const COULEURS = ['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#d6336c','#1098ad','#b8860b','#9c36b5','#7a8194'];
+
+function formulaireCategorie(cat, type) {
+  type = cat?.type || type;
+  ouvrirFormulaire({
+    titre: cat ? 'Modifier la catégorie' : `Nouvelle catégorie ${type === 'entree' ? 'd\'entrée' : 'de dépense'}`,
+    html: `${champTexte('nom', 'Nom', cat?.nom, 'maxlength="40" required placeholder="Ex. : Vacances"')}
+      <div class="champ"><label for="f-icone">Icône</label>
+        <input type="text" id="f-icone" name="icone" value="${esc(cat?.icone || '📦')}" maxlength="4" style="width:80px;font-size:20px;text-align:center">
+        <div class="choix-emoji">${EMOJIS.map(e => `<button type="button" data-emoji="${e}">${e}</button>`).join('')}</div></div>
+      <div class="champ"><label for="f-couleur">Couleur</label>
+        <div class="couleur-ligne"><input type="color" id="f-couleur" name="couleur" value="${esc(cat?.couleur || COULEURS[etat.categories.length % COULEURS.length])}">
+        ${COULEURS.map(c => `<button type="button" data-couleur="${c}" style="background:${c}" aria-label="Couleur ${c}"></button>`).join('')}</div></div>
+      ${type === 'depense' ? `<div class="champ"><label for="f-budget">Budget mensuel prévisionnel (€)</label>
+        <input type="text" id="f-budget" name="budget" inputmode="decimal" placeholder="Facultatif" value="${cat?.budget ? String(cat.budget).replace('.', ',') : ''}">
+        <span class="aide">Une alerte s'affiche si les dépenses du mois dépassent ce montant.</span></div>` : ''}`,
+    apresOuverture: () => {
+      $('#modal-corps').querySelectorAll('[data-emoji]').forEach(b => b.onclick = () => { $('#f-icone').value = b.dataset.emoji; });
+      $('#modal-corps').querySelectorAll('[data-couleur]').forEach(b => b.onclick = () => { $('#f-couleur').value = b.dataset.couleur; });
+    },
+    valider: fd => {
+      const nom = String(fd.get('nom') || '').trim();
+      if (!nom) { toast('Veuillez saisir un nom'); return false; }
+      const budget = lireMontant(fd.get('budget'));
+      const donnees = { nom, icone: String(fd.get('icone') || '📦').trim() || '📦', couleur: fd.get('couleur'), budget: budget > 0 ? budget : null };
+      if (cat) Object.assign(cat, donnees);
+      else etat.categories.push({ id: 'c-' + uid(), type, ...donnees });
+      sauver(); render(); toast('✅ Catégorie enregistrée');
+    },
+  });
+}
+
+/* ---------- Réglages simples ---------- */
+function formulaireObjectif() {
+  const r = etat.reglages;
+  ouvrirFormulaire({
+    titre: 'Objectif et solde de départ',
+    html: `<div class="champ"><label for="f-obj">Objectif d'épargne (€)</label><input type="number" id="f-obj" name="objectif" step="0.01" min="0" value="${r.objectifEpargne || ''}"></div>
+      <div class="champ"><label for="f-init">Épargne de départ (€)</label><input type="number" id="f-init" name="initiale" step="0.01" value="${r.epargneInitiale || 0}">
+      <span class="aide">Montant déjà épargné avant le premier mois suivi dans l'application.</span></div>`,
+    valider: fd => {
+      r.objectifEpargne = Math.max(0, lireMontant(fd.get('objectif')) || 0);
+      r.epargneInitiale = lireMontant(fd.get('initiale')) || 0;
+      sauver(); render(); toast('✅ Objectif mis à jour');
+    },
+  });
+}
+function formulaireSeuil() {
+  ouvrirFormulaire({
+    titre: 'Seuil d\'alerte',
+    html: `<div class="champ"><label for="f-seuil">Alerter si le reste du mois est inférieur à (€)</label>
+      <input type="number" id="f-seuil" name="seuil" step="0.01" value="${etat.reglages.seuilAlerte ?? 0}"></div>`,
+    valider: fd => {
+      const v = lireMontant(fd.get('seuil'));
+      etat.reglages.seuilAlerte = isNaN(v) ? 0 : v;
+      sauver(); render(); toast('✅ Seuil mis à jour');
+    },
+  });
+}
+
+/* =========================================================
+   11. EXPORT / IMPORT
+   ========================================================= */
+function telecharger(nomFichier, contenu, type) {
+  const url = URL.createObjectURL(new Blob([contenu], { type }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: nomFichier });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exporterCSV() {
+  const cel = v => `"${String(v).replace(/"/g, '""')}"`;
+  const nombre = n => String(n.toFixed(2)).replace('.', ',');
+  const lignes = [['Mois', 'Type', 'Date', 'Libellé', 'Catégorie', 'Montant (€)', 'Payée', 'Récurrente']];
+  for (const m of plageMois()) {
+    const d = donneesMois(m);
+    d.entrees.forEach(x => lignes.push([m, 'Entrée', dateFr(x.date), x.libelle, categorie(x.categorieId).nom, nombre(x.montant), '', x.serie ? 'oui' : 'non']));
+    d.fixes.forEach(x => lignes.push([m, 'Dépense obligatoire', dateFr(x.date), x.libelle, categorie(x.categorieId).nom, nombre(-x.montant), x.payee ? 'oui' : 'non', 'oui']));
+    d.variables.forEach(x => lignes.push([m, 'Dépense variable', dateFr(x.date), x.libelle, categorie(x.categorieId).nom, nombre(-x.montant), '', 'non']));
+  }
+  etat.mouvements.forEach(x => lignes.push([moisDe(x.date), x.type === 'retrait' ? 'Retrait épargne' : 'Versement épargne', dateFr(x.date), x.libelle, '', nombre(x.type === 'retrait' ? -x.montant : x.montant), '', '']));
+  // BOM UTF-8 + séparateur « ; » pour une ouverture directe dans Excel en français
+  telecharger(`budget-${aujourdhui()}.csv`, '\uFEFF' + lignes.map(l => l.map(cel).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
+  toast('📄 Export CSV téléchargé');
+}
+function exporterJSON() {
+  telecharger(`budget-sauvegarde-${aujourdhui()}.json`, JSON.stringify(etat, null, 2), 'application/json');
+  toast('💾 Sauvegarde téléchargée');
+}
+$('#fichier-import').addEventListener('change', async e => {
+  const fichier = e.target.files[0];
+  e.target.value = '';
+  if (!fichier) return;
+  try {
+    const d = JSON.parse(await fichier.text());
+    if (!d || typeof d !== 'object' || !Array.isArray(d.categories)) throw new Error('format');
+    if (!await confirmer('Les données actuelles seront remplacées par celles du fichier. Continuer ?', 'Restaurer une sauvegarde', 'Restaurer')) return;
+    etat = normaliser(d);
+    sauver(); appliquerTheme(); render(); toast('✅ Données restaurées');
+  } catch { toast('⚠️ Fichier invalide'); }
+});
+
+/* =========================================================
+   12. DONNÉES D'EXEMPLE
+   ========================================================= */
+function chargerExemple() {
+  const e = etatParDefaut();
+  e.reglages.theme = etat.reglages.theme;
+  etat = e;
+  const debut = decalerMois(moisActuel(), -5);
+  creerSerie('entree', { libelle: 'Salaire', montant: 2150, categorieId: 'c-salaire', jour: 28, debut });
+  creerSerie('entree', { libelle: 'Allocation CAF', montant: 145, categorieId: 'c-aides', jour: 5, debut });
+  const fixes = [['Loyer', 780, 'c-logement', 5], ['Crédit auto', 210, 'c-credits', 10], ['Assurance habitation', 24.9, 'c-assurances', 12],
+    ['Électricité', 82, 'c-energie', 8], ['Forfait mobile', 19.99, 'c-abonnements', 15], ['Box internet', 29.99, 'c-abonnements', 15],
+    ['Streaming vidéo', 13.49, 'c-abonnements', 20], ['Mutuelle', 48, 'c-sante', 3]];
+  fixes.forEach(([libelle, montant, categorieId, jour]) => creerSerie('fixe', { libelle, montant, categorieId, jour, debut }));
+  appliquerMontant(etat.series.find(s => s.libelle === 'Électricité'), decalerMois(debut, 3), 95, 'suivants');
+  // Générateur pseudo-aléatoire déterministe
+  let graine = 7;
+  const alea = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
+  const modeles = [['Courses supermarché', 'c-courses', 45, 95, 4], ['Plein d\'essence', 'c-transport', 50, 70, 2], ['Restaurant', 'c-restaurant', 25, 60, 1],
+    ['Cinéma / sortie', 'c-loisirs', 15, 45, 1], ['Pharmacie', 'c-sante', 8, 25, 1], ['Vêtements', 'c-shopping', 30, 80, 0.5]];
+  for (const m of listeMois(debut, moisActuel())) {
+    const maxJour = m === moisActuel() ? +aujourdhui().slice(8) : joursDansMois(m);
+    for (const [libelle, categorieId, min, max, nb] of modeles) {
+      const n = Math.floor(nb) + (alea() < nb % 1 ? 1 : 0);
+      for (let i = 0; i < n; i++) etat.variables.push({ id: uid(), libelle, categorieId, montant: arrondi(min + alea() * (max - min)), date: `${m}-${pad(1 + Math.floor(alea() * maxJour))}` });
+    }
+    // Les mois passés sont entièrement payés ; le mois courant jusqu'à aujourd'hui
+    etat.paiements[m] = {};
+    etat.series.filter(s => s.nature === 'fixe').forEach(s => { if (m < moisActuel() || s.jour <= maxJour) etat.paiements[m][s.id] = true; });
+  }
+  etat.entrees.push({ id: uid(), libelle: 'Vente vélo', montant: 120, date: `${decalerMois(moisActuel(), -2)}-14`, categorieId: 'c-ventes' });
+  etat.mouvements.push({ id: uid(), type: 'versement', libelle: 'Prime de fin d\'année', montant: 300, date: `${decalerMois(moisActuel(), -1)}-20` });
+  etat.reglages.epargneInitiale = 1200;
+  moisSel = moisActuel();
+  sauver(); render(); toast('✨ Exemple chargé');
+}
+
+/* =========================================================
+   13. GESTION DES ÉVÉNEMENTS (délégation)
+   ========================================================= */
+const instanceDe = (genre, id, serie) => {
+  if (serie === '1') return occurrence(trouverSerie(id), moisSel);
+  return (genre === 'entree' ? etat.entrees : etat.variables).find(x => x.id === id);
+};
+
+const ACTIONS = {
+  'onglet': d => { ongletActif = d.onglet; render(); scrollTo({ top: 0 }); },
+  'mois-precedent': () => { moisSel = decalerMois(moisSel, -1); render(); },
+  'mois-suivant': () => { moisSel = decalerMois(moisSel, 1); render(); },
+  'mois-actuel': () => { moisSel = moisActuel(); render(); },
+  'aller-mois': d => { moisSel = d.mois; ongletActif = 'mois'; render(); scrollTo({ top: 0 }); },
+  'basculer-theme': () => {
+    etat.reglages.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    appliquerTheme(); sauver(); if (ongletActif === 'reglages') render();
+  },
+  'fermer-modal': fermerModal,
+
+  'ajouter-entree': () => formulaireEntree(),
+  'modifier-entree': d => formulaireEntree(instanceDe('entree', d.id, d.serie)),
+  'supprimer-entree': async d => {
+    const x = instanceDe('entree', d.id, d.serie);
+    if (d.serie === '1') {
+      const portee = await demanderPortee('suppr', x.libelle);
+      if (!portee) return;
+      supprimerSerie(trouverSerie(d.id), moisSel, portee);
+    } else {
+      if (!await confirmer(`Supprimer l'entrée « ${esc(x.libelle)} » (${eur(x.montant)}) ?`)) return;
+      etat.entrees = etat.entrees.filter(e => e.id !== d.id);
+    }
+    sauver(); render(); toast('🗑️ Entrée supprimée');
+  },
+
+  'ajouter-fixe': () => formulaireFixe(),
+  'modifier-fixe': d => formulaireFixe(instanceDe('fixe', d.id, '1')),
+  'supprimer-fixe': async d => {
+    const s = trouverSerie(d.id);
+    const portee = await demanderPortee('suppr', s.libelle);
+    if (!portee) return;
+    supprimerSerie(s, moisSel, portee);
+    sauver(); render(); toast('🗑️ Dépense supprimée');
+  },
+
+  'ajouter-variable': () => formulaireVariable(),
+  'modifier-variable': d => formulaireVariable(instanceDe('variable', d.id, '0')),
+  'supprimer-variable': async d => {
+    const x = etat.variables.find(v => v.id === d.id);
+    if (!await confirmer(`Supprimer la dépense « ${esc(x.libelle)} » (${eur(x.montant)}) ?`)) return;
+    etat.variables = etat.variables.filter(v => v.id !== d.id);
+    sauver(); render(); toast('🗑️ Dépense supprimée');
+  },
+
+  'ajouter-mouvement': () => formulaireMouvement(),
+  'modifier-mouvement': d => formulaireMouvement(etat.mouvements.find(x => x.id === d.id)),
+  'supprimer-mouvement': async d => {
+    const x = etat.mouvements.find(v => v.id === d.id);
+    if (!await confirmer(`Supprimer le mouvement « ${esc(x.libelle)} » (${eur(x.montant)}) ?`)) return;
+    etat.mouvements = etat.mouvements.filter(v => v.id !== d.id);
+    sauver(); render(); toast('🗑️ Mouvement supprimé');
+  },
+
+  'ajouter-categorie': d => formulaireCategorie(null, d.type),
+  'modifier-categorie': d => formulaireCategorie(etat.categories.find(c => c.id === d.id)),
+  'supprimer-categorie': async d => {
+    const c = etat.categories.find(x => x.id === d.id);
+    const autres = categoriesDe(c.type).filter(x => x.id !== c.id);
+    if (!autres.length) { toast('Il faut garder au moins une catégorie de ce type'); return; }
+    // Catégorie de remplacement : « Autre … » si elle existe, sinon la première restante
+    const remplacement = autres.find(x => x.id.startsWith('c-autre')) || autres[0];
+    const utilisee = [...etat.series, ...etat.entrees, ...etat.variables].filter(x => x.categorieId === c.id).length;
+    const msg = `Supprimer la catégorie « ${esc(c.nom)} » ?` + (utilisee ? `<br><br>${utilisee} élément(s) l'utilisent : ils seront déplacés vers « ${esc(remplacement.nom)} ».` : '');
+    if (!await confirmer(msg)) return;
+    [...etat.series, ...etat.entrees, ...etat.variables].forEach(x => { if (x.categorieId === c.id) x.categorieId = remplacement.id; });
+    etat.categories = etat.categories.filter(x => x !== c);
+    if (filtre.categorie === c.id) filtre.categorie = '';
+    sauver(); render(); toast('🗑️ Catégorie supprimée');
+  },
+
+  'modifier-objectif': formulaireObjectif,
+  'modifier-seuil': formulaireSeuil,
+  'export-csv': exporterCSV,
+  'export-json': exporterJSON,
+  'import-json': () => $('#fichier-import').click(),
+  'charger-exemple': async () => {
+    const vide = !etat.series.length && !etat.entrees.length && !etat.variables.length && !etat.mouvements.length;
+    if (!vide && !await confirmer('Toutes vos données actuelles seront remplacées par un exemple. Continuer ?', 'Charger un exemple', 'Remplacer')) return;
+    chargerExemple();
+  },
+  'reinitialiser': async () => {
+    if (!await confirmer('Toutes vos données (entrées, dépenses, épargne, catégories) seront définitivement effacées. Pensez à faire une sauvegarde avant.', 'Tout effacer', 'Tout effacer')) return;
+    const theme = etat.reglages.theme;
+    etat = etatParDefaut(); etat.reglages.theme = theme;
+    sauver(); render(); toast('Données réinitialisées');
+  },
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if (!el || !ACTIONS[el.dataset.action]) return;
+  if (el.closest('#modal-fond') && el.dataset.action !== 'fermer-modal') return;
+  ACTIONS[el.dataset.action](el.dataset, el, e);
+});
+
+/* Cases « payée », thème et sélecteur de mois */
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.change === 'payer') {
+    const p = (etat.paiements[moisSel] ||= {});
+    if (t.checked) p[t.dataset.id] = true; else delete p[t.dataset.id];
+    sauver(); render();
+  } else if (t.id === 'reglage-theme') {
+    etat.reglages.theme = t.value; appliquerTheme(); sauver();
+  } else if (t.id === 'choix-mois' || t.id === 'choix-annee') {
+    moisSel = `${$('#choix-annee').value}-${$('#choix-mois').value}`; render();
+  } else if (t.id === 'filtre-cat') {
+    filtre.categorie = t.value; render();
+  }
+});
+/* Recherche instantanée */
+document.addEventListener('input', e => {
+  if (e.target.id === 'recherche') { filtre.texte = e.target.value; render(); }
+});
+
+/* Fermeture des fenêtres : clic sur le fond ou touche Échap */
+$('#modal-fond').addEventListener('mousedown', e => { if (e.target.id === 'modal-fond') fermerModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('#dialogue-fond').classList.contains('cache')) {
+    [...$('#dialogue-boutons').children].pop()?.click(); // dernier bouton = Annuler
+  } else if (!$('#modal-fond').classList.contains('cache')) fermerModal();
+});
+/* Raccourcis clavier : ← / → pour changer de mois (hors saisie) */
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+  if (!$('#modal-fond').classList.contains('cache') || !$('#dialogue-fond').classList.contains('cache')) return;
+  if (e.key === 'ArrowLeft') ACTIONS['mois-precedent']();
+  if (e.key === 'ArrowRight') ACTIONS['mois-suivant']();
+});
+
+/* =========================================================
+   14. DÉMARRAGE
+   ========================================================= */
+appliquerTheme();
+render();
+</script>
+</body>
+</html>
