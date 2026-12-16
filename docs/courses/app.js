@@ -15,7 +15,8 @@ const state = {
   memory: new Map(),    // clé -> { name, price, store, category, qty, count, lastUsed }
   storeFilter: null,    // null = tous, NO_STORE, ou nom du magasin
   backend: null,
-  status: 'loading'
+  status: 'loading',
+  pendingAdd: null      // article demandé par une autre application (?ajouter=…), ex. « Mon cycle »
 };
 
 // ---------- Utilitaires ----------
@@ -819,7 +820,7 @@ async function startList(code) {
   $('#demo-banner').hidden = isConfigured;
   render();
   const handlers = {
-    onItems: items => { state.items = items; render(); renderSuggestions(); },
+    onItems: items => { state.items = items; render(); renderSuggestions(); addPending(); },
     onMemory: mem => { state.memory = mem; renderSuggestions(); },
     onStatus: s => { state.status = s; renderTotals(); if (s === 'ok') $('#error-banner').hidden = true; },
     onError: showError
@@ -901,9 +902,34 @@ function bindEvents() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 }
 
+// Ajout demandé par une autre application du site via l'adresse « ?ajouter=Nom ».
+// Seul un nom d'article est reçu (ex. « Protections hygiéniques » depuis « Mon cycle ») :
+// aucune autre donnée ne transite. L'article n'est pas ajouté s'il est déjà dans la liste.
+function takePendingAdd() {
+  const url = new URL(location.href);
+  const name = (url.searchParams.get('ajouter') || '').trim().slice(0, 60);
+  if (url.searchParams.has('ajouter')) {
+    url.searchParams.delete('ajouter');
+    history.replaceState(history.state, '', url.pathname + url.search);
+  }
+  state.pendingAdd = name || null;
+}
+
+function addPending() {
+  const name = state.pendingAdd;
+  if (!name || !state.backend) return;
+  state.pendingAdd = null;
+  const existing = findOnList(name);
+  if (existing) { toast(`« ${existing.name} » est déjà dans la liste`); return; }
+  const mem = memoryFor(name);
+  addItem(mem ? { name, qty: mem.qty || 1, price: mem.price ?? null, store: mem.store || '', category: mem.category } : { name });
+  toast(`« ${name} » ajouté à la liste`);
+}
+
 function init() {
   applyTheme();
   bindEvents();
+  takePendingAdd();
   // Le code peut venir du lien partagé (?famille=CODE) ou de la mémoire du téléphone.
   const fromLink = normalizeCode(new URLSearchParams(location.search).get('famille'));
   const stored = normalizeCode(localStorage.getItem(LS_FAMILY));
