@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bébé au quotidien</title>
+  <meta name="description" content="Bibis, couches, sommeil et santé de bébé, partagés en direct entre nos deux téléphones.">
+  <meta name="theme-color" content="#fdf6f0">
+  <meta name="color-scheme" content="light dark">
+  <!-- iPhone : application plein écran depuis l'écran d'accueil -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Bébé">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Vue « nuit » appliquée avant l'affichage, pour ne pas être ébloui à 3 h du matin.
+    (function () {
+      var m = localStorage.getItem('bebe.nuit') || 'auto';
+      var h = new Date().getHours();
+      var on = m === 'on' || (m === 'auto' && (h >= 21 || h < 7));
+      document.documentElement.dataset.nuit = on ? '1' : '0';
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Premier lancement : saisir le code familial -->
+    <section id="screen-join" class="screen" hidden>
+      <div class="join-box">
+        <div class="join-logo" aria-hidden="true">🍼</div>
+        <h1>Bébé au quotidien</h1>
+        <p class="muted">Bibis, couches et dodos, sur vos deux téléphones, en direct.</p>
+        <div id="join-suggest"></div>
+        <form id="form-join" class="card" autocomplete="off">
+          <label for="join-code" class="label">Notre code familial</label>
+          <input id="join-code" class="input input-code" placeholder="ex. FRAISE-7K3P" autocapitalize="characters" spellcheck="false" maxlength="30">
+          <p class="hint">Le même code que la liste de courses. À taper une seule fois sur chaque téléphone.</p>
+          <button class="btn btn-primary btn-big" type="submit">Ouvrir</button>
+        </form>
+        <p id="join-error" class="error" role="alert" hidden></p>
+        <button id="btn-create" class="btn btn-ghost btn-big" type="button">Je n'ai pas de code : en créer un</button>
+      </div>
+    </section>
+
+    <!-- Application -->
+    <section id="screen-main" class="screen" hidden>
+      <header class="topbar">
+        <div id="kids" class="kids" aria-label="Choisir l'enfant"></div>
+        <button id="btn-nuit" class="nuit-btn" type="button" data-act="nuit-toggle" aria-label="Vue nuit">🌙</button>
+      </header>
+      <div id="banner" class="banner" role="alert" hidden></div>
+      <main id="view"></main>
+      <nav class="tabbar" aria-label="Menu">
+        <a href="#/" data-tab="home"><span aria-hidden="true">🏠</span>Accueil</a>
+        <a href="#/journal" data-tab="journal"><span aria-hidden="true">📋</span>Journal</a>
+        <a href="#/sante" data-tab="sante"><span aria-hidden="true">🩺</span>Santé</a>
+        <a href="#/stats" data-tab="stats"><span aria-hidden="true">📊</span>Stats</a>
+        <a href="#/reglages" data-tab="reglages"><span aria-hidden="true">⚙️</span>Réglages</a>
+      </nav>
+    </section>
+  </div>
+
+  <!-- Fenêtre du bas réutilisable (formulaires, confirmations) -->
+  <div id="sheet-backdrop" class="backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div id="sheet-content"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

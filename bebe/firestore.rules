@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Règles communes à « Nos courses », « Nos recettes », « Notre frigo », « Mon Garage »
+    // et « Bébé au quotidien » (même projet Firebase liste-courses-867a9).
+    // Ce fichier REMPLACE les règles publiées : il garde toutes les collections existantes
+    // et ajoute seulement « bebe ».
+    // Tout vit sous /familles/<CODE>/… :
+    //   articles, memoire                    → liste de courses
+    //   recettes, photos                     → carnet de recettes
+    //   inventaire, habitudes, historique    → inventaire du frigo et des placards
+    //   garage                               → Mon Garage (voitures, carnet d'entretien, rappels, papiers, photos)
+    //   bebe                                 → Bébé au quotidien (enfants, bibis, couches, sommeil, santé, rendez-vous, stock)
+    // Il faut connaître le code pour lire ou écrire : impossible de lister les codes des autres.
+    match /familles/{code}/{collectionName}/{docId} {
+      allow read, write: if request.auth != null
+        && code.size() >= 6
+        && collectionName in ['articles', 'memoire', 'recettes', 'photos', 'inventaire', 'habitudes', 'historique', 'garage', 'bebe'];
+    }
+  }
+}
