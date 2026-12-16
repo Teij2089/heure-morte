@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/widget_car"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mes Pleins"
+        android:textColor="@color/widget_accent"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widget_conso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="— L/100 km"
+        android:textColor="@color/widget_texte"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widget_prix"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dernier prix : —"
+        android:textColor="@color/widget_texte"
+        android:textSize="14sp" />
+</LinearLayout>
