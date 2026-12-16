@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Confidentialité : la page ne charge rien d'extérieur et ne peut se connecter à aucun serveur.
+       Les tâches restent dans le stockage local du téléphone. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ma To-Do</title>
+  <meta name="description" content="Ma liste de tâches : échéances, rappels, catégories et tâches récurrentes. Tout reste sur le téléphone.">
+  <meta name="theme-color" content="#f4f3f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121117" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ma To-Do">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="apparence.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="ligne-titre">
+        <h1 id="titre">Aujourd'hui</h1>
+        <button type="button" class="rond" data-action="recherche" aria-label="Rechercher" id="btn-recherche">🔍</button>
+        <button type="button" class="rond" data-action="reglages" aria-label="Réglages" id="btn-reglages">⚙️</button>
+      </div>
+      <div id="recherche-barre" class="recherche-barre" hidden>
+        <input type="search" id="recherche" class="saisie" placeholder="Rechercher une tâche…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher une tâche">
+        <button type="button" class="lien" data-action="fermer-recherche">Fermer</button>
+      </div>
+      <div id="vues" class="chips defile" role="tablist" aria-label="Vues"></div>
+      <div id="cats" class="chips defile cats" aria-label="Filtrer par catégorie"></div>
+    </header>
+    <main id="vue" tabindex="-1"></main>
+    <button type="button" id="fab" class="fab" data-action="nouvelle" aria-label="Nouvelle tâche avec options">＋</button>
+  </div>
+
+  <div id="feuille-fond" class="feuille-fond" hidden></div>
+  <div id="feuille" class="feuille" role="dialog" aria-modal="true" aria-labelledby="feuille-titre" hidden></div>
+  <div id="dialogue-fond" class="feuille-fond haut" hidden></div>
+  <div id="dialogue" class="dialogue" role="alertdialog" aria-modal="true" aria-labelledby="dialogue-titre" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <input type="file" id="fichier" accept=".json,application/json,text/plain" hidden>
+
+  <noscript><p style="padding:24px">Cette application a besoin de JavaScript.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
