@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mon Garage</title>
+  <meta name="description" content="Nos voitures au même endroit : entretien, rappels, papiers et dépenses, partagé en famille.">
+  <meta name="theme-color" content="#14161a">
+  <meta name="color-scheme" content="dark light">
+  <!-- iPhone : application plein écran depuis l'écran d'accueil -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mon Garage">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Thème appliqué avant l'affichage (sombre par défaut, « plein soleil » au choix).
+    document.documentElement.dataset.theme = localStorage.getItem('garage.theme') === 'light' ? 'light' : 'dark';
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Premier lancement : saisir le code familial -->
+    <section id="screen-join" class="screen" hidden>
+      <div class="join-box">
+        <div class="join-logo" aria-hidden="true">🚗</div>
+        <h1>Mon Garage</h1>
+        <p class="muted">Vos voitures sur vos deux téléphones, mises à jour en direct.</p>
+        <div id="join-suggest"></div>
+        <form id="form-join" class="card" autocomplete="off">
+          <label for="join-code" class="label">Notre code familial</label>
+          <input id="join-code" class="input input-code" placeholder="ex. FRAISE-7K3P" autocapitalize="characters" spellcheck="false" maxlength="30">
+          <p class="hint">Le même code que la liste de courses. À taper une seule fois sur chaque téléphone.</p>
+          <button class="btn btn-primary btn-big" type="submit">Ouvrir le garage</button>
+        </form>
+        <p id="join-error" class="error" role="alert" hidden></p>
+        <button id="btn-create" class="btn btn-ghost btn-big" type="button">Je n'ai pas de code : en créer un</button>
+      </div>
+    </section>
+
+    <!-- Application -->
+    <section id="screen-main" class="screen" hidden>
+      <div id="banner" class="banner" role="alert" hidden></div>
+      <main id="view"></main>
+      <nav class="tabbar" aria-label="Menu">
+        <a href="#/" data-tab="home"><span aria-hidden="true">🏠</span>Garage</a>
+        <a href="#/stats" data-tab="stats"><span aria-hidden="true">📊</span>Dépenses</a>
+        <a href="#/reglages" data-tab="settings"><span aria-hidden="true">⚙️</span>Réglages</a>
+      </nav>
+    </section>
+  </div>
+
+  <!-- Fenêtre du bas réutilisable (formulaires, confirmations) -->
+  <div id="sheet-backdrop" class="backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div id="sheet-content"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
