@@ -1,0 +1,20 @@
+{
+  "name": "Ma To-Do",
+  "short_name": "Ma To-Do",
+  "description": "Ma liste de tâches : échéances, rappels, catégories et tâches récurrentes. Tout reste sur le téléphone.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f3f8",
+  "theme_color": "#f4f3f8",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
