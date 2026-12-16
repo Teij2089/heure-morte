@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Confidentialité : la page n'a le droit de se connecter à AUCUN serveur (connect-src 'none'),
+       ne charge rien d'extérieur et n'envoie aucun formulaire. Tout reste sur le téléphone. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mon cycle</title>
+  <meta name="description" content="Suivi des règles privé : tout reste sur ton téléphone.">
+  <meta name="theme-color" content="#f8f3f1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mon cycle">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="apparence.js"></script>
+</head>
+<body>
+  <div id="app" aria-live="polite">
+    <!-- Écran de verrouillage : choix du profil et code à 4 chiffres -->
+    <section id="screen-lock" class="screen" hidden></section>
+
+    <!-- Premier lancement : confidentialité, avertissements, réglages de départ -->
+    <section id="screen-welcome" class="screen" hidden></section>
+
+    <!-- Application -->
+    <section id="screen-main" class="screen" hidden>
+      <header class="topbar">
+        <button type="button" class="profile-chip" id="profile-chip" aria-label="Changer de profil ou verrouiller"></button>
+        <h1 id="view-title">Aujourd’hui</h1>
+        <button type="button" class="icon-btn" id="btn-lock" aria-label="Verrouiller maintenant" hidden>🔒</button>
+      </header>
+      <main id="view" tabindex="-1"></main>
+      <nav class="tabbar" aria-label="Navigation">
+        <button type="button" data-view="today" aria-label="Aujourd’hui"><span aria-hidden="true">☀️</span>Aujourd’hui</button>
+        <button type="button" data-view="calendar" aria-label="Calendrier"><span aria-hidden="true">📅</span>Calendrier</button>
+        <button type="button" data-view="history" aria-label="Historique"><span aria-hidden="true">📈</span>Historique</button>
+        <button type="button" data-view="settings" aria-label="Réglages"><span aria-hidden="true">⚙️</span>Réglages</button>
+      </nav>
+    </section>
+
+    <!-- Résumé imprimable pour le médecin ou la sage-femme -->
+    <section id="screen-report" class="screen" hidden></section>
+  </div>
+
+  <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="privacy-cover" class="privacy-cover" aria-hidden="true"><div>🌙</div></div>
+
+  <noscript><p style="padding:24px">Cette application a besoin de JavaScript.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

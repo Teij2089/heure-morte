@@ -35,3 +35,7 @@ Le code de partage sert de clé d'accès : les règles exigent une connexion ano
 - Avec les émulateurs Firebase : `npx firebase-tools emulators:start --only auth,firestore --project demo-courses`, mettre une config factice avec `projectId: "demo-courses"`, puis ouvrir `http://localhost:8000/?emulateur=1`.
 - Régénérer le SDK : `npm i firebase esbuild && npx esbuild outils/firebase-entry.js --bundle --format=esm --minify --outfile=docs/courses/vendor/firebase.js`
 - Régénérer les icônes : `python3 outils/icones.py` (nécessite Pillow).
+
+## Ajout depuis une autre application (`?ajouter=`)
+
+Ouvrir `courses/?ajouter=<nom>` ajoute l'article `<nom>` à la liste (s'il n'y est pas déjà non coché), puis retire le paramètre de l'adresse. « Mon cycle » (`docs/regles/`) s'en sert pour ajouter des protections : seul le nom de l'article est transmis, aucune autre donnée.
