@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Confidentialité : la page ne charge rien d'extérieur et ne peut se connecter qu'au service
+       public des prix des carburants (data.economie.gouv.fr), seulement sur demande. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://data.economie.gouv.fr; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mes Pleins</title>
+  <meta name="description" content="Suivi des pleins, consommation réelle et prix des carburants. Tout reste sur le téléphone.">
+  <meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mes Pleins">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="apparence.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h1 id="titre">Mes Pleins</h1>
+      <div id="voitures-barre" class="chips defile" role="radiogroup" aria-label="Voiture"></div>
+    </header>
+    <main id="vue" tabindex="-1"></main>
+    <button type="button" id="fab" class="fab" data-action="nouveau-plein" aria-label="Nouveau plein">＋ Plein</button>
+    <nav class="tabbar" aria-label="Navigation">
+      <button type="button" data-vue="accueil"><span aria-hidden="true">🏠</span>Accueil</button>
+      <button type="button" data-vue="historique"><span aria-hidden="true">📋</span>Historique</button>
+      <button type="button" data-vue="prix"><span aria-hidden="true">⛽</span>Prix</button>
+      <button type="button" data-vue="stats"><span aria-hidden="true">📊</span>Stats</button>
+      <button type="button" data-vue="plus"><span aria-hidden="true">⚙️</span>Plus</button>
+    </nav>
+  </div>
+
+  <div id="feuille-fond" class="feuille-fond" hidden></div>
+  <div id="feuille" class="feuille" role="dialog" aria-modal="true" aria-labelledby="feuille-titre" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <input type="file" id="fichier" accept=".zip,.json,.csv,application/zip,application/json,text/csv,text/plain" hidden>
+
+  <noscript><p style="padding:24px">Cette application a besoin de JavaScript.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
