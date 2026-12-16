@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pompe à essence stylisée -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/ic_avant"
+        android:pathData="M36,30h26a4,4 0,0 1,4 4v44h-34v-44a4,4 0,0 1,4 -4z" />
+    <path android:fillColor="@color/ic_fond"
+        android:pathData="M40,36h18v14h-18z" />
+    <path android:fillColor="@color/ic_avant"
+        android:pathData="M66,42l8,6v22a3,3 0,0 0,6 0v-26l-6,-6l-2,2l4,4v26h-2v-22l-8,-6z" />
+    <path android:fillColor="@color/ic_avant"
+        android:pathData="M28,78h46v4h-46z" />
+</vector>

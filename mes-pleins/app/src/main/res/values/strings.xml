@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mes Pleins</string>
+    <string name="widget_name">Mes Pleins – conso</string>
+    <string name="widget_description">Consommation moyenne et dernier prix payé</string>
+</resources>

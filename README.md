@@ -117,3 +117,4 @@ Affaire, lieux, personnages et sociétés sont entièrement fictifs.
 | 📖 **Nos recettes** : carnet de recettes de famille, relié à « Nos courses » | https://teij2089.github.io/heure-morte/recettes/ | [`carnet-recettes/GUIDE-INSTALLATION.md`](carnet-recettes/GUIDE-INSTALLATION.md) |
 | 🧊 **Notre frigo** : inventaire du frigo, du congélateur et des placards, relié aux deux autres | https://teij2089.github.io/heure-morte/frigo/ | [`notre-frigo/GUIDE-INSTALLATION.md`](notre-frigo/GUIDE-INSTALLATION.md) |
 | 🌙 **Mon cycle** : suivi des règles privé, 100 % sur le téléphone (sans Firebase ni compte) | https://teij2089.github.io/heure-morte/regles/ | [`suivi-regles/GUIDE-INSTALLATION.md`](suivi-regles/GUIDE-INSTALLATION.md) |
+| ⛽ **Mes Pleins** : appli Android de suivi de consommation et comparateur de prix carburant, 100 % locale | appli Android (à compiler) | [`mes-pleins/GUIDE-UTILISATION.md`](mes-pleins/GUIDE-UTILISATION.md) |
