@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Règles communes à toutes les applications du projet Firebase liste-courses-867a9 :
+    // « Nos courses », « Nos recettes », « Notre frigo », « Mon Garage », « Bébé au quotidien »,
+    // « Budget mensuel » et « Touge ».
+    // Ce fichier REMPLACE les règles publiées : il garde à l'identique toutes les collections
+    // familiales existantes et ajoute seulement le bloc « groupes/{code}/touge » en bas.
+
+    // ---- Données familiales (inchangées) ----
+    // Tout vit sous /familles/<CODE>/… :
+    //   articles, memoire                    → liste de courses
+    //   recettes, photos                     → carnet de recettes
+    //   inventaire, habitudes, historique    → inventaire du frigo et des placards
+    //   garage                               → Mon Garage
+    //   bebe                                 → Bébé au quotidien
+    //   budget                               → Budget mensuel
+    // Il faut connaître le code pour lire ou écrire : impossible de lister les codes des autres.
+    match /familles/{code}/{collectionName}/{docId} {
+      allow read, write: if request.auth != null
+        && code.size() >= 6
+        && collectionName in ['articles', 'memoire', 'recettes', 'photos', 'inventaire', 'habitudes', 'historique', 'garage', 'bebe', 'budget'];
+    }
+
+    // ---- Touge : journal de bord des cols, entre potes (NOUVEAU) ----
+    // Tout vit sous /groupes/<CODE>/touge/<id>, séparé des données familiales.
+    // Chaque document a un champ « type » : profil, col, run, sortie, photo, meta.
+    //  - cols, sorties, photos : tout membre du groupe peut ajouter, modifier, supprimer ;
+    //  - runs : seul leur auteur (un téléphone rattaché à son profil) peut les modifier ou supprimer ;
+    //  - profils : seul le pote lui-même peut modifier son profil ; un nouveau téléphone
+    //    peut seulement « se rattacher » à un profil (bouton « C'est moi »).
+    match /groupes/{code}/touge/{docId} {
+      function membre() {
+        return request.auth != null && code.size() >= 6;
+      }
+      function chemin(id) {
+        return /databases/$(database)/documents/groupes/$(code)/touge/$(id);
+      }
+      function auteurDuRun(d) {
+        return d.profilId is string
+          && exists(chemin(d.profilId))
+          && request.auth.uid in get(chemin(d.profilId)).data.uids;
+      }
+      function nouveau() { return request.resource.data; }
+
+      allow read: if membre();
+
+      allow create: if membre()
+        && nouveau().type in ['profil', 'col', 'run', 'sortie', 'photo', 'meta']
+        && (nouveau().type != 'profil'
+            || nouveau().uids == [request.auth.uid]
+            || nouveau().uids.size() == 0);
+
+      allow update: if membre()
+        && nouveau().type == resource.data.type
+        && (resource.data.type != 'run'
+            || (auteurDuRun(resource.data) && nouveau().profilId == resource.data.profilId))
+        && (resource.data.type != 'profil'
+            || request.auth.uid in resource.data.uids
+            || (nouveau().uids == resource.data.uids.concat([request.auth.uid])
+                && nouveau().diff(resource.data).affectedKeys().hasOnly(['uids', 'updatedAt'])));
+
+      allow delete: if membre()
+        && (resource.data.type != 'run' || auteurDuRun(resource.data))
+        && (resource.data.type != 'profil' || request.auth.uid in resource.data.uids);
+    }
+  }
+}
