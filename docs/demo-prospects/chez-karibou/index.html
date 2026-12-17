@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120e1a">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Maquette de démonstration non officielle d'un site pour Chez karibou, pizzas à emporter à La Bâthie. Ce n'est pas le site officiel.">
+<title>Chez karibou — Maquette de démonstration non officielle</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --night:#120e1a; --night2:#1d1628; --plum:#2b2038; --ember:#ff7a1a; --flame:#ffb43c; --coal:#3a2d48;
+  --text:#f5ecdf; --muted:#c3b5a6; --tomato:#e0442b; --basil:#5fae5a;
+  --line:rgba(245,236,223,.14); --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--night);padding-bottom:96px}
+h1,h2,h3{line-height:1.1;margin:0 0 .45em}
+h2{font-size:clamp(1.6rem,5.5vw,2.4rem);font-weight:900}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+.demo-banner{background:#ffd84d;color:#231b00;font-size:.9rem;font-weight:600;text-align:center;padding:8px 14px}
+.demo-banner span{font-weight:400}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;max-width:1000px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:1.25rem;letter-spacing:.01em}
+.brand svg{width:38px;height:38px}
+nav.menu{display:flex;gap:18px;font-size:.95rem}
+nav.menu a{text-decoration:none;color:var(--muted)}
+nav.menu a:hover{color:var(--text);text-decoration:underline}
+@media (max-width:720px){nav.menu{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 26px;border-radius:16px;font-weight:900;font-size:1.12rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn svg{width:24px;height:24px;flex:none}
+.btn-call{background:linear-gradient(180deg,var(--flame),var(--ember));color:#2a1200;box-shadow:0 0 0 3px rgba(255,122,26,.25),0 12px 30px rgba(255,122,26,.35)}
+.btn-call:hover{filter:brightness(1.06)}
+.btn-line{background:transparent;color:var(--text);border:2px solid var(--line)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}
+
+.hero{position:relative;overflow:hidden;padding:30px 0 70px}
+.hero::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(50% 50% at 50% 70%,rgba(255,122,26,.45),rgba(255,122,26,.08) 55%,transparent 70%);pointer-events:none}
+.stars{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+.hero .wrap{position:relative;text-align:center}
+.hero .fire{width:150px;height:150px;margin:0 auto 6px;display:block}
+.fire .f1{animation:flick 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.fire .f2{animation:flick 1.2s ease-in-out infinite reverse;transform-origin:50% 100%}
+@keyframes flick{0%,100%{transform:scaleY(1) skewX(0)}50%{transform:scaleY(1.08) skewX(-3deg)}}
+@media (prefers-reduced-motion:reduce){.fire .f1,.fire .f2{animation:none}}
+.hero h1{font-size:clamp(2.3rem,9vw,4.4rem);font-weight:900;letter-spacing:-.02em}
+.hero h1 span{color:var(--flame)}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34ch;margin:0 auto}
+.hero .actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:26px}
+.hero .actions .btn-call{font-size:1.3rem;min-height:66px;padding:0 24px;width:min(100%,420px);white-space:nowrap}
+@media (max-width:420px){.hero .actions .btn-call{font-size:1.08rem;padding:0 16px}}
+.callbar .btn{white-space:nowrap;font-size:1.02rem}
+.hero .place{margin-top:16px;color:var(--muted);font-size:.95rem}
+
+section{padding:56px 0}
+.intro{color:var(--muted);max-width:60ch;margin-bottom:24px}
+
+.where{background:var(--night2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.where .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.panel{background:var(--plum);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.panel h3{font-size:1.2rem;color:var(--flame)}
+.panel p{margin:.3em 0;color:var(--text)}
+.tbc{border:2px dashed var(--flame);background:rgba(255,180,60,.07)}
+.tbc strong{display:block;font-size:1.15rem;margin-bottom:6px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.week span{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--coal);font-weight:800;font-size:.85rem;color:var(--muted)}
+.week span::after{content:"?";display:block;font-size:.75rem;color:var(--flame)}
+.week span{grid-template-rows:auto auto;align-content:center}
+
+.menu-cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.fam{background:var(--night2);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
+.fam svg{width:84px;height:84px;display:block;margin-bottom:12px}
+.fam h3{font-size:1.35rem}
+.fam p{margin:0;color:var(--muted)}
+.fam .ex{margin-top:12px;font-size:.85rem;color:var(--flame);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.sample{margin-top:22px;padding:16px 18px;border-radius:12px;background:rgba(255,216,77,.1);border:1px solid rgba(255,216,77,.5);color:#ffe9a3}
+
+form{background:var(--night2);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:16px;max-width:620px}
+label{font-weight:700;display:grid;gap:6px}
+label span.opt{font-weight:400;color:var(--muted);font-size:.88rem}
+input,textarea,select{font:inherit;padding:13px 14px;border:2px solid var(--coal);border-radius:12px;background:var(--night);color:var(--text);width:100%}
+textarea{min-height:100px;resize:vertical}
+.form-demo-note{background:rgba(255,216,77,.12);border:1px dashed #ffd84d;color:#ffe9a3;padding:10px 12px;border-radius:10px;font-size:.9rem;margin:0}
+.confirm{background:rgba(95,174,90,.15);border:2px solid var(--basil);border-radius:12px;padding:16px;font-weight:600}
+.confirm[hidden]{display:none}
+.err{color:#ff9b85;font-size:.9rem;font-weight:700;margin:0}
+
+footer{border-top:1px solid var(--line);color:var(--muted);padding:30px 0 24px;font-size:.92rem}
+footer strong{color:var(--text)}
+footer p{margin:.4em 0}
+
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(18,14,26,.96);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;backdrop-filter:blur(6px)}
+.callbar .btn{flex:1;min-height:58px}
+.callbar .tag{color:#ffd84d;font-size:.72rem;font-weight:700;line-height:1.2;max-width:92px}
+@media (min-width:900px){.callbar{left:auto;right:20px;bottom:20px;border-radius:20px;border:1px solid var(--line)}.callbar .btn{flex:none}}
+</style>
+</head>
+<body>
+
+<div class="demo-banner" role="note">Maquette de démonstration non officielle <span>— ce n'est pas le site de Chez karibou. Informations à confirmer avec le commerce.</span></div>
+
+<header class="top">
+  <a class="brand" href="#accueil" aria-label="Chez karibou, retour en haut">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f3c26b"/><circle cx="20" cy="20" r="14" fill="#e0442b"/><g fill="#f5ecdf"><circle cx="15" cy="15" r="2.6"/><circle cx="25" cy="17" r="2.2"/><circle cx="18" cy="25" r="2.4"/></g><circle cx="26" cy="25" r="1.8" fill="#5fae5a"/></svg>
+    Chez karibou
+  </a>
+  <nav class="menu" aria-label="Sections">
+    <a href="#ou">Où &amp; quand</a>
+    <a href="#carte">La carte</a>
+    <a href="#commander">Commander</a>
+  </nav>
+</header>
+
+<main id="accueil">
+  <section class="hero" aria-labelledby="h-hero">
+    <svg class="stars" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="#f5ecdf"><circle cx="60" cy="40" r="1.4"/><circle cx="140" cy="90" r="1"/><circle cx="230" cy="30" r="1.6"/><circle cx="330" cy="70" r="1"/><circle cx="470" cy="24" r="1.3"/><circle cx="560" cy="80" r="1"/><circle cx="650" cy="36" r="1.6"/><circle cx="740" cy="100" r="1.1"/><circle cx="700" cy="160" r=".9"/><circle cx="90" cy="170" r="1"/></g>
+      <path d="M640 60 a26 26 0 1 0 22 40 a20 20 0 1 1 -22 -40z" fill="#f5ecdf" opacity=".85"/>
+    </svg>
+    <div class="wrap">
+      <svg class="fire" viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="108" rx="40" ry="7" fill="#000" opacity=".4"/>
+        <g class="f1"><path d="M60 10 C76 36 92 48 88 76 C85 96 72 106 60 106 C48 106 35 96 32 76 C29 56 44 44 50 30 C54 44 60 46 60 10Z" fill="#ff7a1a"/></g>
+        <g class="f2"><path d="M60 42 C70 58 78 66 76 82 C74 96 67 102 60 102 C53 102 46 96 44 84 C43 72 52 64 56 54 C58 64 61 66 60 42Z" fill="#ffb43c"/></g>
+        <path d="M60 70 C65 78 68 84 67 92 C66 99 63 101 60 101 C57 101 54 98 53 93 C53 86 58 82 60 70Z" fill="#fff1c2"/>
+        <g stroke="#6b4a2c" stroke-width="8" stroke-linecap="round"><path d="M26 108 L94 96"/><path d="M26 96 L94 108"/></g>
+      </svg>
+      <h1 id="h-hero">Pizzas à emporter<br><span>à La&nbsp;Bâthie</span></h1>
+      <p class="lead">Un coup de fil, vous passez la récupérer, et la soirée est réglée.</p>
+      <div class="actions">
+        <a class="btn btn-call" href="tel:+33743269362">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+          Commander : 07 43 26 93 62
+        </a>
+        <a class="btn btn-line" href="#ou">Où et quand nous trouver</a>
+      </div>
+      <p class="place">La Plaine, 73540 La Bâthie</p>
+    </div>
+  </section>
+
+  <section id="ou" class="where" aria-labelledby="h-ou">
+    <div class="wrap">
+      <h2 id="h-ou">Où &amp; quand</h2>
+      <div class="grid">
+        <div class="panel tbc">
+          <strong>Jours, emplacements et horaires à confirmer avec Chez karibou</strong>
+          <p>Le planning de la semaine sera affiché ici une fois validé par le commerce.</p>
+          <div class="week" aria-label="Jours de la semaine, à confirmer">
+            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Adresse relevée</h3>
+          <p>La Plaine<br>73540 La Bâthie</p>
+          <p style="color:var(--muted);font-size:.92rem">Emplacement exact à confirmer avec le commerce.</p>
+          <p style="margin-top:14px"><a href="https://www.openstreetmap.org/search?query=La%20Plaine%2073540%20La%20B%C3%A2thie" target="_blank" rel="noopener noreferrer">Voir sur une carte</a></p>
+        </div>
+        <div class="panel">
+          <h3>Pour commander</h3>
+          <p>Par téléphone au <a href="tel:+33743269362"><strong>07 43 26 93 62</strong></a>.</p>
+          <p style="color:var(--muted);font-size:.92rem">Délais de préparation et moyens de paiement : à confirmer avec le commerce.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="carte" aria-labelledby="h-carte">
+    <div class="wrap">
+      <h2 id="h-carte">La carte</h2>
+      <p class="intro">Exemple de présentation de la carte par familles. Les vraies pizzas, recettes et prix sont à confirmer avec Chez karibou.</p>
+      <div class="menu-cards">
+        <article class="fam">
+          <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#f3c26b"/><circle cx="42" cy="42" r="31" fill="#e0442b"/><g fill="#fff6e3"><circle cx="30" cy="32" r="6"/><circle cx="52" cy="30" r="5"/><circle cx="46" cy="52" r="6"/><circle cx="28" cy="52" r="4"/></g><g fill="#5fae5a"><ellipse cx="40" cy="40" rx="4" ry="2"/><ellipse cx="58" cy="46" rx="4" ry="2"/></g></svg>
+          <h3>Les classiques</h3>
+          <p>Les pizzas que tout le monde connaît et qu'on aime retrouver.</p>
+          <p class="ex">Exemple de présentation</p>
+        </article>
+        <article class="fam">
+          <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#f3c26b"/><circle cx="42" cy="42" r="31" fill="#f1e1b8"/><g fill="#8a3b1c"><circle cx="30" cy="30" r="4"/><circle cx="54" cy="34" r="4"/><circle cx="36" cy="54" r="4"/><circle cx="56" cy="54" r="3"/></g><path d="M24 44 C34 38 48 50 60 42" stroke="#e0442b" stroke-width="3" fill="none"/></svg>
+          <h3>Les spéciales</h3>
+          <p>Les créations de la maison, à découvrir selon les envies du pizzaïolo.</p>
+          <p class="ex">Exemple de présentation</p>
+        </article>
+        <article class="fam">
+          <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#f3c26b"/><circle cx="42" cy="42" r="31" fill="#e0442b"/><g fill="#5fae5a"><path d="M30 28c6 0 8 6 0 10-8-4-6-10 0-10z"/><path d="M54 32c6 0 8 6 0 10-8-4-6-10 0-10z"/><path d="M42 48c6 0 8 6 0 10-8-4-6-10 0-10z"/></g><g fill="#ffd84d"><circle cx="30" cy="52" r="3"/><circle cx="56" cy="52" r="3"/></g></svg>
+          <h3>Les végétariennes</h3>
+          <p>Des pizzas sans viande, pleines de légumes et de goût.</p>
+          <p class="ex">Exemple de présentation</p>
+        </article>
+      </div>
+      <p class="sample"><strong>Attention :</strong> cette carte est un exemple de mise en page. Aucun nom de pizza, aucune recette ni aucun prix réel n'est affiché ici.</p>
+    </div>
+  </section>
+
+  <section id="commander" aria-labelledby="h-cmd" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="h-cmd">Commander</h2>
+      <p class="intro">Le plus rapide : appeler. Ce formulaire montre seulement ce qu'un site pourrait proposer.</p>
+      <form id="demo-form" novalidate>
+        <p class="form-demo-note"><strong>Formulaire de démonstration :</strong> rien n'est envoyé, aucune commande n'est passée, aucun paiement.</p>
+        <label>Votre prénom
+          <input name="nom" autocomplete="given-name" required>
+        </label>
+        <label>Votre téléphone
+          <input name="tel" type="tel" autocomplete="tel" inputmode="tel" required>
+        </label>
+        <label>Votre commande <span class="opt">(nombre de pizzas, envies)</span>
+          <textarea name="commande" required></textarea>
+        </label>
+        <p class="err" id="form-err" hidden>Merci de remplir tous les champs.</p>
+        <button class="btn btn-line" type="submit">Envoyer (démo)</button>
+        <div class="confirm" id="form-ok" hidden role="status" aria-live="polite">
+          Merci&nbsp;! Dans un vrai site, Chez karibou recevrait votre demande et vous rappellerait pour confirmer.<br>
+          <em>Ceci est une démonstration : aucune commande n'a été envoyée.</em>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Maquette de démonstration non officielle.</strong> Cette page n'est pas le site de Chez karibou et n'a pas été validée par le commerce. Elle sert uniquement à montrer à quoi pourrait ressembler un site.</p>
+    <p>Aucun logo officiel ni aucune photo réelle n'est utilisé : les visuels sont des dessins.</p>
+    <p>Aucun traceur, aucune publicité, aucun cookie, aucun paiement. Les formulaires n'envoient rien.</p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <span class="tag">Maquette non officielle</span>
+  <a class="btn btn-call" href="tel:+33743269362" aria-label="Appeler Chez karibou au 07 43 26 93 62 pour commander">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+    Appeler pour commander
+  </a>
+</div>
+
+<script>
+(function(){
+  var f=document.getElementById('demo-form'),ok=document.getElementById('form-ok'),err=document.getElementById('form-err');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var bad=[].filter.call(f.querySelectorAll('[required]'),function(i){return !i.value.trim();});
+    if(bad.length){err.hidden=false;ok.hidden=true;bad[0].focus();return;}
+    err.hidden=true;ok.hidden=false;f.reset();ok.scrollIntoView({block:'center',behavior:'smooth'});
+  });
+  if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(function(){});}
+})();
+</script>
+</body>
+</html>

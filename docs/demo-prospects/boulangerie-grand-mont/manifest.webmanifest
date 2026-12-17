@@ -1,0 +1,32 @@
+{
+  "name": "Boulangerie du Grand Mont — Maquette non officielle",
+  "short_name": "Boulangerie démo",
+  "description": "Maquette de démonstration non officielle — ce n'est pas le site du commerce.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf4e6",
+  "theme_color": "#5a3519",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
