@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Touge — journal de bord des cols</title>
+  <meta name="description" content="Le journal de bord touge du groupe : nos cols de toute la France, nos runs et nos souvenirs. Roulez prudemment.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0e1113">
+  <meta name="color-scheme" content="dark light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Touge">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Thème appliqué avant l'affichage (nuit par défaut, « plein soleil » au choix).
+    document.documentElement.dataset.theme = localStorage.getItem('touge.theme') === 'light' ? 'light' : 'dark';
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- Premier lancement, étape 1 : le code du groupe -->
+    <section id="screen-join" class="screen" hidden>
+      <div class="join-box">
+        <div class="join-logo" aria-hidden="true"><img src="icons/icon-192.png" alt="" width="96" height="96"></div>
+        <h1>Touge</h1>
+        <p class="muted">峠 · Le journal de bord des cols, entre potes.</p>
+        <form id="form-join" class="card" autocomplete="off">
+          <label for="join-code" class="label">Code du groupe</label>
+          <input id="join-code" class="input input-code" placeholder="ex. TOUGE-7K3P" autocapitalize="characters" spellcheck="false" maxlength="30">
+          <p class="hint">Le code que t'a donné un pote du groupe. 6 caractères minimum. À taper une seule fois.</p>
+          <button class="btn btn-primary btn-big" type="submit">Rejoindre le groupe</button>
+        </form>
+        <p id="join-error" class="error" role="alert" hidden></p>
+        <button id="btn-create" class="btn btn-ghost btn-big" type="button">Pas de code : créer un groupe</button>
+        <p class="prudence">Roulez prudemment, respectez le code de la route.</p>
+      </div>
+    </section>
+
+    <!-- Premier lancement, étape 2 : qui es-tu ? -->
+    <section id="screen-who" class="screen" hidden>
+      <div class="join-box" id="who-box"></div>
+    </section>
+
+    <!-- Application -->
+    <section id="screen-main" class="screen" hidden>
+      <div id="banner" class="banner" role="alert" hidden></div>
+      <main id="view"></main>
+      <nav class="tabbar" aria-label="Menu">
+        <a href="#/cols" data-tab="cols"><span aria-hidden="true">⛰️</span>Cols</a>
+        <a href="#/carte" data-tab="carte"><span aria-hidden="true">🗺️</span>Carte</a>
+        <a href="#/runs" data-tab="runs"><span aria-hidden="true">⏱️</span>Runs</a>
+        <a href="#/souvenirs" data-tab="souvenirs"><span aria-hidden="true">📸</span>Souvenirs</a>
+        <a href="#/equipe" data-tab="equipe"><span aria-hidden="true">👥</span>Équipe</a>
+      </nav>
+    </section>
+  </div>
+
+  <div id="sheet-backdrop" class="backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div id="sheet-content"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
