@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2421">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Garage des Cimes — Démo : mini-appli pour garage (journée, planning, clients, devis, travaux, rappels). Données fictives.">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Garage Démo">
+<title>Garage des Cimes — Démo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/aujourdhui" aria-label="Garage des Cimes, accueil">
+    <img src="icons/icon.svg" alt="" width="30" height="30">
+    <span><strong>Garage des Cimes</strong><small>Démonstration — données fictives</small></span>
+  </a>
+  <button class="iconbtn" id="bellBtn" data-act="go" data-to="#/rappels" aria-label="Rappels">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z"/></svg>
+    <span class="badge" id="bellBadge" hidden></span>
+  </button>
+  <button class="iconbtn" data-act="menu" aria-label="Menu de la démo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>
+  </button>
+</header>
+<main id="main" tabindex="-1"></main>
+<button class="fab" id="fab" hidden></button>
+<nav class="tabbar" id="tabbar" aria-label="Navigation principale">
+  <a href="#/aujourdhui" data-tab="aujourdhui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3Z"/></svg><span>Aujourd’hui</span></a>
+  <a href="#/planning" data-tab="planning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2Zm-2 8h14v10H5Zm2 2v3h3v-3Z"/></svg><span>Planning</span></a>
+  <a href="#/travaux" data-tab="travaux"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7 19 13.6 9.9a6 6 0 0 0-7.8-7.6l3.9 3.9-2.8 2.8-4-3.9A6 6 0 0 0 10.5 13l9.1 9.1a1 1 0 0 0 1.4 0l1.7-1.7a1 1 0 0 0 0-1.4Z"/></svg><span>Travaux</span></a>
+  <a href="#/devis" data-tab="devis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm-1 7V3.5L18.5 9ZM8 13h8v2H8Zm0 4h8v2H8Z"/></svg><span>Devis</span></a>
+  <a href="#/clients" data-tab="clients"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5Z"/></svg><span>Clients</span></a>
+</nav>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p style="padding:1rem">Cette démonstration nécessite JavaScript.</p></noscript>
+<script src="app.js?v=1"></script>
+</body>
+</html>
