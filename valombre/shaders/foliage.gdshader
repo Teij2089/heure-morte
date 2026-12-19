@@ -15,12 +15,6 @@ void vertex() {
 	col = COLOR.rgb;
 }
 void fragment() {
-	// fondu tramé quand le feuillage passe devant la caméra
-	float d = length(VERTEX);
-	if (d < 4.5) {
-		float th = fract(dot(FRAGCOORD.xy, vec2(0.5, 0.25)) + 0.25 * mod(FRAGCOORD.y, 2.0));
-		if (th > smoothstep(1.8, 4.5, d)) discard;
-	}
 	vec3 c = pow(col, vec3(2.2));
 	c *= mix(1.0 - darken_base, 1.0, w);
 	ALBEDO = c;
