@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Notre maison</title>
+  <meta name="description" content="Les courses, le frigo et les recettes de la famille, partagés en direct.">
+  <meta name="theme-color" content="#f5f7f5">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Maison">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="version.js"></script>
+  <script>
+    // Thème et taille du texte appliqués avant l'affichage (pas de flash).
+    (function () {
+      var t = localStorage.getItem('maison.theme') || 'auto';
+      if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.text = localStorage.getItem('maison.texte') || 'normal';
+    })();
+  </script>
+</head>
+<body>
+  <div id="error-banner" class="banner banner-error" role="alert" hidden></div>
+
+  <!-- Premier lancement : code familial -->
+  <section id="screen-join" class="screen" hidden>
+    <div class="join-box">
+      <img src="icons/icon-192.png" alt="" width="88" height="88">
+      <h1>Notre maison</h1>
+      <p class="muted">Les courses, le frigo et les recettes, sur vos deux téléphones.</p>
+      <div id="join-found" class="card card-accent" hidden></div>
+      <form id="form-join" class="card" autocomplete="off">
+        <label for="join-code" class="label">Notre code familial</label>
+        <input id="join-code" class="input input-code" placeholder="ex. FRAISE-7K3P" autocapitalize="characters" spellcheck="false" maxlength="30">
+        <p class="hint">Le même que dans « Nos courses » (réglages ⚙️). Toutes vos données sont déjà là.</p>
+        <p id="join-error" class="error" role="alert" hidden>Le code fait au moins 6 caractères (ex. FRAISE-7K3P).</p>
+        <button class="btn btn-primary btn-big" type="submit">Ouvrir</button>
+      </form>
+      <button id="btn-create" class="btn btn-ghost btn-big" type="button">Première fois ? Créer un nouveau code</button>
+      <p id="join-version" class="muted small"></p>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="screen-courses" class="screen has-addbar" hidden>
+    <header class="topbar">
+      <div class="topbar-row">
+        <button type="button" class="totals" id="totals" aria-label="Voir les totaux par magasin">
+          <span class="total-label"><span id="total-label">Total estimé</span> <span class="sync" data-status="loading"></span></span>
+          <span class="total-value" id="total-value">0,00 €</span>
+          <span class="total-sub" id="total-sub"></span>
+        </button>
+        <button type="button" class="icon-btn btn-settings" aria-label="Réglages">⚙️</button>
+      </div>
+      <div class="chips" id="store-chips" aria-label="Filtrer par magasin" hidden></div>
+    </header>
+    <main id="courses-list" class="view-pad"></main>
+    <div class="addbar">
+      <div id="suggestions" class="suggestions" hidden></div>
+      <form id="form-add" autocomplete="off">
+        <button type="button" id="btn-frequent" class="btn btn-secondary" aria-label="Articles fréquents">⭐</button>
+        <input id="add-input" class="input" placeholder="Ajouter un article…" enterkeyhint="go" aria-label="Nom de l’article">
+        <button type="submit" class="btn btn-primary" aria-label="Ajouter">＋</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Frigo et placards -->
+  <section id="screen-frigo" class="screen" hidden>
+    <header class="topbar">
+      <div class="topbar-row">
+        <h1>Frigo et placards <span class="sync" data-status="loading"></span></h1>
+        <button type="button" class="icon-btn btn-settings" aria-label="Réglages">⚙️</button>
+      </div>
+      <nav class="seg subtabs" id="frigo-seg" aria-label="Frigo"></nav>
+    </header>
+    <div id="stock-tools" class="view-pad tools">
+      <div id="inbox"></div>
+      <input id="stock-search" type="search" class="input" placeholder="Chercher un produit…" enterkeyhint="search" aria-label="Chercher un produit">
+      <div class="chips" id="stock-filters"></div>
+    </div>
+    <main id="frigo-list" class="view-pad"></main>
+    <button id="btn-add-product" class="fab" type="button">＋ Produit</button>
+  </section>
+
+  <!-- Recettes -->
+  <section id="screen-recettes" class="screen" hidden>
+    <header class="topbar">
+      <div class="topbar-row">
+        <h1>Recettes <span class="sync" data-status="loading"></span></h1>
+        <button type="button" class="icon-btn btn-settings" aria-label="Réglages">⚙️</button>
+      </div>
+      <nav class="seg subtabs" id="recettes-seg" aria-label="Recettes"></nav>
+    </header>
+    <div id="recipe-tools" class="view-pad tools">
+      <input id="recipe-search" type="search" class="input" placeholder="Nom, ingrédient, mamie…" enterkeyhint="search" aria-label="Chercher une recette">
+      <div class="chips" id="recipe-cats"></div>
+      <div class="filters" id="recipe-filters"></div>
+    </div>
+    <main id="recipe-list" class="view-pad"></main>
+    <button class="fab" type="button" data-goto="#/recettes/nouvelle">＋ Recette</button>
+  </section>
+  <section id="screen-recipe" class="screen" hidden></section>
+  <section id="screen-edit" class="screen" hidden></section>
+  <section id="screen-cook" class="screen cook" hidden></section>
+
+  <div id="timer-bar" class="timer-bar" hidden></div>
+  <nav class="tabbar" id="tabbar" aria-label="Écrans" hidden>
+    <button type="button" data-tab="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.4l2.3 11h10.2l2.1-8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg>Courses</button>
+    <button type="button" data-tab="frigo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><path d="M5.5 9.5h13M9 5.5v1.5M9 12.5v3.5"/></svg>Frigo<b id="badge-frigo" class="tab-badge" hidden></b></button>
+    <button type="button" data-tab="recettes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.3 3.5 4.5v14c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2v-14C17 4.300 14 4.800 12 6.500zM12 6.500v14"/></svg>Recettes</button>
+  </nav>
+
+  <div id="sheet-backdrop" class="backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div id="sheet-content"></div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="alarm" class="alarm" role="alertdialog" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
