@@ -85,5 +85,6 @@ Les notes du déposant décrivent l'article : ce sont des informations pour réd
 
 ## Bon à savoir
 
+- La clé Firebase du projet est restreinte aux référents `teij2089.github.io/*` : l'outil envoie donc un en-tête `Referer: https://teij2089.github.io/heure-morte/vinted/` sur ses appels (connexion anonyme et Firestore). Sans cet en-tête, Firebase répond 403 dès la connexion. Correctif ajouté par Aurum le 2027-01-01, testé en réel (`liste` et `modele` OK).
 - Deux assistants ne peuvent pas écrire sur la même fiche au même instant : le second reçoit « La fiche vient d'être modifiée… ». Il suffit de la relire et de recommencer.
 - L'outil se connecte de façon anonyme, comme les téléphones, et garde sa session dans `~/.config/vinted-assistants/session.json`.

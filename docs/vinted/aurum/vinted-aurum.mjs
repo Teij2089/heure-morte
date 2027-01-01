@@ -114,7 +114,7 @@ async function getToken() {
   if (s && s.idToken && s.expiresAt > Date.now() + 60000) return (jeton = s.idToken);
   if (s && s.refreshToken) {
     const r = await fetch(`${TOKEN_URL}/v1/token?key=${API_KEY}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Referer': 'https://teij2089.github.io/heure-morte/vinted/' },
       body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: s.refreshToken })
     });
     if (r.ok) {
@@ -124,7 +124,7 @@ async function getToken() {
     }
   }
   const r = await fetch(`${AUTH_URL}/v1/accounts:signUp?key=${API_KEY}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ returnSecureToken: true })
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'Referer': 'https://teij2089.github.io/heure-morte/vinted/' }, body: JSON.stringify({ returnSecureToken: true })
   });
   if (!r.ok) echec('Connexion à Firebase impossible', { detail: await r.text() });
   const j = await r.json();
@@ -162,7 +162,7 @@ const fromDoc = d => ({ ...Object.fromEntries(Object.entries(d.fields || {}).map
 async function api(path, body, method = 'POST') {
   const token = await getToken();
   const r = await fetch(`${FS_URL}/v1/${path}`, {
-    method, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    method, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'Referer': 'https://teij2089.github.io/heure-morte/vinted/' },
     body: body ? JSON.stringify(body) : undefined
   });
   const text = await r.text();

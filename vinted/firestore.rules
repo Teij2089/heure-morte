@@ -3,10 +3,11 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // Règles communes à toutes les applications du projet Firebase liste-courses-867a9 :
     // « Nos courses », « Nos recettes », « Notre frigo », « Mon Garage », « Bébé au quotidien »,
-    // « Budget mensuel », « Touge », « Cendrebrume » et « Annonces Vinted ».
-    // Ce fichier REMPLACE les règles publiées : il reprend à l'identique toutes les règles de
-    // cendrebrume/firestore.rules (le fichier le plus complet du dépôt) et ajoute seulement
-    // le bloc « Annonces Vinted » tout en bas.
+    // « Budget mensuel », « Touge », « Cendrebrume », « Parler à Shadow » et « Annonces Vinted ».
+    // Ce fichier REMPLACE les règles publiées : il reprend à l'identique toutes les règles
+    // publiées le 23 décembre 2026 (y compris le bloc « Parler à Shadow », absent du dépôt)
+    // et ajoute seulement le bloc « Annonces Vinted » tout en bas.
+    // Version fusionnée publiée dans la console le 2027-01-01 par Aurum.
 
     // ---- Données familiales (inchangées) ----
     // Tout vit sous /familles/<CODE>/… :
@@ -77,6 +78,64 @@ service cloud.firestore {
       allow read: if membre();
       allow write: if membre()
         && (docId in ['etat', 'meta'] || docId == 'j_' + request.auth.uid);
+    }
+
+    // ---- Parler à Shadow : l'IA de l'heure-morte ----
+    //   /shadow_chat/{salon}/messages/{id} → historique des messages
+    //   /shadow_chat/{salon}/etat/shadow → état de l'IA (mode, validateur, avatar)
+    //   /shadow_chat/{salon}/avatar/{morceau} → avatar de Shadow, découpé en 10 morceaux
+    // Les salons sont publics entre les 3 copains : il suffit d'être connecté.
+    match /shadow_chat/{salon} {
+      function membre() {
+        return request.auth != null && salon.size() >= 6;
+      }
+      function nouveau() { return request.resource.data; }
+      function statutConnu() {
+        return nouveau().statut in ['envoye', 'publie'];
+      }
+
+      allow read: if membre();
+
+      allow create: if membre()
+        && salon.matches('^[a-z0-9-]{8,64}$');
+
+      match /messages/{id} {
+        allow read: if membre();
+        allow create: if membre()
+          && id.matches('^[a-z0-9-]{8,64}$')
+          && nouveau().keys().hasAll(['expediteur', 'texte', 'horodatage', 'statut', 'genre'])
+          && nouveau().keys().hasOnly(['expediteur', 'texte', 'horodatage', 'statut', 'genre', 'vocal', 'reponse_a'])
+          && nouveau().horodatage == request.time
+          && nouveau().texte is string
+          && nouveau().texte.size() > 0
+          && ((nouveau().expediteur == 'anthony'
+              && nouveau().statut == 'envoye'
+              && nouveau().texte.size() <= 6000
+              && nouveau().genre in ['auto', 'tache', 'pause', 'reprise'])
+              || (nouveau().expediteur == 'shadow'
+              && nouveau().statut == 'publie'
+              && nouveau().texte.size() <= 13000
+              && nouveau().genre in ['discussion', 'tache', 'accuse']));
+
+        allow update: if membre()
+          && nouveau().diff(resource.data).affectedKeys().hasOnly(['statut'])
+          && statutConnu();
+      }
+
+      match /etat/shadow {
+        allow read: if membre();
+        allow create, update: if membre()
+          && nouveau().keys().hasOnly(['etat', 'detail', 'maj', 'validations', 'avatar'])
+          && nouveau().maj == request.time;
+      }
+
+      match /avatar/{morceau} {
+        allow read: if membre();
+        allow create, update: if membre()
+          && morceau.matches('^[0-9]$')
+          && nouveau().keys().hasOnly(['genre', 'signature', 'donnees'])
+          && nouveau().donnees.size() <= 900000;
+      }
     }
 
     // ---- Annonces Vinted (NOUVEAU) ----
