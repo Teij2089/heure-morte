@@ -118,4 +118,5 @@ Affaire, lieux, personnages et sociétés sont entièrement fictifs.
 | 🧊 **Notre frigo** : inventaire du frigo, du congélateur et des placards, relié aux deux autres | https://teij2089.github.io/heure-morte/frigo/ | [`notre-frigo/GUIDE-INSTALLATION.md`](notre-frigo/GUIDE-INSTALLATION.md) |
 | 🏠 **Notre maison** : les courses, le frigo et les recettes dans une seule appli (mêmes données que les trois ci-dessus) | https://teij2089.github.io/heure-morte/maison/ | [`notre-maison/README.md`](notre-maison/README.md) |
 | 🌙 **Mon cycle** : suivi des règles privé, 100 % sur le téléphone (sans Firebase ni compte) | https://teij2089.github.io/heure-morte/regles/ | [`suivi-regles/GUIDE-INSTALLATION.md`](suivi-regles/GUIDE-INSTALLATION.md) |
+| 👕 **Annonces Vinted** : photos et annonces préparées à plusieurs, avec l'aide des assistants | https://teij2089.github.io/heure-morte/vinted/ | [`docs/vinted/README.md`](docs/vinted/README.md) |
 | 🔥 **Cendrebrume** : jeu de rôle coopératif en ligne, 1 à 4 joueurs sur téléphones | https://teij2089.github.io/heure-morte/cendrebrume/ | [`cendrebrume/GUIDE.md`](cendrebrume/GUIDE.md) |
