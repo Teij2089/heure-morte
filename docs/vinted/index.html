@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Annonces Vinted</title>
+  <meta name="description" content="Photos et annonces de nos articles à vendre, préparées à plusieurs et partagées en direct.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="color-scheme" content="light dark">
+  <!-- iPhone : application plein écran depuis l'écran d'accueil -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Vinted">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Premier lancement : saisir le code familial -->
+    <section id="screen-join" class="screen" hidden>
+      <div class="join-box">
+        <div class="join-logo" aria-hidden="true">👕</div>
+        <h1>Annonces Vinted</h1>
+        <p class="muted">Les photos d'un côté, l'annonce toute prête de l'autre.</p>
+        <div id="join-suggest"></div>
+        <form id="form-join" class="card" autocomplete="off">
+          <label for="join-code" class="label">Notre code familial</label>
+          <input id="join-code" class="input input-code" placeholder="ex. FRAISE-7K3P" autocapitalize="characters" spellcheck="false" maxlength="30">
+          <p class="hint">Le même code que la liste de courses. À taper une seule fois sur chaque téléphone.</p>
+          <button class="btn btn-primary btn-big" type="submit">Ouvrir</button>
+        </form>
+        <p id="join-error" class="error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- Application -->
+    <section id="screen-main" class="screen" hidden>
+      <div id="banner" class="banner" role="alert" hidden></div>
+      <main id="view"></main>
+      <nav class="tabbar" aria-label="Menu">
+        <a href="#/" data-tab="liste"><span aria-hidden="true">👕</span>Articles</a>
+        <a href="#/nouvelle" data-tab="nouvelle"><span aria-hidden="true">➕</span>Nouvelle fiche</a>
+        <a href="#/modele" data-tab="modele"><span aria-hidden="true">📄</span>Modèle</a>
+        <a href="#/reglages" data-tab="reglages"><span aria-hidden="true">⚙️</span>Réglages</a>
+      </nav>
+    </section>
+  </div>
+
+  <!-- Fenêtre du bas réutilisable -->
+  <div id="sheet-backdrop" class="backdrop" hidden></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div id="sheet-content"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
